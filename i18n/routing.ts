@@ -24,6 +24,11 @@ export const routing = defineRouting({
       es: "/contacto",
       en: "/contact",
     },
+    // Caso de estudio largo (solo español; la versión en inglés manda aquí)
+    "/casos/vegemex": {
+      es: "/casos/vegemex",
+      en: "/cases/vegemex",
+    },
     // Página del proyecto Vegemex (no indexada, se comparte por liga)
     "/vegemex": {
       es: "/vegemex",

@@ -14,6 +14,8 @@ export type CaseStudy = {
   whyItMatters?: string;
   location?: string;
   established?: string;
+  /** Caso de estudio largo, cuando existe. */
+  fullCase?: "/casos/vegemex";
 };
 
 type LocaleKey = "es" | "en";
@@ -78,6 +80,7 @@ const CASES_ES: CaseStudy[] = [
       "Sitio web institucional que comunica el ecosistema de 3 marcas, productos (11 vegetales principales), regiones de operación, certificaciones y sostenibilidad. En paralelo, sistema interno de administración del negocio.",
     result:
       "Sitio con catálogo claro de productos, marcas y certificaciones; sistema interno operativo para la gestión del negocio.",
+    fullCase: "/casos/vegemex",
   },
   {
     slug: "cloverleafaws",
@@ -175,6 +178,7 @@ const CASES_EN: CaseStudy[] = [
       "Institutional website that communicates the 3-brand ecosystem, products (11 main vegetables), operating regions, certifications and sustainability. In parallel, an internal business administration system.",
     result:
       "Site with clear catalog of products, brands and certifications; operational internal system for business management.",
+    fullCase: "/casos/vegemex",
   },
   {
     slug: "cloverleafaws",

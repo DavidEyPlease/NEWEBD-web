@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin, Calendar } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { BORRADOR as CASO_VEGEMEX_BORRADOR } from "@/app/[locale]/casos/vegemex/por-validar";
 import { CaseStudyJsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -85,6 +86,13 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            {/* El enlace al caso largo sale cuando el caso deja de ser borrador. */}
+            {c.fullCase && !CASO_VEGEMEX_BORRADOR && (
+              <Button href={c.fullCase} size="md">
+                {t("fullCase")}
+                <ArrowUpRight size={16} />
+              </Button>
+            )}
             <Button href={c.url} variant="secondary" size="md">
               {t("visitSite")}
               <ArrowUpRight size={16} />
