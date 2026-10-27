@@ -1,11 +1,13 @@
+import { CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex";
+
 /**
  * Mientras el caso sea borrador, cada cifra o afirmación que David tiene que
  * validar sale subrayada con su número (V1, V2…), el mismo de la lista
- * `Propuestas/_Ventas/caso-vegemex-por-validar.md`. Al aprobarlo, poner
- * BORRADOR en false: desaparecen las marcas, el aviso y el hueco del
- * testimonio, y la página se puede indexar.
+ * `Propuestas/_Ventas/caso-vegemex-por-validar.md`. El interruptor vive en
+ * `lib/content/caso-vegemex.ts`: al pasarlo a false desaparecen las marcas, el
+ * aviso y el hueco del testimonio, y la página se puede indexar.
  */
-export const BORRADOR = true;
+export const BORRADOR = CASO_VEGEMEX_BORRADOR;
 
 export function V({ n, children }: { n: number; children: React.ReactNode }) {
   if (!BORRADOR) return <>{children}</>;

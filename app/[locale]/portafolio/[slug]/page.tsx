@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin, Calendar } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { BORRADOR as CASO_VEGEMEX_BORRADOR } from "@/app/[locale]/casos/vegemex/por-validar";
 import { CaseStudyJsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex";
 import { getCaseBySlug, getCases } from "@/lib/content/cases";
 
 type Params = Promise<{ locale: string; slug: string }>;

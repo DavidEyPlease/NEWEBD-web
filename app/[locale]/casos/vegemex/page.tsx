@@ -20,14 +20,18 @@ import { setRequestLocale } from "next-intl/server";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { redirect } from "@/i18n/navigation";
+import { CASO_VEGEMEX } from "@/lib/content/caso-vegemex";
 
 import { MaquetaCaptura, MaquetaPlanPedidos, MaquetaResumenCampo } from "./maquetas";
 import { BORRADOR, V } from "./por-validar";
 
 /**
- * Caso de estudio Vegemex: el ERP con IA que su equipo usa a diario, contado
- * para vender a otras empresas de agroexportación. Solo en español (el ICP es
- * México); /en/cases/vegemex manda aquí.
+ * Caso de estudio Vegemex, el caso estrella: el sistema de operación con IA
+ * que su equipo usa a diario, contado para vender a otras empresas de
+ * agroexportación. El home lo enlaza con la tarjeta del caso principal; título
+ * y cifras viven en `lib/content/caso-vegemex.ts` para que digan lo mismo en
+ * los dos lados. Solo en español (el ICP es México); /en/cases/vegemex manda
+ * aquí. No confundir con /vegemex, la propuesta para el propio cliente.
  *
  * Reglas: nada de montos, clientes de Vegemex, nombres de su equipo ni datos
  * de su operación. Las pantallas son maquetas con datos de ejemplo.
@@ -37,28 +41,12 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Caso Vegemex · ERP con IA para agroexportación",
-    description:
-      "Cómo juntamos la operación de una agroexportadora en un solo sistema con IA: plan de pedidos, lectura de documentos y resumen diario del campo.",
+    title: "Caso Vegemex · Sistema de operación con IA para agroexportación",
+    description: CASO_VEGEMEX.bajada,
     alternates: { canonical: "https://newebd.com/casos/vegemex" },
     robots: BORRADOR ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
-
-const METRICAS = [
-  {
-    valor: "259",
-    texto: "solicitudes del equipo de Vegemex atendidas entre septiembre y octubre de 2026",
-    v: 3,
-  },
-  { valor: "97 %", texto: "de esas solicitudes ya están en producción", v: 4 },
-  { valor: "3 de 4", texto: "cambios salen a producción en menos de 24 horas", v: 5 },
-  {
-    valor: "98 de 99",
-    texto: "datos que la IA propone para una carga nueva coinciden con lo que captura el equipo",
-    v: 6,
-  },
-];
 
 const ANTES = [
   "Un Excel por área y un sistema anterior que no cubría la operación.",
@@ -165,11 +153,12 @@ export default async function CasoVegemexPage({ params }: Props) {
 
         <Container size="default">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-cyan">
-            Caso de estudio · Agroexportación
+            Caso de estudio · {CASO_VEGEMEX.industria}
           </p>
           <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-6xl">
-            De un Excel por área a <span className="text-gradient-brand">un sistema con IA</span> que
-            trabaja con su equipo.
+            {CASO_VEGEMEX.titulo.antes}
+            <span className="text-gradient-brand">{CASO_VEGEMEX.titulo.destacado}</span>
+            {CASO_VEGEMEX.titulo.despues}
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground-muted sm:text-xl">
             Vegemex siembra, cosecha, empaca y exporta vegetales desde{" "}
@@ -212,7 +201,7 @@ export default async function CasoVegemexPage({ params }: Props) {
             role="list"
             className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border sm:grid-cols-2 lg:grid-cols-4"
           >
-            {METRICAS.map((m) => (
+            {CASO_VEGEMEX.metricas.map((m) => (
               <li key={m.valor} className="flex flex-col gap-2 bg-ink-900 p-7">
                 <span className="text-4xl font-semibold tracking-tight text-gradient-brand sm:text-5xl">
                   {m.valor}
