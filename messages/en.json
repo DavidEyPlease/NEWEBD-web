@@ -393,26 +393,12 @@
     "casos": {
       "tabsLabel": "Cases",
       "ver": "See the case",
-      "borrador": "Draft: figures pending approval from Vegemex",
       "items": [
         {
           "tab": "Vegemex",
           "tag": "Vegemex case · Agri-export",
           "titulo": "From one spreadsheet per area to a single AI-powered system.",
-          "metricas": [
-            {
-              "valor": "259",
-              "label": "changes requested by their team in 7 weeks"
-            },
-            {
-              "valor": "3 of 4",
-              "label": "ship in under 24 hours"
-            },
-            {
-              "valor": "98 of 99",
-              "label": "fields the AI fills in correctly"
-            }
-          ]
+          "metricas": []
         },
         {
           "tab": "Eyplease",

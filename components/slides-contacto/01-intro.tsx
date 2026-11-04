@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Container } from "@/components/ui/container";
 import type { SlideProps } from "@/components/experience/scroll-experience";
 import { WHATSAPP_URL } from "@/lib/contacto";
+import { cn } from "@/lib/utils";
 
 export function ContactoIntroSlide({ next }: SlideProps) {
   const t = useTranslations("contacto");
@@ -58,22 +59,24 @@ export function ContactoIntroSlide({ next }: SlideProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-14 grid gap-4 sm:grid-cols-3"
+            className={cn("mt-14 grid gap-4", WHATSAPP_URL ? "sm:grid-cols-3" : "sm:grid-cols-2")}
           >
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
-            >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
-                <MessageCircle size={20} className="text-foreground" />
-              </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
-                {t("whatsappTitle")}
-              </span>
-              <span className="text-sm text-foreground">{t("whatsappSub")}</span>
-            </a>
+            {WHATSAPP_URL && (
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
+                  <MessageCircle size={20} className="text-foreground" />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
+                  {t("whatsappTitle")}
+                </span>
+                <span className="text-sm text-foreground">{t("whatsappSub")}</span>
+              </a>
+            )}
 
             <a
               href="mailto:hola@newebd.com"

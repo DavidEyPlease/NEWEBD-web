@@ -38,15 +38,17 @@ export function HomeCierre({ modo, className }: { modo: Modo; className?: string
             {t("cta")}
             <ArrowRight aria-hidden size={18} />
           </Link>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-border-strong bg-foreground/[0.04] px-7 text-[17px] font-medium text-foreground transition-colors hover:bg-foreground/[0.08]"
-          >
-            <MessageCircle aria-hidden size={18} />
-            {t("cierre.whatsapp")}
-          </a>
+          {WHATSAPP_URL && (
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-border-strong bg-foreground/[0.04] px-7 text-[17px] font-medium text-foreground transition-colors hover:bg-foreground/[0.08]"
+            >
+              <MessageCircle aria-hidden size={18} />
+              {t("cierre.whatsapp")}
+            </a>
+          )}
         </div>
         <p className="mt-7 text-sm text-[#9b93b8]">
           {t("cierre.alt")}{" "}

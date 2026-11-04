@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
-import { CASO_VEGEMEX, CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex";
+import { CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex-borrador";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
@@ -26,18 +26,24 @@ const CICLO = 80;
 const SUBIDA = 18;
 
 /*
- * «Ver el caso» de cada pestaña, en el orden de home.casos.items.
- * Las cifras de Vegemex (259 · 3 de 4 · 98 de 99) son las mismas de
- * lib/content/caso-vegemex.ts (V3, V5, V6): si cambian allá, cambiarlas
- * también en messages/*.json → home.casos.
+ * Pestañas en el orden de home.casos.items.
+ * Las cifras de Vegemex (259 · 3 de 4 · 98 de 99) NO se publican mientras
+ * CASO_VEGEMEX_BORRADOR sea true (falta validarlas y el permiso escrito de
+ * Vegemex): ni siquiera viajan en los textos (home.casos.items[0].metricas va
+ * vacío) y «Ver el caso» lleva a su ficha del portafolio. Para publicarlas:
+ * pasar el interruptor a false y poner en messages/es.json y en.json sus tres
+ * cifras ({ valor, label }), las mismas de lib/content/caso-vegemex.ts
+ * (V3, V5, V6). Aquí solo se importa el interruptor: el objeto del caso, con
+ * sus cifras, no debe llegar al navegador.
  */
+const CON_CIFRAS = [!CASO_VEGEMEX_BORRADOR, true];
+
 const ENLACES = [
-  CASO_VEGEMEX.ruta,
+  CASO_VEGEMEX_BORRADOR
+    ? ({ pathname: "/portafolio/[slug]", params: { slug: "vegemex" } } as const)
+    : "/casos/vegemex",
   { pathname: "/portafolio/[slug]", params: { slug: "eyplease" } },
 ] as const;
-
-/** Mientras el caso Vegemex sea borrador, su pestaña lo dice. */
-const BORRADOR = [CASO_VEGEMEX_BORRADOR, false];
 
 type Caso = {
   tab: string;
@@ -74,6 +80,7 @@ export function HomeCasos({ modo }: { modo: Modo }) {
 
   const casos = t.raw("items") as Caso[];
   const actual = casos[caso];
+  const cifras = CON_CIFRAS[caso] ? actual.metricas : [];
   const elegir = (i: number) => setElegido({ caso: i, desde: reloj });
 
   return (
@@ -109,7 +116,10 @@ export function HomeCasos({ modo }: { modo: Modo }) {
             id="casos-panel"
             role="tabpanel"
             aria-label={actual.tab}
-            className="grid min-h-[260px] items-center gap-10 rounded-[27px] bg-[#140530] p-6 sm:p-[clamp(28px,5vw,56px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
+            className={cn(
+              "grid min-h-[260px] items-center gap-10 rounded-[27px] bg-[#140530] p-6 sm:p-[clamp(28px,5vw,56px)]",
+              cifras.length > 0 && "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
+            )}
           >
             <div key={`texto-${caso}`} className="nw-fade min-w-0">
               <p className="text-xs font-semibold tracking-[0.28em] text-brand-cyan uppercase">
@@ -125,30 +135,29 @@ export function HomeCasos({ modo }: { modo: Modo }) {
                 {t("ver")}
                 <ArrowRight aria-hidden size={16} />
               </Link>
-              {BORRADOR[caso] && (
-                <p className="mt-4 text-xs font-medium text-[#ff7ad3]">{t("borrador")}</p>
-              )}
             </div>
 
-            <ul className="flex min-w-0 flex-wrap gap-3.5">
-              {actual.metricas.map((m, i) => (
-                <li
-                  key={`${caso}-${m.label}`}
-                  className="min-w-0 flex-[1_1_150px] rounded-[18px] border border-foreground/10 bg-ink-900 px-4 py-[22px]"
-                >
-                  <p
-                    className={cn(
-                      "text-[clamp(28px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums",
-                      "bg-clip-text text-transparent",
-                    )}
-                    style={{ backgroundImage: GRAD_CIFRAS[i] }}
+            {cifras.length > 0 && (
+              <ul className="flex min-w-0 flex-wrap gap-3.5">
+                {cifras.map((m, i) => (
+                  <li
+                    key={`${caso}-${m.label}`}
+                    className="min-w-0 flex-[1_1_150px] rounded-[18px] border border-foreground/10 bg-ink-900 px-4 py-[22px]"
                   >
-                    {contar(m.valor, fraccion)}
-                  </p>
-                  <p className="mt-1.5 text-[13px] text-foreground-muted">{m.label}</p>
-                </li>
-              ))}
-            </ul>
+                    <p
+                      className={cn(
+                        "text-[clamp(28px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums",
+                        "bg-clip-text text-transparent",
+                      )}
+                      style={{ backgroundImage: GRAD_CIFRAS[i] }}
+                    >
+                      {contar(m.valor, fraccion)}
+                    </p>
+                    <p className="mt-1.5 text-[13px] text-foreground-muted">{m.label}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </Contenedor>

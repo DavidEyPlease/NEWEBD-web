@@ -74,29 +74,31 @@ export function MobileContacto() {
       <section className="relative bg-background pb-16">
         <Container size="wide">
           <div className="mx-auto grid max-w-3xl gap-3">
-            <motion.a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.45 }}
-              className="group flex items-center gap-4 rounded-2xl border border-border bg-foreground/[0.02] p-5 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
-            >
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
-                <MessageCircle size={20} className="text-foreground" />
-              </span>
-              <div className="flex-1">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
-                  {t("whatsappTitle")}
+            {WHATSAPP_URL && (
+              <motion.a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45 }}
+                className="group flex items-center gap-4 rounded-2xl border border-border bg-foreground/[0.02] p-5 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
+              >
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
+                  <MessageCircle size={20} className="text-foreground" />
                 </span>
-                <span className="mt-1 block text-sm text-foreground">
-                  {t("whatsappSub")}
-                </span>
-              </div>
-              <ArrowRight size={16} className="text-foreground-subtle" />
-            </motion.a>
+                <div className="flex-1">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
+                    {t("whatsappTitle")}
+                  </span>
+                  <span className="mt-1 block text-sm text-foreground">
+                    {t("whatsappSub")}
+                  </span>
+                </div>
+                <ArrowRight size={16} className="text-foreground-subtle" />
+              </motion.a>
+            )}
 
             <motion.a
               href="mailto:hola@newebd.com"

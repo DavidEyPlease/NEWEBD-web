@@ -8,12 +8,9 @@
  * (`Propuestas/_Ventas/caso-vegemex-por-validar.md`).
  */
 
-/**
- * Mientras sea true, el caso es borrador: la página sale con aviso, marcas V#
- * y noindex, y el portafolio no la enlaza. Pasarlo a false cuando David valide
- * las cifras y Vegemex dé su permiso por escrito.
- */
-export const CASO_VEGEMEX_BORRADOR = true;
+// El interruptor vive en su propio archivo para que el home lo use sin cargar
+// en el navegador las cifras de este (ver caso-vegemex-borrador.ts).
+export { CASO_VEGEMEX_BORRADOR } from "./caso-vegemex-borrador";
 
 export type MetricaCaso = {
   valor: string;

@@ -15,6 +15,7 @@ import {
   Truck,
   Wallet,
 } from "lucide-react";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -129,6 +130,9 @@ const REGLAS = [
 ];
 
 export default async function CasoVegemexPage({ params }: Props) {
+  // Borrador «no publicar»: da 404 salvo que el build se haga con
+  // NEWEBD_VER_BORRADORES=1 (preview local para revisarlo con David).
+  if (BORRADOR && process.env.NEWEBD_VER_BORRADORES !== "1") notFound();
   const { locale } = await params;
   if (locale !== "es") redirect({ href: "/casos/vegemex", locale: "es" });
   setRequestLocale(locale);

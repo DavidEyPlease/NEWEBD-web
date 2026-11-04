@@ -393,26 +393,12 @@
     "casos": {
       "tabsLabel": "Casos",
       "ver": "Ver el caso",
-      "borrador": "Borrador: cifras por validar con Vegemex",
       "items": [
         {
           "tab": "Vegemex",
           "tag": "Caso Vegemex · Agroexportación",
           "titulo": "De un Excel por área a un solo sistema con IA.",
-          "metricas": [
-            {
-              "valor": "259",
-              "label": "cambios pedidos por su equipo en 7 semanas"
-            },
-            {
-              "valor": "3 de 4",
-              "label": "salen en menos de 24 horas"
-            },
-            {
-              "valor": "98 de 99",
-              "label": "datos que la IA llena bien"
-            }
-          ]
+          "metricas": []
         },
         {
           "tab": "Eyplease",

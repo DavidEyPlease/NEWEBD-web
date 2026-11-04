@@ -5,12 +5,12 @@
 
 /*
  * TODO(David): número real de WhatsApp de NEWEBD.
- * El de abajo es FALSO (5210000000000): solo ocupa el lugar mientras David
- * da el número. Formato wa.me: 52 + 1 + 10 dígitos, sin espacios ni signos.
- * No publicar el home nuevo con este número.
+ * Mientras sea null, los botones de WhatsApp no se muestran (antes llevaban a
+ * un número falso, 5210000000000). Formato wa.me: 52 + 1 + 10 dígitos, sin
+ * espacios ni signos, p. ej. "5216671234567".
  */
-export const WHATSAPP_NUMERO = "5210000000000";
+export const WHATSAPP_NUMERO: string | null = null;
 
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMERO}`;
+export const WHATSAPP_URL = WHATSAPP_NUMERO ? `https://wa.me/${WHATSAPP_NUMERO}` : null;
 
 export const CORREO_CONTACTO = "hola@newebd.com";
