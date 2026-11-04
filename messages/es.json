@@ -10,7 +10,7 @@
   "metadata": {
     "home": {
       "title": "NEWEBD — El nuevo desarrollo web es con IA",
-      "description": "Integramos IA en tu negocio para que crezcas, ahorres tiempo y dinero. Webs, apps, sistemas y agentes a la medida."
+      "description": "Del Excel y el WhatsApp a un sistema con IA hecho para tu operación. La IA trabaja adentro y tu equipo solo confirma. Contáctanos para cotizar."
     },
     "servicios": {
       "title": "Servicios",
@@ -29,7 +29,7 @@
     "servicios": "Servicios",
     "portafolio": "Portafolio",
     "contacto": "Contacto",
-    "cta": "Cotiza tu proyecto",
+    "cta": "Contáctanos para cotizar",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
   },
@@ -44,139 +44,12 @@
     "rights": "Todos los derechos reservados."
   },
   "sections": {
-    "hero": {
-      "badge": "Desarrollo + IA · Desde México",
-      "titleA": "El nuevo desarrollo",
-      "titleB": "web es",
-      "titleC": "con IA.",
-      "subtitleA": "Integramos IA en tu negocio para que",
-      "subtitleStrongA": "crezcas",
-      "subtitleStrongB": "ahorres tiempo",
-      "subtitleAnd": "y",
-      "subtitleStrongC": "dinero",
-      "subtitleB": ". Webs, apps, sistemas y agentes — hechos a la medida.",
-      "ctaPrimary": "Cotiza tu proyecto",
-      "ctaSecondary": "Ver portafolio",
-      "trustA": "10+ años construyendo software real",
-      "trustB": "Equipo + IA, sin agencia pesada"
-    },
-    "manifesto": {
-      "badge": "Manifiesto",
-      "quoteA": "La IA o te ayuda a",
-      "quoteHighlight": "revolucionar tu negocio",
-      "quoteB": ", o te deja en el pasado si no la aprovechas.",
-      "body": "No vendemos workshops abstractos ni implementaciones \"para después\". Somos el equipo que pone IA dentro de tu operación, conectada a lo que ya tienes y con resultados que se miden en tiempo y dinero ahorrado.",
-      "benefits": {
-        "growTitle": "Crecer",
-        "growBody": "Llega a más clientes, vende más, abre canales nuevos. La IA escala lo que tú haces bien.",
-        "timeTitle": "Ahorrar tiempo",
-        "timeBody": "Horas que se iban en tareas repetitivas vuelven al equipo. Para enfocarse en lo que sí pide criterio.",
-        "moneyTitle": "Ahorrar dinero",
-        "moneyBody": "Menos errores, menos doble captura, menos software disperso. Tu operación más liviana."
-      }
-    },
-    "services": {
-      "badge": "Lo que hacemos",
-      "titleA": "4 pilares para llevar a tu negocio",
-      "titleB": "a la era de la IA.",
-      "subtitle": "Lo clásico bien hecho, y la capa que hoy marca la diferencia. Empezamos donde tu negocio lo necesita.",
-      "cta": "Conocer más",
-      "differentiator": "Diferenciador NEWEBD"
-    },
     "featuredCase": {
       "badge": "Caso estrella",
       "titleConnector": "—",
       "ctaPrimary": "Ver caso completo",
       "ctaSecondary": "Visitar sitio"
-    },
-    "casesGrid": {
-      "badge": "Portafolio",
-      "title": "Más empresas que ya operan con nosotros.",
-      "viewAll": "Ver portafolio completo"
-    },
-    "clients": {
-      "label": "Empresas que ya confían en cómo construimos"
-    },
-    "process": {
-      "badge": "Cómo trabajamos",
-      "title": "Un proceso pensado para que tú no tengas que pensarlo.",
-      "step1Title": "Briefing",
-      "step1Body": "Una conversación honesta sobre tu negocio, lo que duele y lo que quieres lograr. Sin jerga.",
-      "step2Title": "Propuesta",
-      "step2Body": "Alcance claro, tiempos realistas, inversión transparente. Decisiones tomadas con datos, no con humo.",
-      "step3Title": "Construcción",
-      "step3Body": "Iteraciones cortas, visibilidad total, releases continuas. Trabajamos con tu equipo, no encerrados.",
-      "step4Title": "Acompañamiento",
-      "step4Body": "Cuando lanzamos, seguimos contigo. Soporte, evolución, métricas. No desaparecemos al firmar."
-    },
-    "cta": {
-      "titleA": "Listo para que tu negocio entre a",
-      "titleHighlight": "la era de la IA.",
-      "body": "Cuéntanos qué quieres construir. Te respondemos rápido, sin promesas vacías, con un plan claro y un precio honesto.",
-      "ctaPrimary": "Cotiza tu proyecto",
-      "ctaSecondary": "WhatsApp",
-      "alt": "O escríbenos a"
     }
-  },
-  "slides": {
-    "hero": {
-      "question": "¿Usas la IA?",
-      "answerA": "O ",
-      "answerB": "la IA lo hará por ti.",
-      "caption": "Somos el equipo que integra IA directamente en tu negocio. Webs, apps, sistemas y agentes — para que crezcas, ahorres tiempo y dinero."
-    },
-    "manifesto": {
-      "eyebrow": "Manifiesto",
-      "titleA": "La IA o te ayuda a",
-      "titleHighlight": "revolucionar",
-      "titleB": "tu negocio.",
-      "titleSub": "O te deja en el pasado.",
-      "growLabel": "Crecer",
-      "growSub": "más clientes, más canales",
-      "timeLabel": "Ahorrar tiempo",
-      "timeSub": "menos tareas repetitivas",
-      "moneyLabel": "Ahorrar dinero",
-      "moneySub": "operación más liviana"
-    },
-    "services": {
-      "eyebrow": "4 pilares",
-      "title": "Esto construimos para ti."
-    },
-    "featuredCase": {
-      "eyebrow": "Caso estrella",
-      "titleA": "ahorra",
-      "titleHighlight": "72 horas",
-      "titleB": "al 90% de sus clientes.",
-      "viewCase": "Ver caso completo",
-      "visitSite": "Visitar sitio"
-    },
-    "otherCases": {
-      "eyebrow": "Portafolio",
-      "title": "Y construimos para muchos más.",
-      "viewAll": "Ver portafolio completo"
-    },
-    "process": {
-      "eyebrow": "Cómo trabajamos",
-      "title": "Cuatro pasos, cero misterios.",
-      "step1Title": "Briefing",
-      "step1Sub": "Hablamos sin jerga.",
-      "step2Title": "Propuesta",
-      "step2Sub": "Alcance y precio claros.",
-      "step3Title": "Construcción",
-      "step3Sub": "Iteraciones cortas, visibilidad total.",
-      "step4Title": "Acompañamiento",
-      "step4Sub": "Seguimos contigo después."
-    },
-    "cta": {
-      "eyebrow": "Te toca",
-      "titleA": "Tu",
-      "titleHighlight": "turno",
-      "body": "Cuéntanos qué quieres construir. Respondemos rápido, sin promesas vacías.",
-      "ctaPrimary": "Cotiza tu proyecto",
-      "ctaSecondary": "WhatsApp",
-      "alt": "O escríbenos a"
-    },
-    "scrollHint": "Scroll para continuar"
   },
   "chat": {
     "openLabel": "Abrir chat con NEWEBD AI",
@@ -222,13 +95,6 @@
     "established": "Establecido"
   },
   "slideLabels": {
-    "home": "Inicio",
-    "manifesto": "Manifiesto",
-    "services": "Servicios",
-    "featuredCase": "Caso estrella",
-    "portfolio": "Portafolio",
-    "process": "Cómo trabajamos",
-    "closing": "Cierre",
     "channels": "Canales",
     "quote": "Cotización",
     "done": "Listo"
@@ -267,6 +133,359 @@
       "body": "Te contactamos pronto. En lo que tanto, échale ojo al portafolio o vuelve al inicio.",
       "ctaPortfolio": "Ver portafolio",
       "ctaHome": "Volver al inicio"
+    }
+  },
+  "home": {
+    "nav": {
+      "label": "Secciones del inicio",
+      "demo": "Míralo funcionar",
+      "casos": "Casos",
+      "como": "Cómo trabajamos"
+    },
+    "slides": {
+      "inicio": "Inicio",
+      "demo": "Míralo funcionar",
+      "areas": "Áreas",
+      "casos": "Casos",
+      "como": "Cómo trabajamos",
+      "porQue": "Por qué NEWEBD",
+      "contacto": "Contacto"
+    },
+    "ejemplo": "Datos de ejemplo",
+    "cta": "Contáctanos para cotizar",
+    "hero": {
+      "title": "Del Excel y el WhatsApp a <grad>un sistema con IA</grad> hecho para tu operación.",
+      "subtitle": "La IA trabaja adentro. Tu equipo solo confirma.",
+      "ver": "Míralo funcionar",
+      "comparar": "Comparar hoy y con NEWEBD",
+      "hoy": "Hoy",
+      "con": "Con NEWEBD",
+      "caos": {
+        "excel": "Ventas_2026_FINAL(3).xlsx",
+        "waVentasDe": "WhatsApp · Ventas",
+        "waVentas": "¿Ya se le mandó la cotización al cliente?",
+        "factura": "factura_proveedor_ok.pdf",
+        "correo": "RE: RE: RE: precios actualizados",
+        "waAlmacenDe": "WhatsApp · Almacén",
+        "waAlmacen": "¿Cuánto nos queda en inventario?",
+        "foto": "foto_pizarron_pendientes.jpg"
+      },
+      "resumen": {
+        "sistema": "Tu sistema",
+        "hora": "Resumen de hoy · 7:00",
+        "saludo": "Buenos días. Esto toca hoy:",
+        "items": [
+          {
+            "texto": "3 pedidos de clientes sin surtir",
+            "accion": "Ver"
+          },
+          {
+            "texto": "2 facturas leídas, listas para revisar",
+            "accion": "Revisar"
+          },
+          {
+            "texto": "Posible pago duplicado",
+            "accion": "Abrir"
+          },
+          {
+            "texto": "5 clientes con pago vencido",
+            "accion": "Cobrar"
+          }
+        ]
+      }
+    },
+    "demo": {
+      "title": "Mira a la IA trabajar.",
+      "tabsLabel": "Ejemplos",
+      "tabs": [
+        "Captura por ti",
+        "Qué toca hoy",
+        "Lo que no cuadra",
+        "Pregúntale"
+      ],
+      "captura": {
+        "documento": "FACTURA",
+        "folio": "A-1043",
+        "proveedor": "Suministros del Centro",
+        "fecha": "28 de octubre de 2026",
+        "concepto": "Mantenimiento de equipo",
+        "importe": "$42,000.00",
+        "iva": "IVA",
+        "ivaMonto": "$6,720.00",
+        "total": "Total",
+        "totalMonto": "$48,720.00",
+        "leyendo": "Leyendo la factura…",
+        "lista": "Lista para confirmar",
+        "guardada": "Guardada",
+        "campos": [
+          {
+            "label": "Proveedor",
+            "valor": "Suministros del Centro"
+          },
+          {
+            "label": "Folio",
+            "valor": "A-1043"
+          },
+          {
+            "label": "Fecha",
+            "valor": "28 oct 2026"
+          },
+          {
+            "label": "Concepto",
+            "valor": "Mantenimiento de equipo"
+          },
+          {
+            "label": "Total",
+            "valor": "$48,720.00 MXN"
+          }
+        ],
+        "confirmar": "Confirmar y guardar",
+        "confirmado": "Guardada en Compras. Nadie la tecleó."
+      },
+      "plan": {
+        "estado": "7:00 · La IA preparó tu día",
+        "saludo": "Buenos días. Hoy toca:",
+        "items": [
+          {
+            "texto": "Surtir 3 pedidos de clientes",
+            "accion": "Ver"
+          },
+          {
+            "texto": "Revisar 2 facturas que leyó la IA",
+            "accion": "Revisar"
+          },
+          {
+            "texto": "Llamar a 5 clientes con pago vencido",
+            "accion": "Cobrar"
+          },
+          {
+            "texto": "Aprobar 2 cotizaciones pendientes",
+            "accion": "Aprobar"
+          }
+        ]
+      },
+      "pagos": {
+        "titulo": "Pagos programados esta semana",
+        "filas": [
+          {
+            "dia": "Lun",
+            "folio": "A-1043",
+            "proveedor": "Suministros del Centro",
+            "monto": "$48,720"
+          },
+          {
+            "dia": "Mar",
+            "folio": "F-2208",
+            "proveedor": "Transportes Rápidos",
+            "monto": "$12,500"
+          },
+          {
+            "dia": "Mié",
+            "folio": "R-0417",
+            "proveedor": "Renta de oficina",
+            "monto": "$31,900"
+          },
+          {
+            "dia": "Jue",
+            "folio": "A-1043",
+            "proveedor": "Suministros del Centro",
+            "monto": "$48,720"
+          }
+        ],
+        "alerta": "Mismo folio y mismo monto: posible pago duplicado.",
+        "detener": "Detener el pago",
+        "correcto": "Es correcto",
+        "detenido": "Pago detenido. Se avisó a Compras.",
+        "marcado": "Listo, quedó marcado como correcto."
+      },
+      "chat": {
+        "pensando": "Pensando",
+        "preguntas": [
+          {
+            "q": "¿Qué clientes me deben más de 30 días?",
+            "a": "Son 4 clientes, $312,400 en total. El más atrasado lleva 52 días. ¿Les preparo un recordatorio?"
+          },
+          {
+            "q": "¿Cómo vamos en ventas este mes?",
+            "a": "Llevas $1.84 millones, 12 % más que el mes pasado. Tres clientes suman la mitad de las ventas."
+          },
+          {
+            "q": "¿Qué se nos está acabando?",
+            "a": "Hay 3 productos bajo el mínimo. Al ritmo de esta semana, el primero se acaba el jueves. ¿Armo la orden de compra?"
+          }
+        ]
+      }
+    },
+    "areas": {
+      "title": "Cada área de tu empresa, en un solo lugar.",
+      "tabsLabel": "Áreas",
+      "items": [
+        {
+          "nombre": "Ventas y cobranza",
+          "periodo": "Este mes",
+          "barras": [
+            {
+              "label": "Cotizaciones enviadas",
+              "valor": "42"
+            },
+            {
+              "label": "En negociación",
+              "valor": "18"
+            },
+            {
+              "label": "Ganadas",
+              "valor": "11"
+            }
+          ],
+          "aviso": "La IA te recuerda: 5 clientes con pago vencido."
+        },
+        {
+          "nombre": "Operación e inventario",
+          "periodo": "Hoy",
+          "barras": [
+            {
+              "label": "Pedidos surtidos",
+              "valor": "37 de 45"
+            },
+            {
+              "label": "Entregas a tiempo",
+              "valor": "94 %"
+            },
+            {
+              "label": "Producto A en almacén",
+              "valor": "bajo el mínimo"
+            }
+          ],
+          "aviso": "Se acaba el jueves. La IA ya preparó la orden de compra."
+        },
+        {
+          "nombre": "Administración y pagos",
+          "periodo": "Esta semana",
+          "barras": [
+            {
+              "label": "Facturas capturadas por la IA",
+              "valor": "126"
+            },
+            {
+              "label": "Pagos programados",
+              "valor": "9 de 14"
+            },
+            {
+              "label": "Cuentas conciliadas",
+              "valor": "75 %"
+            }
+          ],
+          "aviso": "Un pago duplicado, detenido antes de salir."
+        }
+      ],
+      "girosLabel": "El mismo método funciona en cualquier giro:",
+      "giros": [
+        "Distribución y comercio",
+        "Manufactura",
+        "Construcción",
+        "Agroindustria",
+        "Servicios profesionales",
+        "Salud privada",
+        "Educación",
+        "Hotelería"
+      ]
+    },
+    "casos": {
+      "tabsLabel": "Casos",
+      "ver": "Ver el caso",
+      "borrador": "Borrador: cifras por validar con Vegemex",
+      "items": [
+        {
+          "tab": "Vegemex",
+          "tag": "Caso Vegemex · Agroexportación",
+          "titulo": "De un Excel por área a un solo sistema con IA.",
+          "metricas": [
+            {
+              "valor": "259",
+              "label": "cambios pedidos por su equipo en 7 semanas"
+            },
+            {
+              "valor": "3 de 4",
+              "label": "salen en menos de 24 horas"
+            },
+            {
+              "valor": "98 de 99",
+              "label": "datos que la IA llena bien"
+            }
+          ]
+        },
+        {
+          "tab": "Eyplease",
+          "tag": "Caso Eyplease · Ventas directas",
+          "titulo": "Materiales personalizados para miles de clientes, sin hacerlos a mano.",
+          "metricas": [
+            {
+              "valor": "+2 M",
+              "label": "diseños generados"
+            },
+            {
+              "valor": "72 h",
+              "label": "ahorradas al 90 % de sus clientes"
+            },
+            {
+              "valor": "50 mil",
+              "label": "entregas al mes"
+            }
+          ]
+        }
+      ]
+    },
+    "como": {
+      "title": "Ves tu sistema funcionando antes de comprometerte.",
+      "pasos": [
+        {
+          "titulo": "Recorrido",
+          "texto": "Vemos cómo trabaja tu equipo hoy."
+        },
+        {
+          "titulo": "Prototipo en 2 semanas",
+          "texto": "Navegable, con tus procesos."
+        },
+        {
+          "titulo": "Módulo por módulo",
+          "texto": "Trabajando desde las primeras semanas."
+        },
+        {
+          "titulo": "Cambios el mismo día",
+          "texto": "Pides un ajuste y sale hoy."
+        }
+      ]
+    },
+    "porQue": {
+      "items": [
+        {
+          "valor": "10+ años",
+          "texto": "construyendo software real"
+        },
+        {
+          "valor": "Directo",
+          "texto": "hablas con quien construye tu sistema"
+        },
+        {
+          "valor": "El mismo día",
+          "texto": "para la mayoría de los cambios"
+        }
+      ],
+      "clientes": "Clientes"
+    },
+    "cierre": {
+      "title": "¿Tu operación vive en Excel?",
+      "body": "Platiquemos 30 minutos.",
+      "whatsapp": "WhatsApp",
+      "alt": "o escríbenos a"
+    },
+    "pie": {
+      "tagline": "El nuevo desarrollo web es con IA.",
+      "nav": "Pie",
+      "casos": "Casos",
+      "servicios": "Servicios",
+      "contacto": "Contacto",
+      "hecho": "Hecho en México"
     }
   }
 }

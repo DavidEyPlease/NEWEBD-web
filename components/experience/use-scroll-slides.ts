@@ -149,6 +149,10 @@ export function useScrollSlides({
         ) {
           return;
         }
+        // La barra espaciadora sobre un botón o enlace lo activa; no cambia de slide.
+        if (e.key === " " && target.closest("button, a, [role='tab'], [role='button']")) {
+          return;
+        }
       }
       switch (e.key) {
         case "ArrowDown":

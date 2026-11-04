@@ -10,7 +10,7 @@
   "metadata": {
     "home": {
       "title": "NEWEBD — The new web development is with AI",
-      "description": "We integrate AI into your business so you grow, save time and money. Websites, apps, systems and custom agents."
+      "description": "From Excel and WhatsApp to an AI-powered system built for your operation. The AI works inside and your team just confirms. Contact us for a quote."
     },
     "servicios": {
       "title": "Services",
@@ -29,7 +29,7 @@
     "servicios": "Services",
     "portafolio": "Portfolio",
     "contacto": "Contact",
-    "cta": "Get a quote",
+    "cta": "Contact us for a quote",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
@@ -44,139 +44,12 @@
     "rights": "All rights reserved."
   },
   "sections": {
-    "hero": {
-      "badge": "Development + AI · From Mexico",
-      "titleA": "The new web development",
-      "titleB": "is",
-      "titleC": "with AI.",
-      "subtitleA": "We integrate AI into your business so you",
-      "subtitleStrongA": "grow",
-      "subtitleStrongB": "save time",
-      "subtitleAnd": "and",
-      "subtitleStrongC": "money",
-      "subtitleB": ". Websites, apps, systems and agents — built to fit.",
-      "ctaPrimary": "Get a quote",
-      "ctaSecondary": "See portfolio",
-      "trustA": "10+ years building real software",
-      "trustB": "Team + AI, no heavy agency"
-    },
-    "manifesto": {
-      "badge": "Manifesto",
-      "quoteA": "AI either helps you",
-      "quoteHighlight": "transform your business",
-      "quoteB": ", or it leaves you behind if you don't use it.",
-      "body": "We don't sell abstract workshops or \"someday\" implementations. We're the team that puts AI inside your operation, connected to what you already have, with results measured in time and money saved.",
-      "benefits": {
-        "growTitle": "Grow",
-        "growBody": "Reach more customers, sell more, open new channels. AI scales what you already do well.",
-        "timeTitle": "Save time",
-        "timeBody": "Hours lost to repetitive tasks come back to your team. So they can focus on what actually needs judgment.",
-        "moneyTitle": "Save money",
-        "moneyBody": "Fewer errors, less double entry, less scattered software. A lighter operation."
-      }
-    },
-    "services": {
-      "badge": "What we do",
-      "titleA": "4 pillars to take your business",
-      "titleB": "into the AI era.",
-      "subtitle": "The classics done right, plus the layer that makes the difference today. We start where your business needs it.",
-      "cta": "Learn more",
-      "differentiator": "NEWEBD differentiator"
-    },
     "featuredCase": {
       "badge": "Featured case",
       "titleConnector": "—",
       "ctaPrimary": "See full case",
       "ctaSecondary": "Visit site"
-    },
-    "casesGrid": {
-      "badge": "Portfolio",
-      "title": "More companies already operating with us.",
-      "viewAll": "See full portfolio"
-    },
-    "clients": {
-      "label": "Companies that already trust how we build"
-    },
-    "process": {
-      "badge": "How we work",
-      "title": "A process designed so you don't have to think about it.",
-      "step1Title": "Briefing",
-      "step1Body": "An honest conversation about your business, what hurts and what you want to achieve. No jargon.",
-      "step2Title": "Proposal",
-      "step2Body": "Clear scope, realistic timing, transparent investment. Decisions made with data, not smoke.",
-      "step3Title": "Build",
-      "step3Body": "Short iterations, full visibility, continuous releases. We work with your team, not locked away.",
-      "step4Title": "Aftercare",
-      "step4Body": "When we launch, we stay with you. Support, evolution, metrics. We don't disappear after signing."
-    },
-    "cta": {
-      "titleA": "Ready for your business to enter",
-      "titleHighlight": "the AI era.",
-      "body": "Tell us what you want to build. We respond fast, without empty promises, with a clear plan and an honest price.",
-      "ctaPrimary": "Get a quote",
-      "ctaSecondary": "WhatsApp",
-      "alt": "Or write us at"
     }
-  },
-  "slides": {
-    "hero": {
-      "question": "Do you use AI?",
-      "answerA": "Or ",
-      "answerB": "AI will do it for you.",
-      "caption": "We're the team that integrates AI directly into your business. Websites, apps, systems and agents — so you grow, save time and money."
-    },
-    "manifesto": {
-      "eyebrow": "Manifesto",
-      "titleA": "AI either helps you",
-      "titleHighlight": "transform",
-      "titleB": "your business.",
-      "titleSub": "Or it leaves you behind.",
-      "growLabel": "Grow",
-      "growSub": "more customers, more channels",
-      "timeLabel": "Save time",
-      "timeSub": "fewer repetitive tasks",
-      "moneyLabel": "Save money",
-      "moneySub": "leaner operation"
-    },
-    "services": {
-      "eyebrow": "4 pillars",
-      "title": "This is what we build for you."
-    },
-    "featuredCase": {
-      "eyebrow": "Featured case",
-      "titleA": "saves",
-      "titleHighlight": "72 hours",
-      "titleB": "for 90% of its customers.",
-      "viewCase": "See full case",
-      "visitSite": "Visit site"
-    },
-    "otherCases": {
-      "eyebrow": "Portfolio",
-      "title": "And we build for many more.",
-      "viewAll": "See full portfolio"
-    },
-    "process": {
-      "eyebrow": "How we work",
-      "title": "Four steps, no mystery.",
-      "step1Title": "Briefing",
-      "step1Sub": "We talk without jargon.",
-      "step2Title": "Proposal",
-      "step2Sub": "Clear scope and price.",
-      "step3Title": "Build",
-      "step3Sub": "Short iterations, full visibility.",
-      "step4Title": "Aftercare",
-      "step4Sub": "We stay with you afterwards."
-    },
-    "cta": {
-      "eyebrow": "Your move",
-      "titleA": "Your",
-      "titleHighlight": "turn",
-      "body": "Tell us what you want to build. We respond fast, no empty promises.",
-      "ctaPrimary": "Get a quote",
-      "ctaSecondary": "WhatsApp",
-      "alt": "Or write us at"
-    },
-    "scrollHint": "Scroll to continue"
   },
   "chat": {
     "openLabel": "Open chat with NEWEBD AI",
@@ -222,13 +95,6 @@
     "established": "Established"
   },
   "slideLabels": {
-    "home": "Home",
-    "manifesto": "Manifesto",
-    "services": "Services",
-    "featuredCase": "Featured case",
-    "portfolio": "Portfolio",
-    "process": "How we work",
-    "closing": "Closing",
     "channels": "Channels",
     "quote": "Quote",
     "done": "Done"
@@ -267,6 +133,359 @@
       "body": "We'll contact you soon. Meanwhile, check out the portfolio or head back home.",
       "ctaPortfolio": "View portfolio",
       "ctaHome": "Back to home"
+    }
+  },
+  "home": {
+    "nav": {
+      "label": "Home sections",
+      "demo": "See it work",
+      "casos": "Cases",
+      "como": "How we work"
+    },
+    "slides": {
+      "inicio": "Home",
+      "demo": "See it work",
+      "areas": "Areas",
+      "casos": "Cases",
+      "como": "How we work",
+      "porQue": "Why NEWEBD",
+      "contacto": "Contact"
+    },
+    "ejemplo": "Sample data",
+    "cta": "Contact us for a quote",
+    "hero": {
+      "title": "From Excel and WhatsApp to <grad>an AI-powered system</grad> built for your operation.",
+      "subtitle": "The AI works inside. Your team just confirms.",
+      "ver": "See it work",
+      "comparar": "Compare today and with NEWEBD",
+      "hoy": "Today",
+      "con": "With NEWEBD",
+      "caos": {
+        "excel": "Sales_2026_FINAL(3).xlsx",
+        "waVentasDe": "WhatsApp · Sales",
+        "waVentas": "Did the quote go out to the client yet?",
+        "factura": "supplier_invoice_ok.pdf",
+        "correo": "RE: RE: RE: updated prices",
+        "waAlmacenDe": "WhatsApp · Warehouse",
+        "waAlmacen": "How much stock do we have left?",
+        "foto": "whiteboard_todo_photo.jpg"
+      },
+      "resumen": {
+        "sistema": "Your system",
+        "hora": "Today's summary · 7:00",
+        "saludo": "Good morning. Here's today:",
+        "items": [
+          {
+            "texto": "3 customer orders to fulfill",
+            "accion": "View"
+          },
+          {
+            "texto": "2 invoices read, ready to review",
+            "accion": "Review"
+          },
+          {
+            "texto": "Possible duplicate payment",
+            "accion": "Open"
+          },
+          {
+            "texto": "5 customers with overdue payments",
+            "accion": "Collect"
+          }
+        ]
+      }
+    },
+    "demo": {
+      "title": "Watch the AI work.",
+      "tabsLabel": "Examples",
+      "tabs": [
+        "Captures for you",
+        "Today's plan",
+        "What doesn't add up",
+        "Ask it"
+      ],
+      "captura": {
+        "documento": "INVOICE",
+        "folio": "A-1043",
+        "proveedor": "Suministros del Centro",
+        "fecha": "October 28, 2026",
+        "concepto": "Equipment maintenance",
+        "importe": "$42,000.00",
+        "iva": "VAT",
+        "ivaMonto": "$6,720.00",
+        "total": "Total",
+        "totalMonto": "$48,720.00",
+        "leyendo": "Reading the invoice…",
+        "lista": "Ready to confirm",
+        "guardada": "Saved",
+        "campos": [
+          {
+            "label": "Supplier",
+            "valor": "Suministros del Centro"
+          },
+          {
+            "label": "Invoice no.",
+            "valor": "A-1043"
+          },
+          {
+            "label": "Date",
+            "valor": "Oct 28, 2026"
+          },
+          {
+            "label": "Item",
+            "valor": "Equipment maintenance"
+          },
+          {
+            "label": "Total",
+            "valor": "$48,720.00 MXN"
+          }
+        ],
+        "confirmar": "Confirm and save",
+        "confirmado": "Saved to Purchasing. Nobody typed it."
+      },
+      "plan": {
+        "estado": "7:00 · The AI prepared your day",
+        "saludo": "Good morning. Today:",
+        "items": [
+          {
+            "texto": "Fulfill 3 customer orders",
+            "accion": "View"
+          },
+          {
+            "texto": "Review 2 invoices the AI read",
+            "accion": "Review"
+          },
+          {
+            "texto": "Call 5 customers with overdue payments",
+            "accion": "Collect"
+          },
+          {
+            "texto": "Approve 2 pending quotes",
+            "accion": "Approve"
+          }
+        ]
+      },
+      "pagos": {
+        "titulo": "Payments scheduled this week",
+        "filas": [
+          {
+            "dia": "Mon",
+            "folio": "A-1043",
+            "proveedor": "Suministros del Centro",
+            "monto": "$48,720"
+          },
+          {
+            "dia": "Tue",
+            "folio": "F-2208",
+            "proveedor": "Transportes Rápidos",
+            "monto": "$12,500"
+          },
+          {
+            "dia": "Wed",
+            "folio": "R-0417",
+            "proveedor": "Office rent",
+            "monto": "$31,900"
+          },
+          {
+            "dia": "Thu",
+            "folio": "A-1043",
+            "proveedor": "Suministros del Centro",
+            "monto": "$48,720"
+          }
+        ],
+        "alerta": "Same invoice number, same amount: possible duplicate payment.",
+        "detener": "Stop the payment",
+        "correcto": "It's correct",
+        "detenido": "Payment stopped. Purchasing was notified.",
+        "marcado": "Done, marked as correct."
+      },
+      "chat": {
+        "pensando": "Thinking",
+        "preguntas": [
+          {
+            "q": "Which customers owe me for more than 30 days?",
+            "a": "4 customers, $312,400 in total. The most overdue is at 52 days. Shall I draft a reminder?"
+          },
+          {
+            "q": "How are sales going this month?",
+            "a": "You're at $1.84 million, 12% more than last month. Three customers make up half of sales."
+          },
+          {
+            "q": "What are we running out of?",
+            "a": "3 products are below minimum. At this week's pace, the first one runs out on Thursday. Shall I put together the purchase order?"
+          }
+        ]
+      }
+    },
+    "areas": {
+      "title": "Every area of your company, in one place.",
+      "tabsLabel": "Areas",
+      "items": [
+        {
+          "nombre": "Sales and collections",
+          "periodo": "This month",
+          "barras": [
+            {
+              "label": "Quotes sent",
+              "valor": "42"
+            },
+            {
+              "label": "In negotiation",
+              "valor": "18"
+            },
+            {
+              "label": "Won",
+              "valor": "11"
+            }
+          ],
+          "aviso": "The AI reminds you: 5 customers with overdue payments."
+        },
+        {
+          "nombre": "Operations and inventory",
+          "periodo": "Today",
+          "barras": [
+            {
+              "label": "Orders fulfilled",
+              "valor": "37 of 45"
+            },
+            {
+              "label": "On-time deliveries",
+              "valor": "94%"
+            },
+            {
+              "label": "Product A in stock",
+              "valor": "below minimum"
+            }
+          ],
+          "aviso": "Runs out Thursday. The AI already prepared the purchase order."
+        },
+        {
+          "nombre": "Admin and payments",
+          "periodo": "This week",
+          "barras": [
+            {
+              "label": "Invoices captured by the AI",
+              "valor": "126"
+            },
+            {
+              "label": "Payments scheduled",
+              "valor": "9 of 14"
+            },
+            {
+              "label": "Accounts reconciled",
+              "valor": "75%"
+            }
+          ],
+          "aviso": "A duplicate payment, stopped before it went out."
+        }
+      ],
+      "girosLabel": "The same method works in any industry:",
+      "giros": [
+        "Distribution and retail",
+        "Manufacturing",
+        "Construction",
+        "Agribusiness",
+        "Professional services",
+        "Private healthcare",
+        "Education",
+        "Hospitality"
+      ]
+    },
+    "casos": {
+      "tabsLabel": "Cases",
+      "ver": "See the case",
+      "borrador": "Draft: figures pending approval from Vegemex",
+      "items": [
+        {
+          "tab": "Vegemex",
+          "tag": "Vegemex case · Agri-export",
+          "titulo": "From one spreadsheet per area to a single AI-powered system.",
+          "metricas": [
+            {
+              "valor": "259",
+              "label": "changes requested by their team in 7 weeks"
+            },
+            {
+              "valor": "3 of 4",
+              "label": "ship in under 24 hours"
+            },
+            {
+              "valor": "98 of 99",
+              "label": "fields the AI fills in correctly"
+            }
+          ]
+        },
+        {
+          "tab": "Eyplease",
+          "tag": "Eyplease case · Direct sales",
+          "titulo": "Personalized materials for thousands of customers, without making them by hand.",
+          "metricas": [
+            {
+              "valor": "+2M",
+              "label": "designs generated"
+            },
+            {
+              "valor": "72 h",
+              "label": "saved for 90% of their customers"
+            },
+            {
+              "valor": "50K",
+              "label": "deliveries per month"
+            }
+          ]
+        }
+      ]
+    },
+    "como": {
+      "title": "See your system working before you commit.",
+      "pasos": [
+        {
+          "titulo": "Walkthrough",
+          "texto": "We see how your team works today."
+        },
+        {
+          "titulo": "Prototype in 2 weeks",
+          "texto": "Clickable, with your processes."
+        },
+        {
+          "titulo": "Module by module",
+          "texto": "In use from the first weeks."
+        },
+        {
+          "titulo": "Same-day changes",
+          "texto": "Ask for a tweak and it ships today."
+        }
+      ]
+    },
+    "porQue": {
+      "items": [
+        {
+          "valor": "10+ years",
+          "texto": "building real software"
+        },
+        {
+          "valor": "Direct",
+          "texto": "you talk to the people who build your system"
+        },
+        {
+          "valor": "Same day",
+          "texto": "for most changes"
+        }
+      ],
+      "clientes": "Clients"
+    },
+    "cierre": {
+      "title": "Does your operation live in Excel?",
+      "body": "Let's talk for 30 minutes.",
+      "whatsapp": "WhatsApp",
+      "alt": "or email us at"
+    },
+    "pie": {
+      "tagline": "The new web development is with AI.",
+      "nav": "Footer",
+      "casos": "Cases",
+      "servicios": "Services",
+      "contacto": "Contact",
+      "hecho": "Made in Mexico"
     }
   }
 }

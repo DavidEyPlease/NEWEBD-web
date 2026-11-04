@@ -8,6 +8,7 @@ import { Logo } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
+import { useHomeSlides } from "@/lib/hooks/use-home-slides";
 import { useIsMobile } from "@/lib/hooks/use-is-mobile";
 import { cn } from "@/lib/utils";
 
@@ -17,15 +18,23 @@ const NAV: { href: "/servicios" | "/portafolio" | "/contacto"; key: "servicios" 
   { href: "/contacto", key: "contacto" },
 ];
 
-const EXPERIENCE_ROUTES = ["/", "/contacto"];
+/** Anclas del home (diseño aprobado del 2026-11-03). */
+const HOME_NAV = [
+  { hash: "#demo", key: "demo" },
+  { hash: "#casos", key: "casos" },
+  { hash: "#como", key: "como" },
+] as const;
 
 export function Header() {
   const t = useTranslations("header");
+  const tHome = useTranslations("home.nav");
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  // En mobile las rutas "experience" son scroll natural, así que el header
-  // debe comportarse igual que en una página tradicional.
-  const isExperience = EXPERIENCE_ROUTES.includes(pathname) && !isMobile;
+  const homeSlides = useHomeSlides();
+  const isHome = pathname === "/";
+  // Las rutas "experience" van en slides solo en escritorio; si no, son scroll
+  // natural y el header se comporta como en una página tradicional.
+  const isExperience = isHome ? homeSlides : pathname === "/contacto" && !isMobile;
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -53,7 +62,21 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8">
         <Logo size="sm" />
 
-        {!isExperience && (
+        {isHome && (
+          <nav aria-label={tHome("label")} className="hidden items-center gap-1 lg:flex">
+            {HOME_NAV.map((item) => (
+              <a
+                key={item.hash}
+                href={item.hash}
+                className="rounded-full px-4 py-2 text-sm font-medium text-foreground-muted transition-colors hover:text-foreground"
+              >
+                {tHome(item.key)}
+              </a>
+            ))}
+          </nav>
+        )}
+
+        {!isExperience && !isHome && (
           <nav className="hidden items-center gap-1 md:flex">
             {NAV.map((item) => (
               <Link
@@ -90,7 +113,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             className={cn(
               "inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground ring-1 ring-inset ring-border-strong",
-              isExperience ? "" : "md:hidden",
+              isHome ? "lg:hidden" : isExperience ? "" : "md:hidden",
             )}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -101,7 +124,18 @@ export function Header() {
       {open && (
         <div className="border-t border-border bg-background/95 backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4 sm:px-8">
-            {NAV.map((item) => (
+            {isHome &&
+              HOME_NAV.map((item) => (
+                <a
+                  key={item.hash}
+                  href={item.hash}
+                  onClick={() => setOpen(false)}
+                  className="rounded-xl px-4 py-3 text-base text-foreground-muted transition-colors hover:bg-foreground/[0.04] hover:text-foreground"
+                >
+                  {tHome(item.key)}
+                </a>
+              ))}
+            {!isHome && NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

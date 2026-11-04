@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentType } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { useScrollSlides } from "@/components/experience/use-scroll-slides";
@@ -30,11 +30,40 @@ export function ScrollExperience({ slides }: Props) {
   const total = slides.length;
   const { index, direction, goTo, next, prev } = useScrollSlides({ total });
 
+  // Los enlaces de ancla (#demo, #casos…) llevan al slide con ese id,
+  // también al llegar con el ancla en la URL.
+  const ids = slides.map((s) => s.id).join("|");
+  const goToRef = useRef(goTo);
+  useEffect(() => {
+    goToRef.current = goTo;
+  }, [goTo]);
+
+  useEffect(() => {
+    const lista = ids.split("|");
+    const indiceDe = (hash: string) => lista.indexOf(decodeURIComponent(hash.replace(/^#/, "")));
+
+    const inicial = indiceDe(window.location.hash);
+    if (inicial > 0) goToRef.current(inicial);
+
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const enlace = (e.target as Element | null)?.closest?.('a[href^="#"]');
+      if (!enlace) return;
+      const i = indiceDe(enlace.getAttribute("href") ?? "");
+      if (i < 0) return;
+      e.preventDefault();
+      goToRef.current(i);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [ids]);
+
   const Current = slides[index].Component;
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-background">
-      <AnimatePresence mode="wait" custom={direction}>
+      {/* initial={false}: el primer slide aparece sin animación (sin parpadeo al hidratar). */}
+      <AnimatePresence mode="wait" custom={direction} initial={false}>
         <motion.div
           key={slides[index].id}
           custom={direction}
@@ -65,7 +94,8 @@ export function ScrollExperience({ slides }: Props) {
         labels={slides.map((s) => s.label)}
       />
 
-      {index < total - 1 && <ScrollHint />}
+      {/* En pantallas bajas la leyenda se encima con el contenido: solo se muestra con altura de sobra. */}
+      {index < total - 1 && <ScrollHint className="[@media(max-height:799px)]:hidden" />}
     </div>
   );
 }

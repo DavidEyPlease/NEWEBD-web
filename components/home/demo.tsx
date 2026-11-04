@@ -1,0 +1,466 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { Check, TriangleAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
+
+import { Isotipo } from "@/components/brand/isotipo";
+import { useClock } from "@/lib/hooks/use-clock";
+import { cn } from "@/lib/utils";
+
+import {
+  Contenedor,
+  DatosDeEjemplo,
+  GRAD_PESTANA,
+  Pestana,
+  Punto,
+  Seccion,
+  teclasDePestanas,
+  useMenosMovimiento,
+  type Modo,
+} from "./comun";
+
+/*
+ * Línea de tiempo (en ticks de 100 ms, igual que el diseño aprobado):
+ * cada pestaña dura 9 s y avanza sola hasta que la persona toca algo.
+ */
+const CICLO = 90;
+/** Momento en que aparece cada campo de la factura. */
+const T_CAMPOS = [8, 13, 18, 23, 28];
+/** Momento en que aparece cada renglón del plan del día. */
+const T_PLAN = [6, 13, 20, 27];
+const COLOR_PLAN = ["#ff24b8", "#bd41e0", "#6d88ff", "#4f9ccc"];
+/** Renglones de pago que son el mismo pago repetido. */
+const DUPLICADO = [true, false, false, true];
+/** Pausa de «pensando» antes de que la IA escriba. */
+const PENSAR = 8;
+/** Letras por tick al escribir la respuesta. */
+const LETRAS = 3;
+/** Al confirmar o detener, el tiempo se adelanta para mostrar el final. */
+const AL_FINAL = 40;
+
+type Estado = {
+  manual: boolean;
+  pestana: number;
+  inicio: number;
+  confirmado: boolean;
+  duplicado: null | "detenido" | "correcto";
+  pregunta: number | null;
+  inicioPregunta: number;
+};
+
+const INICIAL: Estado = {
+  manual: false,
+  pestana: 0,
+  inicio: 0,
+  confirmado: false,
+  duplicado: null,
+  pregunta: null,
+  inicioPregunta: 0,
+};
+
+export function HomeDemo({ modo }: { modo: Modo }) {
+  const t = useTranslations("home.demo");
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref, { amount: 0.25 });
+  const reducido = useMenosMovimiento();
+  const reloj = useClock(visible && !reducido);
+  const [e, setE] = useState<Estado>(INICIAL);
+
+  // Con «reducir movimiento» no avanza sola y todo se ve terminado.
+  const sola = !e.manual && !reducido;
+  const pestana = sola ? Math.floor(reloj / CICLO) % 4 : e.pestana;
+  const tiempo = reducido ? 999 : sola ? reloj % CICLO : reloj - e.inicio;
+  const avance = sola ? Math.min(100, Math.round(((reloj % CICLO) / CICLO) * 100)) : 100;
+
+  const irA = (i: number, extra: Partial<Estado> = {}) =>
+    setE({ ...INICIAL, manual: true, pestana: i, inicio: reloj, ...extra });
+
+  const tabs = t.raw("tabs") as string[];
+
+  return (
+    <Seccion
+      id="demo"
+      modo={modo}
+      ref={ref}
+      className={modo === "apilado" ? "py-14 md:py-24" : undefined}
+    >
+      <Contenedor modo={modo}>
+        <h2 className="text-center text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
+          {t("title")}
+        </h2>
+
+        <div
+          role="tablist"
+          aria-label={t("tabsLabel")}
+          onKeyDown={(ev) => teclasDePestanas(ev, 4, pestana, (i) => irA(i))}
+          className={cn(
+            "mx-auto flex flex-wrap justify-center gap-2",
+            modo === "slide" ? "mt-6" : "mt-8",
+          )}
+        >
+          {tabs.map((nombre, i) => (
+            <Pestana
+              key={nombre}
+              activa={pestana === i}
+              controla="demo-panel"
+              onClick={() => irA(i)}
+            >
+              {nombre}
+            </Pestana>
+          ))}
+        </div>
+        <div aria-hidden className="mx-auto mt-3.5 h-[3px] max-w-[360px] overflow-hidden rounded-[3px] bg-foreground/[0.08]">
+          <div
+            className="h-full transition-[width] duration-100 ease-linear"
+            style={{ width: `${avance}%`, background: "linear-gradient(90deg,#ff24b8,#6cbde7)" }}
+          />
+        </div>
+
+        <div
+          id="demo-panel"
+          role="tabpanel"
+          aria-label={tabs[pestana]}
+          className={cn(
+            "relative mx-auto mt-7 max-w-[940px] overflow-hidden rounded-3xl border border-border-strong bg-[#140530] p-5 sm:p-[clamp(20px,3vw,36px)]",
+            // En teléfono las pestañas miden distinto: un mínimo alto evita que la página brinque.
+            modo === "slide" ? "min-h-[410px]" : "min-h-[600px] sm:min-h-[430px]",
+          )}
+        >
+          {pestana === 0 && (
+            <Captura
+              tiempo={tiempo}
+              confirmado={e.confirmado}
+              onConfirmar={() =>
+                setE((s) => ({ ...s, confirmado: true, manual: true, pestana: 0, inicio: reloj - AL_FINAL }))
+              }
+            />
+          )}
+          {pestana === 1 && <Plan tiempo={tiempo} />}
+          {pestana === 2 && (
+            <Pagos
+              tiempo={tiempo}
+              resultado={e.duplicado}
+              onResolver={(r) =>
+                setE((s) => ({ ...s, duplicado: r, manual: true, pestana: 2, inicio: reloj - AL_FINAL }))
+              }
+            />
+          )}
+          {pestana === 3 && (
+            <Chat
+              tiempo={tiempo}
+              reloj={reloj}
+              reducido={reducido}
+              pregunta={e.pregunta}
+              inicioPregunta={e.inicioPregunta}
+              onPreguntar={(i) =>
+                irA(3, { pregunta: i, inicioPregunta: reloj, inicio: reloj - AL_FINAL })
+              }
+            />
+          )}
+          {/* Arriba a la derecha: abajo lo tapa el botón del chat en pantallas bajas. */}
+          <DatosDeEjemplo className="mt-6 text-right text-[11px] sm:absolute sm:top-3.5 sm:right-5 sm:mt-0" />
+        </div>
+      </Contenedor>
+    </Seccion>
+  );
+}
+
+/* ---------- 1. Captura por ti: la IA lee la factura y llena los campos ---------- */
+
+function Captura({
+  tiempo,
+  confirmado,
+  onConfirmar,
+}: {
+  tiempo: number;
+  confirmado: boolean;
+  onConfirmar: () => void;
+}) {
+  const t = useTranslations("home.demo.captura");
+  const campos = t.raw("campos") as { label: string; valor: string }[];
+  const escaneando = tiempo < 30;
+  const lista = tiempo >= 32 && !confirmado;
+  const estado = confirmado ? t("guardada") : escaneando ? t("leyendo") : t("lista");
+
+  return (
+    <div className="nw-fade flex flex-wrap items-stretch gap-5 sm:gap-7">
+      <div className="relative min-w-0 flex-[1_1_280px] overflow-hidden rounded-[14px] bg-foreground p-5 text-ink-900 sm:p-6">
+        <p className="text-[11px] font-bold tracking-[0.2em] text-[#6a5f8c]">{t("documento")}</p>
+        <p className="mt-1 text-xl font-bold">{t("folio")}</p>
+        <p className="mt-3.5 text-[13px] font-semibold">{t("proveedor")}</p>
+        <p className="mt-0.5 text-xs text-[#6a5f8c]">{t("fecha")}</p>
+        <div className="mt-[18px] flex justify-between gap-3 border-t border-[#ddd6f3] pt-3 text-xs">
+          <span>{t("concepto")}</span>
+          <span>{t("importe")}</span>
+        </div>
+        <div className="mt-2 flex justify-between text-xs text-[#6a5f8c]">
+          <span>{t("iva")}</span>
+          <span>{t("ivaMonto")}</span>
+        </div>
+        <div className="mt-3 flex justify-between border-t border-[#ddd6f3] pt-3 text-sm font-bold">
+          <span>{t("total")}</span>
+          <span>{t("totalMonto")}</span>
+        </div>
+        <div aria-hidden className="mt-[18px] hidden flex-col gap-1.5 sm:flex">
+          <span className="h-1.5 w-[90%] rounded-[3px] bg-[#e6e0f7]" />
+          <span className="h-1.5 w-[70%] rounded-[3px] bg-[#e6e0f7]" />
+        </div>
+        {escaneando && (
+          <div
+            aria-hidden
+            className="nw-scan absolute inset-x-0 h-[3px]"
+            style={{
+              background: "linear-gradient(90deg, transparent, #ff24b8, #6cbde7, transparent)",
+              boxShadow: "0 0 24px 6px rgba(189,65,224,0.45)",
+            }}
+          />
+        )}
+      </div>
+
+      <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-2.5">
+        <p className="mb-1 inline-flex items-center gap-2 text-[13px] font-semibold text-foreground-muted">
+          <Punto color="#ff24b8" pulso />
+          {estado}
+        </p>
+        {campos.map((c, i) => {
+          const listo = tiempo >= T_CAMPOS[i];
+          return (
+            <div
+              key={c.label}
+              className="flex min-h-11 items-center gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-3.5 py-2.5"
+            >
+              <span className="w-[76px] flex-none text-xs text-[#9b93b8] sm:w-[92px]">{c.label}</span>
+              {listo ? (
+                <span className="nw-in flex-1 text-sm font-medium">{c.valor}</span>
+              ) : (
+                <span aria-hidden className="nw-pulse h-2 max-w-[140px] flex-1 rounded bg-foreground/[0.12]" />
+              )}
+            </div>
+          );
+        })}
+        {lista && (
+          <button
+            type="button"
+            onClick={onConfirmar}
+            className="nw-in mt-1.5 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-full px-[22px] text-sm font-semibold text-white"
+            style={{ backgroundImage: GRAD_PESTANA }}
+          >
+            {t("confirmar")}
+          </button>
+        )}
+        {confirmado && (
+          <p className="nw-in mt-1.5 inline-flex items-center gap-2.5 text-sm font-semibold text-brand-cyan">
+            <Check aria-hidden size={18} strokeWidth={2.4} />
+            {t("confirmado")}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 2. Qué toca hoy: la IA arma el plan del día ---------- */
+
+function Plan({ tiempo }: { tiempo: number }) {
+  const t = useTranslations("home.demo.plan");
+  const items = t.raw("items") as { texto: string; accion: string }[];
+  return (
+    <div className="nw-fade mx-auto max-w-[620px]">
+      <p className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground-muted">
+        <Punto color="#6cbde7" pulso />
+        {t("estado")}
+      </p>
+      <p className="mt-3 mb-[18px] text-[22px] font-semibold">{t("saludo")}</p>
+      <div className="flex flex-col gap-2.5">
+        {items.map((item, i) =>
+          tiempo >= T_PLAN[i] ? (
+            <div
+              key={item.texto}
+              className="nw-in flex items-center gap-3.5 rounded-[14px] border border-foreground/10 bg-foreground/[0.04] px-4 py-3.5"
+            >
+              <span
+                aria-hidden
+                className="inline-flex size-[30px] flex-none items-center justify-center rounded-[9px] text-[13px] font-bold text-white"
+                style={{ background: COLOR_PLAN[i] }}
+              >
+                {i + 1}
+              </span>
+              <span className="flex-1 text-[15px]">{item.texto}</span>
+              <span className="text-xs font-semibold text-brand-cyan">{item.accion}</span>
+            </div>
+          ) : null,
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 3. Lo que no cuadra: la IA detecta un pago duplicado ---------- */
+
+function Pagos({
+  tiempo,
+  resultado,
+  onResolver,
+}: {
+  tiempo: number;
+  resultado: null | "detenido" | "correcto";
+  onResolver: (r: "detenido" | "correcto") => void;
+}) {
+  const t = useTranslations("home.demo.pagos");
+  const filas = t.raw("filas") as { dia: string; folio: string; proveedor: string; monto: string }[];
+  const resaltar = tiempo >= 15;
+  const alerta = tiempo >= 22 && !resultado;
+
+  return (
+    <div className="nw-fade mx-auto max-w-[680px]">
+      <p className="mb-4 text-[13px] font-semibold text-foreground-muted">{t("titulo")}</p>
+      <div className="flex flex-col gap-2">
+        {filas.map((f, i) => {
+          const marcado = DUPLICADO[i] && resaltar;
+          return (
+            <div
+              key={`${f.dia}-${f.folio}`}
+              className={cn(
+                "flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm transition-colors duration-[400ms] sm:gap-3 sm:px-4",
+                marcado
+                  ? "border-brand-magenta/50 bg-brand-magenta/10"
+                  : "border-border bg-foreground/[0.03]",
+              )}
+            >
+              <span className="w-9 flex-none text-xs text-[#9b93b8] sm:w-11">{f.dia}</span>
+              <span className="w-[60px] flex-none font-semibold sm:w-16">{f.folio}</span>
+              <span className="min-w-0 flex-1 truncate text-foreground-muted">{f.proveedor}</span>
+              <span className="flex-none font-semibold">{f.monto}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {alerta && (
+        <div className="nw-in mt-[18px] flex flex-wrap items-center gap-3.5 rounded-[14px] border border-brand-magenta/45 bg-brand-magenta/10 px-[18px] py-4">
+          <TriangleAlert aria-hidden size={22} color="#ff7ad3" strokeWidth={2} />
+          <span className="min-w-[200px] flex-1 text-sm font-medium">{t("alerta")}</span>
+          <button
+            type="button"
+            onClick={() => onResolver("detenido")}
+            className="min-h-10 cursor-pointer rounded-full bg-brand-magenta px-4 text-[13px] font-semibold text-white"
+          >
+            {t("detener")}
+          </button>
+          <button
+            type="button"
+            onClick={() => onResolver("correcto")}
+            className="min-h-10 cursor-pointer rounded-full border border-foreground/25 bg-transparent px-4 text-[13px] font-semibold text-foreground"
+          >
+            {t("correcto")}
+          </button>
+        </div>
+      )}
+      {resultado && (
+        <p className="nw-in mt-[18px] inline-flex items-center gap-2.5 text-sm font-semibold text-brand-cyan">
+          <Check aria-hidden size={18} strokeWidth={2.4} />
+          {resultado === "detenido" ? t("detenido") : t("marcado")}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 4. Pregúntale: chat con respuestas que se escriben ---------- */
+
+function Chat({
+  tiempo,
+  reloj,
+  reducido,
+  pregunta,
+  inicioPregunta,
+  onPreguntar,
+}: {
+  tiempo: number;
+  reloj: number;
+  reducido: boolean;
+  pregunta: number | null;
+  inicioPregunta: number;
+  onPreguntar: (i: number) => void;
+}) {
+  const t = useTranslations("home.demo.chat");
+  const preguntas = t.raw("preguntas") as { q: string; a: string }[];
+
+  // Sin que nadie toque, a los 0.6 s se hace sola la primera pregunta.
+  const actual = pregunta ?? (tiempo >= 6 ? 0 : null);
+  const transcurrido = reducido ? 999 : pregunta != null ? reloj - inicioPregunta : tiempo - 6;
+  const pensando = actual != null && transcurrido >= 0 && transcurrido < PENSAR;
+  const completa = actual != null ? preguntas[actual].a : "";
+  const letras = Math.max(0, (transcurrido - PENSAR) * LETRAS);
+  const escribiendo = letras < completa.length;
+
+  return (
+    <div className="nw-fade mx-auto flex max-w-[680px] flex-col gap-3.5">
+      <div className="flex flex-wrap gap-2">
+        {preguntas.map((p, i) => {
+          const activa = actual === i;
+          return (
+            <button
+              key={p.q}
+              type="button"
+              aria-pressed={activa}
+              onClick={() => onPreguntar(i)}
+              className={cn(
+                "min-h-10 cursor-pointer rounded-full border px-4 py-2 text-left text-[13px] font-medium text-foreground transition-colors",
+                activa
+                  ? "border-brand-cyan/70 bg-brand-cyan/[0.14]"
+                  : "border-border-strong bg-foreground/[0.04] hover:bg-foreground/[0.08]",
+              )}
+            >
+              {p.q}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex min-h-[250px] flex-col gap-3 pt-2">
+        {actual != null && (
+          <div
+            key={`q-${actual}`}
+            className="nw-in max-w-[80%] self-end rounded-[16px_16px_4px_16px] px-4 py-3 text-[15px] text-white"
+            style={{ background: "linear-gradient(90deg,#bd41e0,#6d88ff)" }}
+          >
+            {preguntas[actual].q}
+          </div>
+        )}
+        {pensando && (
+          <div
+            role="status"
+            aria-label={t("pensando")}
+            className="inline-flex gap-1.5 self-start rounded-[16px_16px_16px_4px] bg-ink-800 px-4 py-3.5"
+          >
+            {[0, 0.2, 0.4].map((d) => (
+              <span
+                key={d}
+                aria-hidden
+                className="nw-pulse size-[7px] rounded-full bg-foreground-muted"
+                style={{ animationDelay: `${d}s` }}
+              />
+            ))}
+          </div>
+        )}
+        {actual != null && transcurrido >= PENSAR && (
+          <div className="flex max-w-[85%] items-start gap-3 self-start">
+            <Isotipo size={30} ariaLabel="NEWEBD" className="mt-2 flex-none" />
+            <div className="rounded-[16px_16px_16px_4px] bg-ink-800 px-4 py-3 text-[15px] leading-[1.55]">
+              {completa.slice(0, letras)}
+              {escribiendo && (
+                <span
+                  aria-hidden
+                  className="nw-caret ml-0.5 inline-block h-4 w-0.5 bg-brand-cyan align-[-2px]"
+                />
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

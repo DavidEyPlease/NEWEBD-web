@@ -133,3 +133,45 @@ body {
   background: var(--color-brand-purple);
   color: var(--color-foreground);
 }
+
+/* ------------------------------------------------------------------
+ * Home: animaciones de las demos (mismos tiempos que el diseño aprobado
+ * del 2026-11-03). Con «reducir movimiento» se quedan quietas.
+ * ------------------------------------------------------------------ */
+@keyframes nwFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes nwIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes nwFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nwScan { 0% { top: 4%; } 100% { top: 94%; } }
+@keyframes nwGrow { from { width: 0; } }
+@keyframes nwMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes nwPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+@keyframes nwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes nwBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(2deg); } }
+
+.nw-float { animation: nwFloat 5s ease-in-out infinite; }
+.nw-in { animation: nwIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.nw-fade { animation: nwFade 0.5s ease both; }
+.nw-scan { animation: nwScan 1.4s ease-in-out infinite alternate; }
+.nw-grow { animation: nwGrow 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.nw-marquee { animation: nwMarquee 30s linear infinite; }
+.nw-pulse { animation: nwPulse 1.2s ease-in-out infinite; }
+.nw-caret { animation: nwBlink 1s step-end infinite; }
+.nw-bob { animation: nwBob 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-float, .nw-in, .nw-fade, .nw-scan, .nw-grow, .nw-marquee, .nw-pulse, .nw-caret, .nw-bob {
+    animation: none !important;
+  }
+}
+
+/* Degradado oficial horizontal (botones y textos del home). */
+@utility gradient-brand-x {
+  background-image: linear-gradient(90deg, #ff24b8 0%, #bd41e0 35%, #6d88ff 70%, #6cbde7 100%);
+}
+
+@utility text-gradient-brand-x {
+  background-image: linear-gradient(90deg, #ff24b8 0%, #bd41e0 35%, #6d88ff 70%, #6cbde7 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

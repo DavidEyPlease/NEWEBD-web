@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Isotipo } from "@/components/brand/isotipo";
 import { Container } from "@/components/ui/container";
 import { getServices } from "@/lib/content/services";
+import { WHATSAPP_URL } from "@/lib/contacto";
 
 /**
  * Versión mobile de /contacto: scroll natural con Hero + canales + form.
@@ -74,7 +75,7 @@ export function MobileContacto() {
         <Container size="wide">
           <div className="mx-auto grid max-w-3xl gap-3">
             <motion.a
-              href="https://wa.me/5210000000000"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 14 }}
