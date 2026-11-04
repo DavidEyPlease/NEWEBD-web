@@ -38,6 +38,14 @@ const SUBIDA = 18;
  */
 const CON_CIFRAS = [!CASO_VEGEMEX_BORRADOR, true];
 
+/*
+ * Solo alterna sola si todos los casos traen cifras: si no, la tarjeta cambia
+ * mucho de alto y la página brinca en el teléfono. Mientras tanto arranca en
+ * el primer caso con cifras (así los contadores suben al entrar).
+ */
+const ROTAR = CON_CIFRAS.every(Boolean);
+const INICIAL = Math.max(0, CON_CIFRAS.indexOf(true));
+
 const ENLACES = [
   CASO_VEGEMEX_BORRADOR
     ? ({ pathname: "/portafolio/[slug]", params: { slug: "vegemex" } } as const)
@@ -67,13 +75,17 @@ export function HomeCasos({ modo }: { modo: Modo }) {
   const reloj = useClock(visible && !reducido);
   const [elegido, setElegido] = useState<{ caso: number; desde: number } | null>(null);
 
-  const caso = elegido ? elegido.caso : reducido ? 0 : Math.floor(reloj / CICLO) % 2;
+  const caso = elegido
+    ? elegido.caso
+    : reducido || !ROTAR
+      ? INICIAL
+      : Math.floor(reloj / CICLO) % 2;
 
   // Fracción de la subida de las cifras (curva que frena al final).
   // En el HTML del servidor van completas; en el navegador arrancan en 0.
   let fraccion = 1;
   if (enNavegador && !reducido) {
-    const desde = elegido ? reloj - elegido.desde : reloj % CICLO;
+    const desde = elegido ? reloj - elegido.desde : ROTAR ? reloj % CICLO : reloj;
     const p = Math.min(1, Math.max(0, desde) / SUBIDA);
     fraccion = 1 - Math.pow(1 - p, 3);
   }
