@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ChatMessage, ChatStreamEvent } from "@/lib/agent/types";
+import { medir } from "@/lib/analitica";
 
 const SESSION_STORAGE_KEY = "newebd-chat-session";
 const HISTORY_STORAGE_KEY = "newebd-chat-history";
@@ -171,6 +172,9 @@ export function useChat({ welcomeText, locale }: UseChatOptions) {
   );
 
   function handleEvent(event: ChatStreamEvent, assistantId: string) {
+    if (event.type === "lead_saved" && event.success) {
+      medir("chat-lead");
+    }
     setMessages((prev) =>
       prev.map((m) => {
         if (m.id !== assistantId) return m;

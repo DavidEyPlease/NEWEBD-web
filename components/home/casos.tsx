@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { medir } from "@/lib/analitica";
 import { CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex-borrador";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
@@ -93,7 +94,10 @@ export function HomeCasos({ modo }: { modo: Modo }) {
   const casos = t.raw("items") as Caso[];
   const actual = casos[caso];
   const cifras = CON_CIFRAS[caso] ? actual.metricas : [];
-  const elegir = (i: number) => setElegido({ caso: i, desde: reloj });
+  const elegir = (i: number) => {
+    setElegido({ caso: i, desde: reloj });
+    medir("caso", { caso: casos[i]?.tab ?? String(i), accion: "pestana" });
+  };
 
   return (
     <Seccion
@@ -142,6 +146,7 @@ export function HomeCasos({ modo }: { modo: Modo }) {
               </h2>
               <Link
                 href={ENLACES[caso]}
+                onClick={() => medir("caso", { caso: actual.tab, accion: "ver" })}
                 className="mt-7 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-foreground px-[22px] text-[15px] font-semibold text-ink-900 transition-transform hover:-translate-y-0.5"
               >
                 {t("ver")}

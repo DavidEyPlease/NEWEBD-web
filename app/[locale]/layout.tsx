@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import "../globals.css";
 
+import { Medidor } from "@/components/analitica/medidor";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { FooterConditional } from "@/components/layout/footer-conditional";
 import { Header } from "@/components/layout/header";
@@ -101,6 +102,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           <main className="flex-1">{children}</main>
           <FooterConditional />
           <ChatWidget />
+          {/* Analítica propia, sin cookies ni terceros: ver lib/analitica.ts */}
+          <Medidor />
         </NextIntlClientProvider>
       </body>
     </html>

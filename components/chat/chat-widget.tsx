@@ -9,6 +9,7 @@ import { Isotipo } from "@/components/brand/isotipo";
 import { useChat } from "@/components/chat/use-chat";
 import { ChatMessageBubble } from "@/components/chat/chat-message";
 import { usePathname } from "@/i18n/navigation";
+import { medir } from "@/lib/analitica";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,6 +49,8 @@ export function ChatWidget() {
 
   const handleSend = () => {
     if (!draft.trim() || status === "streaming") return;
+    // El primer mensaje de cada conversación dice que alguien sí platicó con el chat.
+    if (!messages.some((m) => m.role === "user")) medir("chat-mensaje");
     sendMessage(draft);
     setDraft("");
   };
@@ -70,7 +73,10 @@ export function ChatWidget() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setOpen(true);
+              medir("chat-abierto");
+            }}
             aria-label={t("openLabel")}
             className="group fixed bottom-6 right-6 z-40 inline-flex h-14 items-center gap-2 rounded-full p-[1px] gradient-brand shadow-[0_20px_60px_-15px_rgba(189,65,224,0.7)] transition-transform hover:scale-105 sm:bottom-8 sm:right-8"
           >

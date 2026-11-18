@@ -6,6 +6,7 @@ import { Check, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
+import { DEMO_PESTANAS, DEMO_PREGUNTAS, medir } from "@/lib/analitica";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +77,11 @@ export function HomeDemo({ modo }: { modo: Modo }) {
 
   const irA = (i: number, extra: Partial<Estado> = {}) =>
     setE({ ...INICIAL, manual: true, pestana: i, inicio: reloj, ...extra });
+  // Elegida a mano (clic o teclado): se cuenta; el avance solo, no.
+  const elegir = (i: number) => {
+    irA(i);
+    medir("demo-pestana", { pestana: DEMO_PESTANAS[i] ?? String(i) });
+  };
 
   const tabs = t.raw("tabs") as string[];
 
@@ -94,7 +100,7 @@ export function HomeDemo({ modo }: { modo: Modo }) {
         <div
           role="tablist"
           aria-label={t("tabsLabel")}
-          onKeyDown={(ev) => teclasDePestanas(ev, 4, pestana, (i) => irA(i))}
+          onKeyDown={(ev) => teclasDePestanas(ev, 4, pestana, elegir)}
           className={cn(
             "mx-auto flex flex-wrap justify-center gap-2",
             modo === "slide" ? "mt-6" : "mt-8",
@@ -105,7 +111,7 @@ export function HomeDemo({ modo }: { modo: Modo }) {
               key={nombre}
               activa={pestana === i}
               controla="demo-panel"
-              onClick={() => irA(i)}
+              onClick={() => elegir(i)}
             >
               {nombre}
             </Pestana>
@@ -132,9 +138,10 @@ export function HomeDemo({ modo }: { modo: Modo }) {
             <Captura
               tiempo={tiempo}
               confirmado={e.confirmado}
-              onConfirmar={() =>
-                setE((s) => ({ ...s, confirmado: true, manual: true, pestana: 0, inicio: reloj - AL_FINAL }))
-              }
+              onConfirmar={() => {
+                setE((s) => ({ ...s, confirmado: true, manual: true, pestana: 0, inicio: reloj - AL_FINAL }));
+                medir("demo-confirmar");
+              }}
             />
           )}
           {pestana === 1 && <Plan tiempo={tiempo} />}
@@ -142,9 +149,10 @@ export function HomeDemo({ modo }: { modo: Modo }) {
             <Pagos
               tiempo={tiempo}
               resultado={e.duplicado}
-              onResolver={(r) =>
-                setE((s) => ({ ...s, duplicado: r, manual: true, pestana: 2, inicio: reloj - AL_FINAL }))
-              }
+              onResolver={(r) => {
+                setE((s) => ({ ...s, duplicado: r, manual: true, pestana: 2, inicio: reloj - AL_FINAL }));
+                medir("demo-pago", { accion: r === "detenido" ? "detener" : "es-correcto" });
+              }}
             />
           )}
           {pestana === 3 && (
@@ -154,9 +162,10 @@ export function HomeDemo({ modo }: { modo: Modo }) {
               reducido={reducido}
               pregunta={e.pregunta}
               inicioPregunta={e.inicioPregunta}
-              onPreguntar={(i) =>
-                irA(3, { pregunta: i, inicioPregunta: reloj, inicio: reloj - AL_FINAL })
-              }
+              onPreguntar={(i) => {
+                irA(3, { pregunta: i, inicioPregunta: reloj, inicio: reloj - AL_FINAL });
+                medir("demo-pregunta", { pregunta: DEMO_PREGUNTAS[i] ?? String(i) });
+              }}
             />
           )}
           {/* Arriba a la derecha: abajo lo tapa el botón del chat en pantallas bajas. */}
