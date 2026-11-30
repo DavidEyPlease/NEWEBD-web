@@ -78,12 +78,12 @@ export function ChatWidget() {
               medir("chat-abierto");
             }}
             aria-label={t("openLabel")}
-            className="group fixed bottom-6 right-6 z-40 inline-flex h-14 items-center gap-2 rounded-full p-[1px] gradient-brand shadow-[0_20px_60px_-15px_rgba(189,65,224,0.7)] transition-transform hover:scale-105 sm:bottom-8 sm:right-8"
+            className="group fixed bottom-6 right-6 z-40 inline-flex h-14 items-center gap-2 rounded-full p-[1px] gradient-brand shadow-[0_20px_60px_-15px_rgb(83_105_242/0.6)] transition-transform hover:scale-105 sm:bottom-8 sm:right-8"
           >
             <div className="flex h-full items-center gap-2.5 rounded-full bg-ink-900 pl-3 pr-5">
-              <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full gradient-brand">
+              <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950 ring-1 ring-inset ring-border">
                 <Isotipo size={22} />
-                <span className="absolute -top-0.5 -right-0.5 inline-flex h-2.5 w-2.5 rounded-full bg-brand-cyan ring-2 ring-ink-900 animate-pulse" />
+                <span className="absolute -top-0.5 -right-0.5 inline-flex h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-ink-900 animate-pulse" />
               </span>
               <span className="hidden text-sm font-semibold tracking-wide text-foreground sm:inline">
                 {t("openText")}
@@ -102,12 +102,12 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-4 bottom-4 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-3xl border border-border-strong bg-ink-900/95 shadow-[0_30px_80px_-20px_rgba(13,4,32,0.8)] backdrop-blur-xl sm:bottom-8 sm:right-8 sm:left-auto sm:h-[640px] sm:w-[400px]"
+            className="fixed inset-x-4 bottom-4 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-3xl border border-border bg-ink-900/95 shadow-[0_30px_80px_-20px_rgb(11_19_36/0.8)] backdrop-blur-xl sm:bottom-8 sm:right-8 sm:left-auto sm:h-[640px] sm:w-[400px]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border bg-foreground/[0.02] px-4 py-3">
               <div className="flex items-center gap-3">
-                <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full gradient-brand">
+                <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950 ring-1 ring-inset ring-border">
                   <Isotipo size={22} />
                 </span>
                 <div>
@@ -115,7 +115,7 @@ export function ChatWidget() {
                     {t("agentName")}
                   </p>
                   <p className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-foreground-subtle">
-                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-brand-cyan animate-pulse" />
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
                     {t("online")}
                   </p>
                 </div>
@@ -155,7 +155,7 @@ export function ChatWidget() {
                 </p>
               )}
               {status === "error" && error && (
-                <div className="rounded-xl border border-brand-magenta/40 bg-brand-magenta/10 px-3 py-2 text-xs text-foreground-muted">
+                <div className="rounded-xl border border-rose-400/40 bg-rose-400/10 px-3 py-2 text-xs text-foreground-muted">
                   {t("errorPrefix")} {error}. {t("errorRetry")}
                 </div>
               )}
@@ -164,14 +164,14 @@ export function ChatWidget() {
             {/* Hint sutil */}
             <div className="border-t border-border bg-foreground/[0.02] px-4 py-2">
               <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground-subtle">
-                <Sparkles size={10} className="text-brand-cyan" />
+                <Sparkles size={10} className="text-accent" />
                 {t("hint")}
               </p>
             </div>
 
             {/* Input */}
             <div className="border-t border-border bg-background/60 p-3">
-              <div className="flex items-end gap-2 rounded-2xl border border-border-strong bg-foreground/[0.02] p-2">
+              <div className="flex items-end gap-2 rounded-2xl border border-border-strong bg-foreground/[0.02] p-2 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-focus focus-within:outline-solid">
                 <textarea
                   ref={inputRef}
                   value={draft}
@@ -190,7 +190,7 @@ export function ChatWidget() {
                   className={cn(
                     "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all",
                     draft.trim() && status !== "streaming"
-                      ? "gradient-brand text-white hover:scale-105"
+                      ? "bg-action text-on-action hover:scale-105 hover:bg-action-hover active:bg-action-active"
                       : "bg-foreground/[0.04] text-foreground-subtle cursor-not-allowed",
                   )}
                 >

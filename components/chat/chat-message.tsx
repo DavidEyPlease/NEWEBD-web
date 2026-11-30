@@ -21,7 +21,7 @@ export function ChatMessageBubble({ message }: Props) {
       className={cn("flex items-start gap-2.5", isUser && "flex-row-reverse")}
     >
       {!isUser && (
-        <div className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-foreground/[0.04] ring-1 ring-inset ring-border-strong">
+        <div className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-foreground/[0.04] ring-1 ring-inset ring-border">
           <Isotipo size={18} />
         </div>
       )}
@@ -30,7 +30,7 @@ export function ChatMessageBubble({ message }: Props) {
         className={cn(
           "max-w-[78%] min-w-0 rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]",
           isUser
-            ? "gradient-brand text-white"
+            ? "bg-action text-on-action"
             : "bg-foreground/[0.04] text-foreground ring-1 ring-inset ring-border",
         )}
       >

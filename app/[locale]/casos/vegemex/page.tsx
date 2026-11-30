@@ -140,9 +140,9 @@ export default async function CasoVegemexPage({ params }: Props) {
   return (
     <>
       {BORRADOR && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-cyan/30 bg-ink-950/95 px-4 py-2.5 text-center text-xs text-foreground-muted backdrop-blur">
-          <span className="font-semibold text-brand-cyan">Borrador interno · no publicar.</span>{" "}
-          Lo subrayado con <span className="font-mono text-brand-cyan">V#</span> está por validar con
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-jade/30 bg-ink-950/95 px-4 py-2.5 text-center text-xs text-foreground-muted backdrop-blur">
+          <span className="font-semibold text-brand-jade">Borrador interno · no publicar.</span>{" "}
+          Lo subrayado con <span className="font-mono text-brand-jade">V#</span> está por validar con
           David y necesita el permiso de Vegemex.
         </div>
       )}
@@ -150,13 +150,13 @@ export default async function CasoVegemexPage({ params }: Props) {
       {/* Portada */}
       <section className="relative overflow-hidden bg-background pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-brand-purple/25 blur-[160px]" />
-          <div className="absolute top-40 -right-40 h-[320px] w-[420px] rounded-full bg-brand-cyan/10 blur-[140px]" />
+          <div className="absolute -top-32 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-brand-azure/25 blur-[160px]" />
+          <div className="absolute top-40 -right-40 h-[320px] w-[420px] rounded-full bg-brand-jade/10 blur-[140px]" />
           <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,#000,transparent_72%)]" />
         </div>
 
         <Container size="default">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-cyan">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-jade">
             Caso de estudio · {CASO_VEGEMEX.industria}
           </p>
           <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-6xl">
@@ -267,7 +267,7 @@ export default async function CasoVegemexPage({ params }: Props) {
                 className="rounded-2xl border border-border bg-foreground/[0.02] p-6 transition-colors hover:border-border-strong"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand-soft ring-1 ring-inset ring-border-strong">
-                  <Icono size={18} className="text-brand-cyan" />
+                  <Icono size={18} className="text-brand-jade" />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-foreground">{titulo}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{texto}</p>
@@ -280,7 +280,7 @@ export default async function CasoVegemexPage({ params }: Props) {
       {/* La IA */}
       <section id="ia" className="relative scroll-mt-24 border-t border-border bg-background py-20 sm:py-28">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute top-1/3 -left-40 h-[420px] w-[520px] rounded-full bg-brand-magenta/10 blur-[160px]" />
+          <div className="absolute top-1/3 -left-40 h-[420px] w-[520px] rounded-full bg-brand-cobalt/10 blur-[160px]" />
         </div>
         <Container size="default">
           <Etiqueta>La IA dentro de la operación</Etiqueta>
@@ -357,7 +357,7 @@ export default async function CasoVegemexPage({ params }: Props) {
             {REGLAS.map(({ icono: Icono, titulo, texto }) => (
               <li key={titulo} className="relative overflow-hidden rounded-2xl border border-border bg-background p-6">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 gradient-brand" />
-                <Icono size={20} className="text-brand-cyan" />
+                <Icono size={20} className="text-brand-jade" />
                 <h3 className="mt-4 text-base font-semibold text-foreground">{titulo}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{texto}</p>
               </li>
@@ -365,7 +365,7 @@ export default async function CasoVegemexPage({ params }: Props) {
           </ol>
 
           <p className="mt-8 flex max-w-3xl items-start gap-3 text-[15px] leading-relaxed text-foreground-muted">
-            <Eye size={18} className="mt-0.5 shrink-0 text-brand-cyan" />
+            <Eye size={18} className="mt-0.5 shrink-0 text-brand-jade" />
             ¿Le pides algo que el sistema todavía no hace? No te dice «no puedo»: te ofrece mandárnoslo
             como solicitud, con la captura de la pantalla.
           </p>
@@ -413,7 +413,7 @@ export default async function CasoVegemexPage({ params }: Props) {
                     aria-hidden
                     className="absolute -left-[37px] top-1 h-3 w-3 rounded-full gradient-brand ring-4 ring-background"
                   />
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-jade">
                     <V n={12}>{hito.fecha}</V>
                   </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-foreground-muted">{hito.texto}</p>
@@ -423,7 +423,7 @@ export default async function CasoVegemexPage({ params }: Props) {
           </div>
 
           {BORRADOR && (
-            <blockquote className="mt-20 rounded-3xl border border-dashed border-brand-cyan/40 p-8 sm:p-12">
+            <blockquote className="mt-20 rounded-3xl border border-dashed border-brand-jade/40 p-8 sm:p-12">
               <p className="text-balance text-xl leading-relaxed text-foreground-subtle sm:text-2xl">
                 «Aquí va una frase de Vegemex sobre el sistema y la IA, con sus palabras.»
               </p>
@@ -438,7 +438,7 @@ export default async function CasoVegemexPage({ params }: Props) {
       {/* Cierre */}
       <section className="relative overflow-hidden border-t border-border bg-background py-24 sm:py-32">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute bottom-0 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-brand-blue/20 blur-[160px]" />
+          <div className="absolute bottom-0 left-1/2 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-brand-teal/20 blur-[160px]" />
         </div>
         <Container size="narrow" className="text-center">
           <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
@@ -485,14 +485,14 @@ function Lista({
     <div
       className={
         ahora
-          ? "rounded-2xl border border-brand-purple/40 bg-brand-purple/[0.06] p-6"
+          ? "rounded-2xl border border-brand-azure/40 bg-brand-azure/[0.06] p-6"
           : "rounded-2xl border border-border bg-foreground/[0.02] p-6"
       }
     >
       <p
         className={
           ahora
-            ? "text-xs font-semibold uppercase tracking-[0.18em] text-brand-cyan"
+            ? "text-xs font-semibold uppercase tracking-[0.18em] text-brand-jade"
             : "text-xs font-semibold uppercase tracking-[0.18em] text-foreground-subtle"
         }
       >
@@ -505,7 +505,7 @@ function Lista({
               aria-hidden
               className={
                 ahora
-                  ? "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan"
+                  ? "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-jade"
                   : "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground-subtle/60"
               }
             />

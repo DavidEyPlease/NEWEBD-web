@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
 import {
   Contenedor,
   DatosDeEjemplo,
-  GRAD_PESTANA,
+  GRAD_MARCA,
+  MARCA,
   Pestana,
   Punto,
   Seccion,
@@ -31,7 +32,8 @@ const CICLO = 90;
 const T_CAMPOS = [8, 13, 18, 23, 28];
 /** Momento en que aparece cada renglón del plan del día. */
 const T_PLAN = [6, 13, 20, 27];
-const COLOR_PLAN = ["#ff24b8", "#bd41e0", "#6d88ff", "#4f9ccc"];
+/** Fondo de cada número del plan, de cobalto a jade (con número oscuro, legible en los cuatro). */
+const COLOR_PLAN = [MARCA.cobaltoClaro, MARCA.azul, MARCA.turquesa, MARCA.jade];
 /** Renglones de pago que son el mismo pago repetido. */
 const DUPLICADO = [true, false, false, true];
 /** Pausa de «pensando» antes de que la IA escriba. */
@@ -120,7 +122,7 @@ export function HomeDemo({ modo }: { modo: Modo }) {
         <div aria-hidden className="mx-auto mt-3.5 h-[3px] max-w-[360px] overflow-hidden rounded-[3px] bg-foreground/[0.08]">
           <div
             className="h-full transition-[width] duration-100 ease-linear"
-            style={{ width: `${avance}%`, background: "linear-gradient(90deg,#ff24b8,#6cbde7)" }}
+            style={{ width: `${avance}%`, background: GRAD_MARCA }}
           />
         </div>
 
@@ -129,7 +131,7 @@ export function HomeDemo({ modo }: { modo: Modo }) {
           role="tabpanel"
           aria-label={tabs[pestana]}
           className={cn(
-            "relative mx-auto mt-7 max-w-[940px] overflow-hidden rounded-3xl border border-border-strong bg-[#140530] p-5 sm:p-[clamp(20px,3vw,36px)]",
+            "relative mx-auto mt-7 max-w-[940px] overflow-hidden rounded-3xl border border-border bg-surface p-5 sm:p-[clamp(20px,3vw,36px)]",
             // En teléfono las pestañas miden distinto: un mínimo alto evita que la página brinque.
             modo === "slide" ? "min-h-[410px]" : "min-h-[600px] sm:min-h-[430px]",
           )}
@@ -195,34 +197,37 @@ function Captura({
 
   return (
     <div className="nw-fade flex flex-wrap items-stretch gap-5 sm:gap-7">
-      <div className="relative min-w-0 flex-[1_1_280px] overflow-hidden rounded-[14px] bg-foreground p-5 text-ink-900 sm:p-6">
-        <p className="text-[11px] font-bold tracking-[0.2em] text-[#6a5f8c]">{t("documento")}</p>
+      <div
+        data-newebd-surface="light"
+        className="relative min-w-0 flex-[1_1_280px] overflow-hidden rounded-[14px] bg-surface p-5 text-foreground sm:p-6"
+      >
+        <p className="text-[11px] font-bold tracking-[0.2em] text-foreground-muted">{t("documento")}</p>
         <p className="mt-1 text-xl font-bold">{t("folio")}</p>
         <p className="mt-3.5 text-[13px] font-semibold">{t("proveedor")}</p>
-        <p className="mt-0.5 text-xs text-[#6a5f8c]">{t("fecha")}</p>
-        <div className="mt-[18px] flex justify-between gap-3 border-t border-[#ddd6f3] pt-3 text-xs">
+        <p className="mt-0.5 text-xs text-foreground-muted">{t("fecha")}</p>
+        <div className="mt-[18px] flex justify-between gap-3 border-t border-border pt-3 text-xs">
           <span>{t("concepto")}</span>
           <span>{t("importe")}</span>
         </div>
-        <div className="mt-2 flex justify-between text-xs text-[#6a5f8c]">
+        <div className="mt-2 flex justify-between text-xs text-foreground-muted">
           <span>{t("iva")}</span>
           <span>{t("ivaMonto")}</span>
         </div>
-        <div className="mt-3 flex justify-between border-t border-[#ddd6f3] pt-3 text-sm font-bold">
+        <div className="mt-3 flex justify-between border-t border-border pt-3 text-sm font-bold">
           <span>{t("total")}</span>
           <span>{t("totalMonto")}</span>
         </div>
         <div aria-hidden className="mt-[18px] hidden flex-col gap-1.5 sm:flex">
-          <span className="h-1.5 w-[90%] rounded-[3px] bg-[#e6e0f7]" />
-          <span className="h-1.5 w-[70%] rounded-[3px] bg-[#e6e0f7]" />
+          <span className="h-1.5 w-[90%] rounded-[3px] bg-raised" />
+          <span className="h-1.5 w-[70%] rounded-[3px] bg-raised" />
         </div>
         {escaneando && (
           <div
             aria-hidden
             className="nw-scan absolute inset-x-0 h-[3px]"
             style={{
-              background: "linear-gradient(90deg, transparent, #ff24b8, #6cbde7, transparent)",
-              boxShadow: "0 0 24px 6px rgba(189,65,224,0.45)",
+              background: `linear-gradient(90deg, transparent, ${MARCA.cobalto}, ${MARCA.jade}, transparent)`,
+              boxShadow: "0 0 24px 6px rgb(59 139 221 / 0.45)",
             }}
           />
         )}
@@ -230,7 +235,7 @@ function Captura({
 
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-2.5">
         <p className="mb-1 inline-flex items-center gap-2 text-[13px] font-semibold text-foreground-muted">
-          <Punto color="#ff24b8" pulso />
+          <Punto color={MARCA.cobaltoClaro} pulso />
           {estado}
         </p>
         {campos.map((c, i) => {
@@ -240,7 +245,7 @@ function Captura({
               key={c.label}
               className="flex min-h-11 items-center gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-3.5 py-2.5"
             >
-              <span className="w-[76px] flex-none text-xs text-[#9b93b8] sm:w-[92px]">{c.label}</span>
+              <span className="w-[76px] flex-none text-xs text-foreground-subtle sm:w-[92px]">{c.label}</span>
               {listo ? (
                 <span className="nw-in flex-1 text-sm font-medium">{c.valor}</span>
               ) : (
@@ -253,14 +258,13 @@ function Captura({
           <button
             type="button"
             onClick={onConfirmar}
-            className="nw-in mt-1.5 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-full px-[22px] text-sm font-semibold text-white"
-            style={{ backgroundImage: GRAD_PESTANA }}
+            className="nw-in mt-1.5 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-full bg-action px-[22px] text-sm font-semibold text-on-action transition-colors hover:bg-action-hover active:bg-action-active"
           >
             {t("confirmar")}
           </button>
         )}
         {confirmado && (
-          <p className="nw-in mt-1.5 inline-flex items-center gap-2.5 text-sm font-semibold text-brand-cyan">
+          <p className="nw-in mt-1.5 inline-flex items-center gap-2.5 text-sm font-semibold text-accent">
             <Check aria-hidden size={18} strokeWidth={2.4} />
             {t("confirmado")}
           </p>
@@ -278,7 +282,7 @@ function Plan({ tiempo }: { tiempo: number }) {
   return (
     <div className="nw-fade mx-auto max-w-[620px]">
       <p className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground-muted">
-        <Punto color="#6cbde7" pulso />
+        <Punto color={MARCA.jade} pulso />
         {t("estado")}
       </p>
       <p className="mt-3 mb-[18px] text-[22px] font-semibold">{t("saludo")}</p>
@@ -291,13 +295,13 @@ function Plan({ tiempo }: { tiempo: number }) {
             >
               <span
                 aria-hidden
-                className="inline-flex size-[30px] flex-none items-center justify-center rounded-[9px] text-[13px] font-bold text-white"
+                className="inline-flex size-[30px] flex-none items-center justify-center rounded-[9px] text-[13px] font-bold text-ink-950"
                 style={{ background: COLOR_PLAN[i] }}
               >
                 {i + 1}
               </span>
               <span className="flex-1 text-[15px]">{item.texto}</span>
-              <span className="text-xs font-semibold text-brand-cyan">{item.accion}</span>
+              <span className="text-xs font-semibold text-accent">{item.accion}</span>
             </div>
           ) : null,
         )}
@@ -334,11 +338,11 @@ function Pagos({
               className={cn(
                 "flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm transition-colors duration-[400ms] sm:gap-3 sm:px-4",
                 marcado
-                  ? "border-brand-magenta/50 bg-brand-magenta/10"
+                  ? "border-brand-cobalt/60 bg-brand-cobalt/[0.14]"
                   : "border-border bg-foreground/[0.03]",
               )}
             >
-              <span className="w-9 flex-none text-xs text-[#9b93b8] sm:w-11">{f.dia}</span>
+              <span className="w-9 flex-none text-xs text-foreground-subtle sm:w-11">{f.dia}</span>
               <span className="w-[60px] flex-none font-semibold sm:w-16">{f.folio}</span>
               <span className="min-w-0 flex-1 truncate text-foreground-muted">{f.proveedor}</span>
               <span className="flex-none font-semibold">{f.monto}</span>
@@ -348,13 +352,13 @@ function Pagos({
       </div>
 
       {alerta && (
-        <div className="nw-in mt-[18px] flex flex-wrap items-center gap-3.5 rounded-[14px] border border-brand-magenta/45 bg-brand-magenta/10 px-[18px] py-4">
-          <TriangleAlert aria-hidden size={22} color="#ff7ad3" strokeWidth={2} />
+        <div className="nw-in mt-[18px] flex flex-wrap items-center gap-3.5 rounded-[14px] border border-brand-cobalt/60 bg-brand-cobalt/[0.14] px-[18px] py-4">
+          <TriangleAlert aria-hidden size={22} color={MARCA.enlace} strokeWidth={2} />
           <span className="min-w-[200px] flex-1 text-sm font-medium">{t("alerta")}</span>
           <button
             type="button"
             onClick={() => onResolver("detenido")}
-            className="min-h-10 cursor-pointer rounded-full bg-brand-magenta px-4 text-[13px] font-semibold text-white"
+            className="min-h-10 cursor-pointer rounded-full bg-action px-4 text-[13px] font-semibold text-on-action transition-colors hover:bg-action-hover active:bg-action-active"
           >
             {t("detener")}
           </button>
@@ -368,7 +372,7 @@ function Pagos({
         </div>
       )}
       {resultado && (
-        <p className="nw-in mt-[18px] inline-flex items-center gap-2.5 text-sm font-semibold text-brand-cyan">
+        <p className="nw-in mt-[18px] inline-flex items-center gap-2.5 text-sm font-semibold text-accent">
           <Check aria-hidden size={18} strokeWidth={2.4} />
           {resultado === "detenido" ? t("detenido") : t("marcado")}
         </p>
@@ -419,7 +423,7 @@ function Chat({
               className={cn(
                 "min-h-10 cursor-pointer rounded-full border px-4 py-2 text-left text-[13px] font-medium text-foreground transition-colors",
                 activa
-                  ? "border-brand-cyan/70 bg-brand-cyan/[0.14]"
+                  ? "border-accent/70 bg-accent/[0.14]"
                   : "border-border-strong bg-foreground/[0.04] hover:bg-foreground/[0.08]",
               )}
             >
@@ -433,8 +437,7 @@ function Chat({
         {actual != null && (
           <div
             key={`q-${actual}`}
-            className="nw-in max-w-[80%] self-end rounded-[16px_16px_4px_16px] px-4 py-3 text-[15px] text-white"
-            style={{ background: "linear-gradient(90deg,#bd41e0,#6d88ff)" }}
+            className="nw-in max-w-[80%] self-end rounded-[16px_16px_4px_16px] bg-action px-4 py-3 text-[15px] text-on-action"
           >
             {preguntas[actual].q}
           </div>
@@ -463,7 +466,7 @@ function Chat({
               {escribiendo && (
                 <span
                   aria-hidden
-                  className="nw-caret ml-0.5 inline-block h-4 w-0.5 bg-brand-cyan align-[-2px]"
+                  className="nw-caret ml-0.5 inline-block h-4 w-0.5 bg-accent align-[-2px]"
                 />
               )}
             </div>

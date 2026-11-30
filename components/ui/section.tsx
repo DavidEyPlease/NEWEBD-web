@@ -7,7 +7,7 @@ type SectionProps = React.HTMLAttributes<HTMLElement> & {
 const surfaceMap = {
   dark: "bg-ink-900 text-foreground",
   darker: "bg-background text-foreground",
-  light: "bg-foreground text-ink-900",
+  light: "bg-surface text-foreground",
 } as const;
 
 export function Section({
@@ -18,6 +18,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
+      data-newebd-surface={surface === "light" ? "light" : undefined}
       className={cn(
         "relative py-20 sm:py-28 lg:py-32",
         surfaceMap[surface],

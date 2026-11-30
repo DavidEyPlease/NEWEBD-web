@@ -29,7 +29,7 @@ export default async function PortafolioPage({ params }: Props) {
     <>
       <section className="relative overflow-hidden bg-background pt-36 pb-20 sm:pt-44 sm:pb-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand-cyan/20 blur-[160px]" />
+          <div className="absolute -top-32 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand-jade/20 blur-[160px]" />
         </div>
         <div
           aria-hidden
@@ -45,8 +45,8 @@ export default async function PortafolioPage({ params }: Props) {
 
         <Container size="wide">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-foreground/[0.04] px-4 py-1.5 backdrop-blur">
-              <Sparkles size={13} className="text-brand-cyan" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.04] px-4 py-1.5 backdrop-blur">
+              <Sparkles size={13} className="text-accent" />
               <span className="text-xs font-medium tracking-wide uppercase text-foreground-muted">
                 {t("eyebrow")}
               </span>
@@ -83,7 +83,7 @@ export default async function PortafolioPage({ params }: Props) {
                 {c.featured && (
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-magenta/20 blur-3xl"
+                    className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-cobalt/20 blur-3xl"
                   />
                 )}
 
@@ -142,7 +142,7 @@ export default async function PortafolioPage({ params }: Props) {
                 />
                 <ArrowUpRight
                   size={18}
-                  className="absolute right-7 bottom-7 text-foreground-subtle transition-all duration-300 group-hover:text-brand-cyan group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="absolute right-7 bottom-7 text-foreground-subtle transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </article>
             ))}

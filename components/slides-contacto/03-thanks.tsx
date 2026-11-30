@@ -15,7 +15,7 @@ export function ContactoThanksSlide(_props: SlideProps) {
   return (
     <section className="relative h-full w-full overflow-hidden bg-background">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-cyan/25 blur-[160px]" />
+        <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-jade/25 blur-[160px]" />
       </div>
 
       <motion.div
@@ -34,7 +34,7 @@ export function ContactoThanksSlide(_props: SlideProps) {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full gradient-brand text-white shadow-[0_20px_60px_-20px_rgba(189,65,224,0.6)]"
+            className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink-950 shadow-[0_20px_60px_-20px_rgb(113_199_164/0.6)]"
           >
             <CheckCircle2 size={28} />
           </motion.div>

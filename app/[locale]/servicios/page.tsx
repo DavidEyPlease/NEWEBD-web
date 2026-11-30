@@ -49,7 +49,7 @@ export default async function ServiciosPage({ params }: Props) {
       ))}
       <section className="relative overflow-hidden bg-background pt-36 pb-20 sm:pt-44 sm:pb-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand-purple/25 blur-[160px]" />
+          <div className="absolute -top-32 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand-azure/25 blur-[160px]" />
         </div>
         <div
           aria-hidden
@@ -65,8 +65,8 @@ export default async function ServiciosPage({ params }: Props) {
 
         <Container size="wide">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-foreground/[0.04] px-4 py-1.5 backdrop-blur">
-              <Sparkles size={13} className="text-brand-magenta" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/[0.04] px-4 py-1.5 backdrop-blur">
+              <Sparkles size={13} className="text-accent" />
               <span className="text-xs font-medium tracking-wide uppercase text-foreground-muted">
                 {t("eyebrow")}
               </span>
@@ -123,12 +123,12 @@ export default async function ServiciosPage({ params }: Props) {
                         "inline-flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset",
                         isHero
                           ? "gradient-brand ring-white/20"
-                          : "bg-foreground/[0.04] ring-border-strong",
+                          : "bg-foreground/[0.04] ring-border",
                       )}
                     >
                       <Icon
                         size={20}
-                        className={isHero ? "text-white" : "text-foreground"}
+                        className={isHero ? "text-ink-950" : "text-foreground"}
                       />
                     </span>
                     <span className="font-mono text-xs tracking-widest text-foreground-subtle">
@@ -184,7 +184,7 @@ export default async function ServiciosPage({ params }: Props) {
                                 key={d}
                                 className="flex items-start gap-2 text-sm text-foreground-muted"
                               >
-                                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-cyan" />
+                                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
                                 {d}
                               </li>
                             ))}

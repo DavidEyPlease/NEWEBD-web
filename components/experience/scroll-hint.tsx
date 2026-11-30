@@ -32,7 +32,7 @@ export function ScrollHint({
       <motion.span
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="inline-flex h-7 w-7 items-center justify-center rounded-full ring-1 ring-inset ring-border-strong"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full ring-1 ring-inset ring-border"
       >
         <ChevronDown size={14} className="text-foreground-muted" />
       </motion.span>

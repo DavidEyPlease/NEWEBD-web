@@ -14,14 +14,29 @@ import { cn } from "@/lib/utils";
  */
 export type Modo = "slide" | "apilado";
 
-/** Degradado de las pestañas seleccionadas (diseño aprobado). */
-export const GRAD_PESTANA = "linear-gradient(90deg,#ff24b8,#bd41e0,#6d88ff)";
+/**
+ * Colores de la marca Cobalto y jade para estilos en línea (puntos, barras,
+ * íconos). Salen del tema (app/cobalto-jade.css): no repetir HEX aquí.
+ * Los cuatro de la cinta van de cobalto a jade; `cobaltoClaro` y `enlace` son
+ * los tonos de acción y enlace que se leen sobre el azul tinta.
+ */
+export const MARCA = {
+  cobalto: "var(--color-brand-cobalt)",
+  azul: "var(--color-brand-azure)",
+  turquesa: "var(--color-brand-teal)",
+  jade: "var(--color-brand-jade)",
+  cobaltoClaro: "var(--color-action)",
+  enlace: "var(--color-link)",
+} as const;
 
-/** Degradados de las cifras grandes, en orden. */
+/** Degradado completo de la cinta, horizontal (barras de avance y franjas). */
+export const GRAD_MARCA = `linear-gradient(90deg, ${MARCA.cobalto}, ${MARCA.azul} 31%, ${MARCA.turquesa} 71%, ${MARCA.jade})`;
+
+/** Degradados de las cifras grandes, en orden (de cobalto a jade, legibles sobre el azul tinta). */
 export const GRAD_CIFRAS = [
-  "linear-gradient(90deg,#ff24b8,#bd41e0)",
-  "linear-gradient(90deg,#bd41e0,#6d88ff)",
-  "linear-gradient(90deg,#6d88ff,#6cbde7)",
+  `linear-gradient(90deg, ${MARCA.cobaltoClaro}, ${MARCA.azul})`,
+  `linear-gradient(90deg, ${MARCA.azul}, ${MARCA.turquesa})`,
+  `linear-gradient(90deg, ${MARCA.turquesa}, ${MARCA.jade})`,
 ];
 
 type SeccionProps = {
@@ -78,7 +93,7 @@ export function Contenedor({
 /** Leyenda obligatoria en cada demo. */
 export function DatosDeEjemplo({ className }: { className?: string }) {
   const t = useTranslations("home");
-  return <p className={cn("text-xs text-[#9b93b8]", className)}>{t("ejemplo")}</p>;
+  return <p className={cn("text-xs text-foreground-subtle", className)}>{t("ejemplo")}</p>;
 }
 
 /** Punto de color; con `pulso` late como en el diseño. */
@@ -123,10 +138,9 @@ export function Pestana({
       className={cn(
         "min-h-11 cursor-pointer rounded-full border px-5 text-sm font-semibold transition-colors",
         activa
-          ? "border-transparent text-white"
+          ? "border-transparent bg-action text-on-action hover:bg-action-hover"
           : "border-border-strong bg-foreground/[0.04] text-foreground-muted hover:text-foreground",
       )}
-      style={activa ? { backgroundImage: GRAD_PESTANA } : undefined}
     >
       {children}
     </button>

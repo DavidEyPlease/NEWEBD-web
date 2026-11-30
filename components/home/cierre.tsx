@@ -21,8 +21,8 @@ export function HomeCierre({ modo, className }: { modo: Modo; className?: string
       className={cn("text-center", modo === "apilado" && "py-[clamp(72px,9vw,128px)]", className)}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-20 left-[30%] size-[560px] rounded-full bg-brand-purple opacity-[0.32] blur-[170px]" />
-        <div className="absolute -bottom-[120px] right-[20%] size-[480px] rounded-full bg-brand-magenta opacity-[0.26] blur-[160px]" />
+        <div className="absolute -top-20 left-[30%] size-[560px] rounded-full bg-brand-azure opacity-[0.32] blur-[170px]" />
+        <div className="absolute -bottom-[120px] right-[20%] size-[480px] rounded-full bg-brand-cobalt opacity-[0.26] blur-[160px]" />
       </div>
       <div className="relative mx-auto w-full max-w-[820px] px-6">
         <Isotipo size={110} ariaLabel="NEWEBD" className="nw-bob mx-auto h-[89px]" />
@@ -33,7 +33,7 @@ export function HomeCierre({ modo, className }: { modo: Modo; className?: string
         <div className="mt-9 flex flex-wrap justify-center gap-3.5">
           <Link
             href="/contacto"
-            className="gradient-brand-x inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-[17px] font-semibold text-white shadow-[0_18px_56px_-14px_rgba(189,65,224,0.8)] transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-action px-8 text-[17px] font-semibold text-on-action shadow-[0_18px_56px_-14px_rgb(83_105_242/0.7)] transition-[translate,background-color] hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
           >
             {t("cta")}
             <ArrowRight aria-hidden size={18} />
@@ -50,9 +50,9 @@ export function HomeCierre({ modo, className }: { modo: Modo; className?: string
             </a>
           )}
         </div>
-        <p className="mt-7 text-sm text-[#9b93b8]">
+        <p className="mt-7 text-sm text-foreground-subtle">
           {t("cierre.alt")}{" "}
-          <a href={`mailto:${CORREO_CONTACTO}`} className="text-foreground hover:text-brand-cyan">
+          <a href={`mailto:${CORREO_CONTACTO}`} className="text-link underline underline-offset-4 hover:text-link-hover">
             {CORREO_CONTACTO}
           </a>
         </p>

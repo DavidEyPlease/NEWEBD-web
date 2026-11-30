@@ -18,6 +18,9 @@ export function generateStaticParams() {
  *
  * Es la imagen que aparece cuando alguien comparte un link de la página
  * en WhatsApp, Twitter, LinkedIn, Facebook, etc.
+ *
+ * Colores de la marca Cobalto y jade (app/cobalto-jade.css): fondo azul tinta,
+ * auroras de la cinta y titular de cobalto claro a jade.
  */
 export default async function Image({
   params,
@@ -42,13 +45,13 @@ export default async function Image({
         style={{
           width: "100%",
           height: "100%",
-          background: "#0d0420",
+          background: "#0b1324",
           display: "flex",
           flexDirection: "column",
           padding: 80,
           position: "relative",
           fontFamily: "Inter, system-ui, sans-serif",
-          color: "#f5f3ff",
+          color: "#f2f6fc",
         }}
       >
         {/* Aurora gradients */}
@@ -60,7 +63,7 @@ export default async function Image({
             width: 700,
             height: 700,
             background:
-              "radial-gradient(circle, rgba(255,36,184,0.55) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(83,105,242,0.55) 0%, transparent 70%)",
             filter: "blur(40px)",
           }}
         />
@@ -72,7 +75,7 @@ export default async function Image({
             width: 800,
             height: 800,
             background:
-              "radial-gradient(circle, rgba(108,189,231,0.45) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(113,199,164,0.4) 0%, transparent 70%)",
             filter: "blur(50px)",
           }}
         />
@@ -84,7 +87,7 @@ export default async function Image({
             width: 600,
             height: 600,
             background:
-              "radial-gradient(circle, rgba(189,65,224,0.4) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(59,139,221,0.35) 0%, transparent 70%)",
             filter: "blur(40px)",
           }}
         />
@@ -121,7 +124,7 @@ export default async function Image({
               letterSpacing: "-0.03em",
               maxWidth: 1000,
               backgroundImage:
-                "linear-gradient(120deg, #ff24b8 0%, #bd41e0 40%, #6cbde7 100%)",
+                "linear-gradient(120deg, #96a8ff 0%, #71c7a4 100%)",
               backgroundClip: "text",
               color: "transparent",
             }}
@@ -132,7 +135,7 @@ export default async function Image({
             style={{
               marginTop: 32,
               fontSize: 28,
-              color: "#c4bce0",
+              color: "#bdcadb",
               maxWidth: 900,
               lineHeight: 1.4,
             }}
@@ -148,7 +151,7 @@ export default async function Image({
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 20,
-            color: "#8b82a8",
+            color: "#9fadc2",
             letterSpacing: "0.12em",
             textTransform: "uppercase",
             zIndex: 10,
@@ -169,7 +172,7 @@ export default async function Image({
             right: 0,
             height: 8,
             background:
-              "linear-gradient(120deg, #ff24b8 0%, #bd41e0 35%, #6d88ff 70%, #6cbde7 100%)",
+              "linear-gradient(90deg, #5369f2 0%, #3b8bdd 31%, #249f9b 71%, #71c7a4 100%)",
           }}
         />
       </div>

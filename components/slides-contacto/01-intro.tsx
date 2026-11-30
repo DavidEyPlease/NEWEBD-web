@@ -15,9 +15,9 @@ export function ContactoIntroSlide({ next }: SlideProps) {
   return (
     <section className="relative h-full w-full overflow-hidden bg-background">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 left-1/4 h-[600px] w-[600px] rounded-full bg-brand-purple/35 blur-[160px] animate-aurora" />
+        <div className="absolute -top-32 left-1/4 h-[600px] w-[600px] rounded-full bg-brand-azure/35 blur-[160px] animate-aurora" />
         <div
-          className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-brand-cyan/30 blur-[160px] animate-aurora"
+          className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-brand-jade/30 blur-[160px] animate-aurora"
           style={{ animationDelay: "-8s" }}
         />
       </div>
@@ -32,7 +32,7 @@ export function ContactoIntroSlide({ next }: SlideProps) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cyan"
+            className="text-xs font-semibold uppercase tracking-[0.3em] text-accent"
           >
             {t("eyebrow")}
           </motion.p>
@@ -68,7 +68,7 @@ export function ContactoIntroSlide({ next }: SlideProps) {
                 rel="noopener noreferrer"
                 className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border transition-colors group-hover:bg-foreground/[0.08]">
                   <MessageCircle size={20} className="text-foreground" />
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
@@ -82,7 +82,7 @@ export function ContactoIntroSlide({ next }: SlideProps) {
               href="mailto:hola@newebd.com"
               className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border-strong transition-colors group-hover:bg-foreground/[0.08]">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/[0.04] ring-1 ring-inset ring-border transition-colors group-hover:bg-foreground/[0.08]">
                 <Mail size={20} className="text-foreground" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-subtle">
@@ -94,10 +94,10 @@ export function ContactoIntroSlide({ next }: SlideProps) {
             <button
               type="button"
               onClick={next}
-              className="group flex flex-col items-center gap-3 rounded-2xl p-[1px] gradient-brand shadow-[0_20px_60px_-20px_rgba(189,65,224,0.55)] transition-all hover:-translate-y-0.5"
+              className="group flex flex-col items-center gap-3 rounded-2xl p-[1px] gradient-brand shadow-[0_20px_60px_-20px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5"
             >
               <div className="flex w-full flex-col items-center gap-3 rounded-2xl bg-ink-900 p-7">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl gradient-brand text-white">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-action text-on-action">
                   <FileText size={20} />
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground">

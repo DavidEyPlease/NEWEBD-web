@@ -221,25 +221,26 @@ function renderInternalEmail(args: SendArgs): string {
           ? "Tibio"
           : "Frío";
 
+  // Marca Cobalto y jade: de más a menos fuerte (cobalto claro, azul, gris).
   const calificacionColor =
     lead.calificacion === "caliente"
-      ? "#ff24b8"
+      ? "#8195ff"
       : lead.calificacion === "tibio"
-        ? "#bd41e0"
-        : "#6cbde7";
+        ? "#3b8bdd"
+        : "#9fadc2";
 
   const conversationHtml = conversation
     .filter((m) => m.id !== "welcome")
     .map((m) => {
       const isUser = m.role === "user";
-      const bg = isUser ? "#1b073b" : "#0d0420";
+      const bg = isUser ? "#131e33" : "#0b1324";
       const align = isUser ? "right" : "left";
       const author = isUser ? t.visitor : "NEWEBD AI";
       return `
         <div style="text-align:${align};margin:8px 0;">
-          <div style="display:inline-block;max-width:80%;padding:10px 14px;border-radius:12px;background:${bg};border:1px solid rgba(245,243,255,0.08);text-align:left;">
-            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.15em;color:#8b82a8;margin-bottom:4px;">${author}</div>
-            <div style="font-size:14px;color:#f5f3ff;white-space:pre-wrap;">${escapeHtml(m.content)}</div>
+          <div style="display:inline-block;max-width:80%;padding:10px 14px;border-radius:12px;background:${bg};border:1px solid rgba(242,246,252,0.08);text-align:left;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.15em;color:#9fadc2;margin-bottom:4px;">${author}</div>
+            <div style="font-size:14px;color:#f2f6fc;white-space:pre-wrap;">${escapeHtml(m.content)}</div>
           </div>
         </div>
       `;
@@ -247,7 +248,7 @@ function renderInternalEmail(args: SendArgs): string {
     .join("");
 
   const phoneLine = lead.telefono
-    ? `<tr><td style="padding:6px 0;color:#8b82a8;font-size:13px;width:120px;">${t.phone}</td><td style="padding:6px 0;color:#f5f3ff;font-size:14px;"><a href="https://wa.me/${lead.telefono.replace(/\D/g, "")}" style="color:#6cbde7;text-decoration:none;">${escapeHtml(lead.telefono)}</a></td></tr>`
+    ? `<tr><td style="padding:6px 0;color:#9fadc2;font-size:13px;width:120px;">${t.phone}</td><td style="padding:6px 0;color:#f2f6fc;font-size:14px;"><a href="https://wa.me/${lead.telefono.replace(/\D/g, "")}" style="color:#96a8ff;text-decoration:none;">${escapeHtml(lead.telefono)}</a></td></tr>`
     : "";
 
   return `<!DOCTYPE html>
@@ -257,49 +258,49 @@ function renderInternalEmail(args: SendArgs): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(renderInternalSubject(lead, locale))}</title>
 </head>
-<body style="margin:0;padding:0;background:#0d0420;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#0b1324;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <div style="max-width:640px;margin:0 auto;padding:24px;">
-    <div style="background:linear-gradient(135deg,#ff24b8 0%,#bd41e0 40%,#6cbde7 100%);padding:1px;border-radius:20px;">
-      <div style="background:#1b073b;border-radius:19px;padding:32px;">
+    <div style="background:linear-gradient(135deg,#5369f2 0%,#3b8bdd 31%,#249f9b 71%,#71c7a4 100%);padding:1px;border-radius:20px;">
+      <div style="background:#131e33;border-radius:19px;padding:32px;">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
-          <div style="font-size:14px;font-weight:600;letter-spacing:0.12em;color:#f5f3ff;text-transform:uppercase;">NEWEBD</div>
-          <div style="flex:1;height:1px;background:rgba(245,243,255,0.08);"></div>
+          <div style="font-size:14px;font-weight:600;letter-spacing:0.12em;color:#f2f6fc;text-transform:uppercase;">NEWEBD</div>
+          <div style="flex:1;height:1px;background:rgba(242,246,252,0.08);"></div>
         </div>
 
         <div style="display:inline-block;padding:6px 14px;border-radius:999px;background:${calificacionColor}22;border:1px solid ${calificacionColor};color:${calificacionColor};font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:16px;">
           ${flag} ${calificacionLabel}
         </div>
 
-        <h1 style="margin:0 0 8px;font-size:24px;line-height:1.2;color:#f5f3ff;font-weight:600;">
+        <h1 style="margin:0 0 8px;font-size:24px;line-height:1.2;color:#f2f6fc;font-weight:600;">
           ${escapeHtml(lead.nombre)}
         </h1>
-        <p style="margin:0 0 24px;color:#c4bce0;font-size:15px;">
+        <p style="margin:0 0 24px;color:#bdcadb;font-size:15px;">
           ${escapeHtml(lead.empresa)} · ${escapeHtml(lead.servicio_interes)}
         </p>
 
-        <table cellpadding="0" cellspacing="0" style="width:100%;border-top:1px solid rgba(245,243,255,0.08);margin-top:8px;">
-          <tr><td style="padding:12px 0 6px;color:#8b82a8;font-size:13px;width:120px;">${t.email}</td><td style="padding:12px 0 6px;color:#f5f3ff;font-size:14px;"><a href="mailto:${lead.email}" style="color:#6cbde7;text-decoration:none;">${escapeHtml(lead.email)}</a></td></tr>
+        <table cellpadding="0" cellspacing="0" style="width:100%;border-top:1px solid rgba(242,246,252,0.08);margin-top:8px;">
+          <tr><td style="padding:12px 0 6px;color:#9fadc2;font-size:13px;width:120px;">${t.email}</td><td style="padding:12px 0 6px;color:#f2f6fc;font-size:14px;"><a href="mailto:${lead.email}" style="color:#96a8ff;text-decoration:none;">${escapeHtml(lead.email)}</a></td></tr>
           ${phoneLine}
-          <tr><td style="padding:6px 0;color:#8b82a8;font-size:13px;">${t.aiApp}</td><td style="padding:6px 0;color:#f5f3ff;font-size:14px;">${escapeHtml(lead.aplicacion_ia)}</td></tr>
+          <tr><td style="padding:6px 0;color:#9fadc2;font-size:13px;">${t.aiApp}</td><td style="padding:6px 0;color:#f2f6fc;font-size:14px;">${escapeHtml(lead.aplicacion_ia)}</td></tr>
         </table>
 
-        <div style="margin-top:24px;padding:16px;background:rgba(245,243,255,0.03);border:1px solid rgba(245,243,255,0.08);border-radius:12px;">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#8b82a8;margin-bottom:8px;">${t.summary}</div>
-          <p style="margin:0;font-size:14px;line-height:1.55;color:#f5f3ff;">${escapeHtml(lead.resumen_proyecto)}</p>
+        <div style="margin-top:24px;padding:16px;background:rgba(242,246,252,0.03);border:1px solid rgba(242,246,252,0.08);border-radius:12px;">
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#9fadc2;margin-bottom:8px;">${t.summary}</div>
+          <p style="margin:0;font-size:14px;line-height:1.55;color:#f2f6fc;">${escapeHtml(lead.resumen_proyecto)}</p>
         </div>
 
         <div style="margin:24px 0 16px;">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#8b82a8;margin-bottom:12px;">${t.conversation}</div>
-          ${conversationHtml || `<p style="color:#8b82a8;font-size:13px;font-style:italic;">${t.noConversation}</p>`}
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#9fadc2;margin-bottom:12px;">${t.conversation}</div>
+          ${conversationHtml || `<p style="color:#9fadc2;font-size:13px;font-style:italic;">${t.noConversation}</p>`}
         </div>
 
         <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;">
-          ${supabaseLink ? `<a href="${supabaseLink}" style="display:inline-block;padding:10px 18px;background:linear-gradient(120deg,#ff24b8,#bd41e0,#6cbde7);color:#fff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:600;">${t.viewInSupabase}</a>` : ""}
-          <a href="mailto:${lead.email}?subject=${encodeURIComponent(t.replySubject + " " + lead.empresa)}" style="display:inline-block;padding:10px 18px;background:rgba(245,243,255,0.06);color:#f5f3ff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:500;border:1px solid rgba(245,243,255,0.16);">${t.replyByEmail}</a>
-          ${lead.telefono ? `<a href="https://wa.me/${lead.telefono.replace(/\D/g, "")}" style="display:inline-block;padding:10px 18px;background:rgba(108,189,231,0.12);color:#6cbde7;text-decoration:none;border-radius:999px;font-size:13px;font-weight:500;border:1px solid rgba(108,189,231,0.3);">${t.replyByWhatsapp}</a>` : ""}
+          ${supabaseLink ? `<a href="${supabaseLink}" style="display:inline-block;padding:10px 18px;background:#8195ff;color:#091425;text-decoration:none;border-radius:999px;font-size:13px;font-weight:600;">${t.viewInSupabase}</a>` : ""}
+          <a href="mailto:${lead.email}?subject=${encodeURIComponent(t.replySubject + " " + lead.empresa)}" style="display:inline-block;padding:10px 18px;background:rgba(242,246,252,0.06);color:#f2f6fc;text-decoration:none;border-radius:999px;font-size:13px;font-weight:500;border:1px solid rgba(242,246,252,0.16);">${t.replyByEmail}</a>
+          ${lead.telefono ? `<a href="https://wa.me/${lead.telefono.replace(/\D/g, "")}" style="display:inline-block;padding:10px 18px;background:rgba(113,199,164,0.12);color:#71c7a4;text-decoration:none;border-radius:999px;font-size:13px;font-weight:500;border:1px solid rgba(113,199,164,0.3);">${t.replyByWhatsapp}</a>` : ""}
         </div>
 
-        <div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(245,243,255,0.08);font-size:11px;color:#8b82a8;">
+        <div style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(242,246,252,0.08);font-size:11px;color:#9fadc2;">
           ${t.locale}: ${locale === "en" ? "English" : "Español"} · ${t.session}: ${escapeHtml(sessionId)}
         </div>
       </div>
@@ -343,44 +344,44 @@ function renderVisitorEmail(args: SendArgs): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(renderVisitorSubject(lead, locale))}</title>
 </head>
-<body style="margin:0;padding:0;background:#0d0420;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#0b1324;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
   <div style="max-width:560px;margin:0 auto;padding:24px;">
-    <div style="background:linear-gradient(135deg,#ff24b8 0%,#bd41e0 40%,#6cbde7 100%);padding:1px;border-radius:20px;">
-      <div style="background:#1b073b;border-radius:19px;padding:36px 32px;">
+    <div style="background:linear-gradient(135deg,#5369f2 0%,#3b8bdd 31%,#249f9b 71%,#71c7a4 100%);padding:1px;border-radius:20px;">
+      <div style="background:#131e33;border-radius:19px;padding:36px 32px;">
         <div style="text-align:center;margin-bottom:28px;">
-          <div style="font-size:18px;font-weight:700;letter-spacing:0.14em;color:#f5f3ff;text-transform:uppercase;">NEWEBD</div>
-          <div style="margin-top:8px;font-size:11px;letter-spacing:0.2em;color:#8b82a8;text-transform:uppercase;">${tv.tagline}</div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:0.14em;color:#f2f6fc;text-transform:uppercase;">NEWEBD</div>
+          <div style="margin-top:8px;font-size:11px;letter-spacing:0.2em;color:#9fadc2;text-transform:uppercase;">${tv.tagline}</div>
         </div>
 
-        <h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;color:#f5f3ff;font-weight:600;">
+        <h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;color:#f2f6fc;font-weight:600;">
           ${tv.greeting} ${escapeHtml(firstName)} 👋
         </h1>
 
-        <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#c4bce0;">
+        <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#bdcadb;">
           ${tv.thanks}
         </p>
 
-        <div style="margin:24px 0;padding:18px;background:rgba(245,243,255,0.03);border:1px solid rgba(245,243,255,0.08);border-radius:12px;">
-          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#8b82a8;margin-bottom:8px;">${tv.understoodLabel}</div>
-          <p style="margin:0;font-size:14px;line-height:1.55;color:#f5f3ff;">${escapeHtml(lead.resumen_proyecto)}</p>
+        <div style="margin:24px 0;padding:18px;background:rgba(242,246,252,0.03);border:1px solid rgba(242,246,252,0.08);border-radius:12px;">
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:#9fadc2;margin-bottom:8px;">${tv.understoodLabel}</div>
+          <p style="margin:0;font-size:14px;line-height:1.55;color:#f2f6fc;">${escapeHtml(lead.resumen_proyecto)}</p>
         </div>
 
-        <p style="margin:20px 0 28px;font-size:15px;line-height:1.6;color:#c4bce0;">
+        <p style="margin:20px 0 28px;font-size:15px;line-height:1.6;color:#bdcadb;">
           ${tv.followUp}
         </p>
 
         <div style="text-align:center;margin:28px 0;">
-          <a href="${trackedPortfolio}" style="display:inline-block;padding:12px 24px;background:linear-gradient(120deg,#ff24b8,#bd41e0,#6cbde7);color:#fff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:600;">
+          <a href="${trackedPortfolio}" style="display:inline-block;padding:12px 24px;background:#8195ff;color:#091425;text-decoration:none;border-radius:999px;font-size:14px;font-weight:600;">
             ${tv.ctaPortfolio}
           </a>
         </div>
 
-        <p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#8b82a8;">
+        <p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#9fadc2;">
           ${tv.reply}
         </p>
 
-        <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(245,243,255,0.08);font-size:12px;color:#8b82a8;text-align:center;">
-          <a href="${trackedHome}" style="color:#6cbde7;text-decoration:none;">newebd.com</a>
+        <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(242,246,252,0.08);font-size:12px;color:#9fadc2;text-align:center;">
+          <a href="${trackedHome}" style="color:#96a8ff;text-decoration:none;">newebd.com</a>
           <br /><br />
           <span style="font-size:11px;">${tv.footer}</span>
         </div>

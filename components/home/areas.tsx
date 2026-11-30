@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import {
   Contenedor,
   DatosDeEjemplo,
+  MARCA,
   Punto,
   Seccion,
   teclasDePestanas,
@@ -21,33 +22,34 @@ import {
 /** Cada área se queda 6 s (60 ticks) antes de pasar a la siguiente. */
 const CICLO = 60;
 
-const AZUL = "linear-gradient(90deg,#6d88ff,#6cbde7)";
-const PURPURA = "linear-gradient(90deg,#bd41e0,#6d88ff)";
-const MAGENTA = "linear-gradient(90deg,#ff24b8,#bd41e0)";
+/* Tres tramos de la cinta, de jade a cobalto (antes azul, púrpura y magenta). */
+const JADE = `linear-gradient(90deg, ${MARCA.turquesa}, ${MARCA.jade})`;
+const AZUL = `linear-gradient(90deg, ${MARCA.azul}, ${MARCA.turquesa})`;
+const COBALTO = `linear-gradient(90deg, ${MARCA.cobalto}, ${MARCA.azul})`;
 
-/** Ancho (%) y color de cada barra; `alerta` pinta el valor en rosa. */
+/** Ancho (%) y color de cada barra; `alerta` pinta el valor en cobalto claro. */
 const BARRAS = [
   [
-    { ancho: 100, fondo: AZUL },
-    { ancho: 43, fondo: PURPURA },
-    { ancho: 26, fondo: MAGENTA },
+    { ancho: 100, fondo: JADE },
+    { ancho: 43, fondo: AZUL },
+    { ancho: 26, fondo: COBALTO },
   ],
   [
-    { ancho: 82, fondo: AZUL },
-    { ancho: 94, fondo: PURPURA },
-    { ancho: 18, fondo: "#ff24b8", alerta: true },
+    { ancho: 82, fondo: JADE },
+    { ancho: 94, fondo: AZUL },
+    { ancho: 18, fondo: MARCA.cobaltoClaro, alerta: true },
   ],
   [
-    { ancho: 100, fondo: AZUL },
-    { ancho: 64, fondo: PURPURA },
-    { ancho: 75, fondo: MAGENTA },
+    { ancho: 100, fondo: JADE },
+    { ancho: 64, fondo: AZUL },
+    { ancho: 75, fondo: COBALTO },
   ],
 ];
 
 const AREAS = [
-  { Icono: TrendingUp, color: "#ff7ad3", aviso: "magenta" },
-  { Icono: Package, color: "#9aafff", aviso: "cyan" },
-  { Icono: CreditCard, color: "#6cbde7", aviso: "magenta" },
+  { Icono: TrendingUp, color: MARCA.enlace, aviso: "cobalto" },
+  { Icono: Package, color: MARCA.azul, aviso: "jade" },
+  { Icono: CreditCard, color: MARCA.jade, aviso: "cobalto" },
 ] as const;
 
 type Area = {
@@ -107,7 +109,7 @@ export function HomeAreas({ modo }: { modo: Modo }) {
                   className={cn(
                     "flex min-h-[60px] cursor-pointer items-center gap-3.5 rounded-2xl border px-[18px] text-left text-[17px] font-semibold text-foreground transition-colors",
                     activa
-                      ? "border-brand-cyan/70 bg-brand-cyan/10"
+                      ? "border-accent/70 bg-accent/10"
                       : "border-foreground/10 bg-foreground/[0.03] hover:bg-foreground/[0.06]",
                   )}
                 >
@@ -124,7 +126,7 @@ export function HomeAreas({ modo }: { modo: Modo }) {
             id="areas-panel"
             role="tabpanel"
             aria-label={actual.nombre}
-            className="min-h-[320px] rounded-[22px] border border-border-strong bg-ink-900 p-5 sm:p-6"
+            className="min-h-[320px] rounded-[22px] border border-border bg-ink-900 p-5 sm:p-6"
           >
             <div key={area} className="nw-fade">
               <p className="mb-[18px] text-sm font-semibold">{actual.periodo}</p>
@@ -136,7 +138,7 @@ export function HomeAreas({ modo }: { modo: Modo }) {
                     <div key={b.label}>
                       <div className="mb-1.5 flex justify-between gap-3 text-[13px]">
                         <span>{b.label}</span>
-                        <span className={alerta ? "text-[#ff7ad3]" : "text-[#9b93b8]"}>{b.valor}</span>
+                        <span className={alerta ? "text-link" : "text-foreground-subtle"}>{b.valor}</span>
                       </div>
                       <div className="h-2 rounded bg-foreground/[0.08]">
                         <div
@@ -154,13 +156,13 @@ export function HomeAreas({ modo }: { modo: Modo }) {
                 <div
                   className={cn(
                     "nw-in mt-1 flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-[13px]",
-                    AREAS[area].aviso === "cyan"
-                      ? "border-brand-cyan/35 bg-brand-cyan/[0.08]"
-                      : "border-brand-magenta/35 bg-brand-magenta/[0.08]",
+                    AREAS[area].aviso === "jade"
+                      ? "border-accent/40 bg-accent/[0.08]"
+                      : "border-brand-cobalt/50 bg-brand-cobalt/[0.12]",
                   )}
                   style={{ animationDelay: "0.6s" }}
                 >
-                  <Punto color={AREAS[area].aviso === "cyan" ? "#6cbde7" : "#ff24b8"} pulso />
+                  <Punto color={AREAS[area].aviso === "jade" ? MARCA.jade : MARCA.cobaltoClaro} pulso />
                   {actual.aviso}
                 </div>
               </div>
@@ -171,7 +173,7 @@ export function HomeAreas({ modo }: { modo: Modo }) {
       </Contenedor>
 
       <Contenedor modo={modo} className={modo === "slide" ? "mt-8" : "mt-12"}>
-        <p className="text-[13px] font-medium text-[#9b93b8]">{t("girosLabel")}</p>
+        <p className="text-[13px] font-medium text-foreground-subtle">{t("girosLabel")}</p>
         <ul className="mt-3.5 flex flex-wrap gap-2.5">
           {giros.map((g) => (
             <li

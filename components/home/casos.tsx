@@ -125,7 +125,7 @@ export function HomeCasos({ modo }: { modo: Modo }) {
           className="rounded-[28px] p-px"
           style={{
             background:
-              "linear-gradient(120deg, rgba(255,36,184,0.65), rgba(109,136,255,0.35) 50%, rgba(108,189,231,0.65))",
+              "linear-gradient(120deg, rgb(83 105 242 / 0.7), rgb(59 139 221 / 0.35) 50%, rgb(113 199 164 / 0.65))",
           }}
         >
           <div
@@ -133,12 +133,12 @@ export function HomeCasos({ modo }: { modo: Modo }) {
             role="tabpanel"
             aria-label={actual.tab}
             className={cn(
-              "grid min-h-[260px] items-center gap-10 rounded-[27px] bg-[#140530] p-6 sm:p-[clamp(28px,5vw,56px)]",
+              "grid min-h-[260px] items-center gap-10 rounded-[27px] bg-surface p-6 sm:p-[clamp(28px,5vw,56px)]",
               cifras.length > 0 && "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
             )}
           >
             <div key={`texto-${caso}`} className="nw-fade min-w-0">
-              <p className="text-xs font-semibold tracking-[0.28em] text-brand-cyan uppercase">
+              <p className="text-xs font-semibold tracking-[0.28em] text-accent uppercase">
                 {actual.tag}
               </p>
               <h2 className="mt-3.5 text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-semibold tracking-[-0.025em]">
@@ -159,7 +159,7 @@ export function HomeCasos({ modo }: { modo: Modo }) {
                 {cifras.map((m, i) => (
                   <li
                     key={`${caso}-${m.label}`}
-                    className="min-w-0 flex-[1_1_150px] rounded-[18px] border border-foreground/10 bg-ink-900 px-4 py-[22px]"
+                    className="min-w-0 flex-[1_1_150px] rounded-[18px] border border-foreground/10 bg-raised px-4 py-[22px]"
                   >
                     <p
                       className={cn(

@@ -16,7 +16,7 @@ export function ContactoFormSlide(_props: SlideProps) {
   return (
     <section className="relative h-full w-full overflow-hidden bg-background">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-purple/20 blur-[180px]" />
+        <div className="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-azure/20 blur-[180px]" />
       </div>
 
       <Container size="wide" className="relative h-full flex items-center py-8">
@@ -26,7 +26,7 @@ export function ContactoFormSlide(_props: SlideProps) {
           transition={{ duration: 0.6 }}
           action="https://formsubmit.co/hola@newebd.com"
           method="POST"
-          className="mx-auto w-full max-w-2xl rounded-3xl border border-border-strong bg-ink-900/60 p-8 backdrop-blur sm:p-10"
+          className="mx-auto w-full max-w-2xl rounded-3xl border border-border bg-ink-900/60 p-8 backdrop-blur sm:p-10"
         >
           <input type="hidden" name="_subject" value="Nueva cotización desde newebd.com" />
           <input type="hidden" name="_captcha" value="true" />
@@ -49,14 +49,14 @@ export function ContactoFormSlide(_props: SlideProps) {
 
           <div className="mt-4">
             <label htmlFor="servicio" className="block text-sm font-medium text-foreground">
-              {t("serviceLabel")} <span className="text-brand-magenta">*</span>
+              {t("serviceLabel")} <span className="text-accent">*</span>
             </label>
             <select
               id="servicio"
               name="servicio"
               required
               defaultValue=""
-              className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground focus:border-brand-purple focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus focus-visible:outline-solid"
             >
               <option value="" disabled>
                 {t("servicePlaceholder")}
@@ -72,7 +72,7 @@ export function ContactoFormSlide(_props: SlideProps) {
 
           <div className="mt-4">
             <label htmlFor="ia" className="block text-sm font-medium text-foreground">
-              {t("iaLabel")} <span className="text-brand-magenta">*</span>
+              {t("iaLabel")} <span className="text-accent">*</span>
             </label>
             <textarea
               id="ia"
@@ -80,7 +80,7 @@ export function ContactoFormSlide(_props: SlideProps) {
               rows={3}
               required
               placeholder={t("iaPlaceholder")}
-              className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus:border-brand-purple focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus focus-visible:outline-solid"
             />
           </div>
 
@@ -88,7 +88,7 @@ export function ContactoFormSlide(_props: SlideProps) {
             <p className="text-xs text-foreground-subtle">{t("privacy")}</p>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-3 text-sm font-semibold text-white shadow-[0_18px_56px_-12px_rgba(189,65,224,0.55)] transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-action px-7 py-3 text-sm font-semibold text-on-action shadow-[0_18px_56px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
             >
               {t("submit")}
               <ArrowRight size={16} />
@@ -117,7 +117,7 @@ function Field({
     <div>
       <label htmlFor={name} className="block text-sm font-medium text-foreground">
         {label}
-        {required && <span className="ml-1 text-brand-magenta">*</span>}
+        {required && <span className="ml-1 text-accent">*</span>}
       </label>
       <input
         id={name}
@@ -125,7 +125,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
-        className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus:border-brand-purple focus:outline-none"
+        className="mt-2 w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus focus-visible:outline-solid"
       />
     </div>
   );

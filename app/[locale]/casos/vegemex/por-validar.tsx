@@ -14,10 +14,10 @@ export function V({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span
       title={`Por validar con David (V${n})`}
-      className="underline decoration-brand-cyan/70 decoration-dotted decoration-2 underline-offset-4"
+      className="underline decoration-brand-jade/70 decoration-dotted decoration-2 underline-offset-4"
     >
       {children}
-      <sup className="ml-0.5 font-mono text-[0.55em] font-semibold tracking-normal text-brand-cyan no-underline">
+      <sup className="ml-0.5 font-mono text-[0.55em] font-semibold tracking-normal text-brand-jade no-underline">
         V{n}
       </sup>
     </span>

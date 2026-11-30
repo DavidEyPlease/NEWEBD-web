@@ -49,7 +49,7 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
       <CaseStudyJsonLd caseStudy={c} locale={locale} />
       <section className="relative overflow-hidden bg-background pt-32 pb-12 sm:pt-40 sm:pb-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brand-purple/20 blur-[160px]" />
+          <div className="absolute -top-32 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brand-azure/20 blur-[160px]" />
         </div>
 
         <Container size="default">
@@ -109,7 +109,7 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
           <Container size="default">
             <ul
               role="list"
-              className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border-strong bg-border sm:grid-cols-3"
+              className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3"
             >
               {c.metrics.map((m) => (
                 <li
@@ -138,8 +138,8 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
           </div>
 
           {c.whyItMatters && (
-            <div className="mt-16 rounded-3xl border border-border-strong bg-ink-900/60 p-8 sm:p-12">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-cyan">
+            <div className="mt-16 rounded-3xl border border-border bg-ink-900/60 p-8 sm:p-12">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                 {t("whyItMatters")}
               </span>
               <p className="mt-4 text-balance text-xl leading-relaxed text-foreground sm:text-2xl">
@@ -179,7 +179,7 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
                 <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
                   {other.tagline}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm text-foreground transition-colors group-hover:text-brand-cyan">
+                <span className="mt-4 inline-flex items-center gap-1 text-sm text-foreground transition-colors group-hover:text-link-hover">
                   {tFeatured("ctaPrimary")}
                   <ArrowUpRight size={14} />
                 </span>

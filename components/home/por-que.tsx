@@ -58,7 +58,7 @@ export function HomePorQue({ modo }: { modo: Modo }) {
                   {nombres.map((n) => (
                     <Fragment key={n}>
                       <span>{n}</span>
-                      <span aria-hidden className="text-brand-blue">
+                      <span aria-hidden className="text-brand-teal">
                         ·
                       </span>
                     </Fragment>

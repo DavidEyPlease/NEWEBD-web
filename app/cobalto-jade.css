@@ -1,0 +1,140 @@
+/* Cobalto y jade · importar desde app/globals.css con Tailwind v4. */
+
+:root,
+[data-newebd-surface="dark"] {
+  --color-background: var(--nw-background);
+  --color-surface: var(--nw-surface);
+  --color-raised: var(--nw-raised);
+  --color-foreground: var(--nw-foreground);
+  --color-foreground-muted: var(--nw-foreground-muted);
+  --color-foreground-subtle: var(--nw-foreground-subtle);
+  --color-border: var(--nw-border);
+  --color-border-strong: var(--nw-border-strong);
+  --color-action: var(--nw-action);
+  --color-action-hover: var(--nw-action-hover);
+  --color-action-active: var(--nw-action-active);
+  --color-on-action: var(--nw-on-action);
+  --color-link: var(--nw-link);
+  --color-link-hover: var(--nw-link-hover);
+  --color-accent: var(--nw-accent);
+  --color-focus: var(--nw-focus);
+  color-scheme: dark;
+  --nw-background: #0B1324;
+  --nw-surface: #131E33;
+  --nw-raised: #1B2A43;
+  --nw-foreground: #F2F6FC;
+  --nw-foreground-muted: #BDCADB;
+  --nw-foreground-subtle: #9FADC2;
+  --nw-border: #33445B;
+  --nw-border-strong: #70839B;
+  --nw-action: #8195FF;
+  --nw-action-hover: #96A8FF;
+  --nw-action-active: #718AF4;
+  --nw-on-action: #091425;
+  --nw-link: #96A8FF;
+  --nw-link-hover: #A1E6C5;
+  --nw-accent: #71C7A4;
+  --nw-focus: #71C7A4;
+}
+
+[data-newebd-surface="light"] {
+  --color-background: var(--nw-background);
+  --color-surface: var(--nw-surface);
+  --color-raised: var(--nw-raised);
+  --color-foreground: var(--nw-foreground);
+  --color-foreground-muted: var(--nw-foreground-muted);
+  --color-foreground-subtle: var(--nw-foreground-subtle);
+  --color-border: var(--nw-border);
+  --color-border-strong: var(--nw-border-strong);
+  --color-action: var(--nw-action);
+  --color-action-hover: var(--nw-action-hover);
+  --color-action-active: var(--nw-action-active);
+  --color-on-action: var(--nw-on-action);
+  --color-link: var(--nw-link);
+  --color-link-hover: var(--nw-link-hover);
+  --color-accent: var(--nw-accent);
+  --color-focus: var(--nw-focus);
+  color-scheme: light;
+  --nw-background: #F3F7FA;
+  --nw-surface: #FFFFFF;
+  --nw-raised: #E9F0F5;
+  --nw-foreground: #152239;
+  --nw-foreground-muted: #34465D;
+  --nw-foreground-subtle: #485C72;
+  --nw-border: #D2DCE6;
+  --nw-border-strong: #586E84;
+  --nw-action: #4054C8;
+  --nw-action-hover: #3445A8;
+  --nw-action-active: #293987;
+  --nw-on-action: #FFFFFF;
+  --nw-link: #3346AC;
+  --nw-link-hover: #253483;
+  --nw-accent: #086660;
+  --nw-focus: #086660;
+}
+
+@theme static {
+  --color-brand-cobalt: #5369F2;
+  --color-brand-azure: #3B8BDD;
+  --color-brand-teal: #249F9B;
+  --color-brand-jade: #71C7A4;
+  --color-brand-magenta: var(--color-brand-cobalt);
+  --color-brand-pink: var(--color-brand-cobalt);
+  --color-brand-purple: var(--color-brand-azure);
+  --color-brand-blue: var(--color-brand-teal);
+  --color-brand-cyan: var(--color-brand-jade);
+  --color-ink-950: #0B1324;
+  --color-ink-900: #131E33;
+  --color-ink-800: #1B2A43;
+  --color-ink-700: #263851;
+  --color-ink-600: #344A67;
+}
+
+@theme inline {
+  --color-background: var(--nw-background);
+  --color-surface: var(--nw-surface);
+  --color-raised: var(--nw-raised);
+  --color-foreground: var(--nw-foreground);
+  --color-foreground-muted: var(--nw-foreground-muted);
+  --color-foreground-subtle: var(--nw-foreground-subtle);
+  --color-border: var(--nw-border);
+  --color-border-strong: var(--nw-border-strong);
+  --color-action: var(--nw-action);
+  --color-action-hover: var(--nw-action-hover);
+  --color-action-active: var(--nw-action-active);
+  --color-on-action: var(--nw-on-action);
+  --color-link: var(--nw-link);
+  --color-link-hover: var(--nw-link-hover);
+  --color-accent: var(--nw-accent);
+  --color-focus: var(--nw-focus);
+}
+
+@utility gradient-brand {
+  background-image: linear-gradient(129deg, var(--color-brand-cobalt) 0%, var(--color-brand-azure) 31%, var(--color-brand-teal) 71%, var(--color-brand-jade) 100%);
+}
+@utility gradient-brand-soft {
+  background-image: linear-gradient(129deg, rgb(83 105 242 / 18%) 0%, rgb(59 139 221 / 18%) 31%, rgb(36 159 155 / 18%) 71%, rgb(113 199 164 / 18%) 100%);
+}
+@utility text-gradient-brand {
+  color: var(--nw-link);
+  @supports (background-clip: text) {
+    background-image: linear-gradient(129deg, var(--nw-link), var(--nw-accent));
+    background-clip: text;
+    color: transparent;
+    @media (forced-colors: active) {
+      background-image: none;
+      color: CanvasText;
+    }
+  }
+}
+@utility bg-grid {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--nw-foreground) 4%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--nw-foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-vignette {
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgb(59 139 221 / 16%), transparent 70%);
+}
+::selection {
+  background: var(--nw-action);
+  color: var(--nw-on-action);
+}

@@ -5,12 +5,12 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "gradient-brand text-white shadow-[0_10px_40px_-12px_rgba(139,92,246,0.55)] hover:shadow-[0_18px_56px_-12px_rgba(139,92,246,0.75)] hover:-translate-y-0.5",
+          "bg-action text-on-action shadow-[0_10px_40px_-12px_rgb(83_105_242/0.55)] hover:bg-action-hover hover:shadow-[0_18px_56px_-12px_rgb(83_105_242/0.75)] hover:-translate-y-0.5 active:bg-action-active",
         secondary:
           "bg-foreground/[0.06] text-foreground ring-1 ring-inset ring-border-strong backdrop-blur hover:bg-foreground/[0.10]",
         ghost: "text-foreground-muted hover:text-foreground",

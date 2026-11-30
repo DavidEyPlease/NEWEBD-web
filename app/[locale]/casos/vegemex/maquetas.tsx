@@ -59,10 +59,10 @@ const PEDIDOS = [
 
 export function MaquetaPlanPedidos() {
   return (
-    <Marco titulo="Vegemex IA · Plan de pedidos" icono={<Sparkles size={13} className="text-brand-cyan" />}>
+    <Marco titulo="Vegemex IA · Plan de pedidos" icono={<Sparkles size={13} className="text-brand-jade" />}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-semibold text-foreground">Semana 45 · 12 pedidos sin carga</p>
-        <span className="rounded-full bg-brand-cyan/10 px-2.5 py-0.5 text-[11px] font-medium text-brand-cyan ring-1 ring-inset ring-brand-cyan/30">
+        <span className="rounded-full bg-brand-jade/10 px-2.5 py-0.5 text-[11px] font-medium text-brand-jade ring-1 ring-inset ring-brand-jade/30">
           Propuesta lista para revisar
         </span>
       </div>
@@ -104,7 +104,7 @@ export function MaquetaPlanPedidos() {
 
 export function MaquetaCaptura() {
   return (
-    <Marco titulo="Vegemex IA · Conversación" icono={<MessageSquare size={13} className="text-brand-cyan" />}>
+    <Marco titulo="Vegemex IA · Conversación" icono={<MessageSquare size={13} className="text-brand-jade" />}>
       <div className="space-y-3 text-xs">
         <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-foreground/[0.07] px-3.5 py-2.5 text-foreground">
           <span className="mb-1.5 flex items-center gap-1.5 text-[11px] text-foreground-subtle">
@@ -118,10 +118,10 @@ export function MaquetaCaptura() {
           Te dejo los 5 datos en una tarjeta; los demás ya estaban.
         </div>
 
-        <div className="rounded-xl border border-brand-purple/40 bg-brand-purple/[0.07] p-3.5">
+        <div className="rounded-xl border border-brand-azure/40 bg-brand-azure/[0.07] p-3.5">
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 font-semibold text-foreground">
-              <FileText size={13} className="text-brand-cyan" />
+              <FileText size={13} className="text-brand-jade" />
               Manifiesto de embarque · carga 0042
             </p>
             <span className="text-[11px] text-foreground-subtle">5 datos</span>
@@ -132,7 +132,7 @@ export function MaquetaCaptura() {
             <li className="flex items-center gap-1.5"><Check size={12} className="text-emerald-300" /> Número económico</li>
           </ul>
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full gradient-brand px-3 py-1.5 text-[11px] font-semibold text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-action px-3 py-1.5 text-[11px] font-semibold text-on-action">
               <MousePointerClick size={12} /> Revisar y guardar
             </span>
             <span className="rounded-full px-3 py-1.5 text-[11px] text-foreground-muted ring-1 ring-inset ring-border-strong">
@@ -156,7 +156,7 @@ const SEMAFORO = [
 
 export function MaquetaResumenCampo() {
   return (
-    <Marco titulo="Campo · Resumen del día" icono={<Sun size={13} className="text-brand-cyan" />}>
+    <Marco titulo="Campo · Resumen del día" icono={<Sun size={13} className="text-brand-jade" />}>
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-foreground">Martes 21 de octubre</p>
         <span className="inline-flex items-center gap-1 text-[11px] text-foreground-subtle">
