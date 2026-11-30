@@ -55,7 +55,8 @@ export function Seccion({ id, modo, borde = true, className, children, ref }: Se
       ref={ref}
       id={id}
       className={cn(
-        "relative w-full overflow-hidden bg-background",
+        // isolate: las luces de escenario (-z-10) quedan sobre el fondo y bajo el contenido.
+        "relative isolate w-full overflow-hidden bg-background",
         modo === "slide"
           ? "flex h-full flex-col justify-center pt-20 pb-8"
           : cn("scroll-mt-16", borde && "border-t border-border"),
@@ -96,7 +97,7 @@ export function DatosDeEjemplo({ className }: { className?: string }) {
   return <p className={cn("text-xs text-foreground-subtle", className)}>{t("ejemplo")}</p>;
 }
 
-/** Punto de color; con `pulso` late como en el diseño. */
+/** Punto de color; con `pulso` late como en el diseño y suelta una onda suave («en vivo»). */
 export function Punto({
   color,
   pulso = false,
@@ -106,12 +107,20 @@ export function Punto({
   pulso?: boolean;
   className?: string;
 }) {
+  if (!pulso) {
+    return (
+      <span
+        aria-hidden
+        className={cn("inline-block size-2 flex-none rounded-full", className)}
+        style={{ background: color }}
+      />
+    );
+  }
   return (
-    <span
-      aria-hidden
-      className={cn("inline-block size-2 flex-none rounded-full", pulso && "nw-pulse", className)}
-      style={{ background: color }}
-    />
+    <span aria-hidden className={cn("relative inline-flex size-2 flex-none", className)}>
+      <span className="nw-onda" style={{ background: color }} />
+      <span className="nw-pulse relative inline-block size-2 rounded-full" style={{ background: color }} />
+    </span>
   );
 }
 

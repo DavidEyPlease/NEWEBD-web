@@ -3,6 +3,8 @@
 import { Fragment } from "react";
 import { useTranslations } from "next-intl";
 
+import { Brillo, Escenario } from "@/components/efectos/luces";
+import { Decodifica, Narrador } from "@/components/efectos/sistema";
 import { DIRECT_CLIENTS } from "@/lib/content/clients";
 
 import { Contenedor, GRAD_CIFRAS, Seccion, useMenosMovimiento, type Modo } from "./comun";
@@ -10,6 +12,7 @@ import { Contenedor, GRAD_CIFRAS, Seccion, useMenosMovimiento, type Modo } from 
 /** «10+ años · Directo · El mismo día» y la franja en movimiento con los clientes. */
 export function HomePorQue({ modo }: { modo: Modo }) {
   const t = useTranslations("home.porQue");
+  const tn = useTranslations("home.narrador");
   const reducido = useMenosMovimiento();
   const items = t.raw("items") as { valor: string; texto: string }[];
   const nombres = DIRECT_CLIENTS.map((c) => c.name);
@@ -21,7 +24,11 @@ export function HomePorQue({ modo }: { modo: Modo }) {
       borde={false}
       className={modo === "apilado" ? "pt-12 pb-10 md:pt-20 md:pb-16" : undefined}
     >
+      <Escenario variante="porQue" />
       <Contenedor modo={modo}>
+        <div className="mb-6 flex justify-center">
+          <Narrador texto={tn("porQue")} />
+        </div>
         <ul className="grid gap-5 md:grid-cols-3">
           {items.map((it, i) => (
             <li
@@ -29,10 +36,11 @@ export function HomePorQue({ modo }: { modo: Modo }) {
               className="min-w-0 rounded-[20px] border border-border bg-foreground/[0.03] p-7"
             >
               <p
-                className="bg-clip-text text-[clamp(36px,3.6vw,48px)] leading-tight font-semibold tracking-[-0.02em] text-transparent"
+                className="relative bg-clip-text text-[clamp(36px,3.6vw,48px)] leading-tight font-semibold tracking-[-0.02em] text-transparent"
                 style={{ backgroundImage: GRAD_CIFRAS[i] }}
               >
-                {it.valor}
+                <Decodifica valor={it.valor} />
+                <Brillo retraso={1.5 + i * 0.7} />
               </p>
               <p className="mt-1.5 text-[15px] text-foreground-muted">{it.texto}</p>
             </li>

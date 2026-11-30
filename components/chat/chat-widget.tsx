@@ -83,7 +83,9 @@ export function ChatWidget() {
             <div className="flex h-full items-center gap-2.5 rounded-full bg-ink-900 pl-3 pr-5">
               <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink-950 ring-1 ring-inset ring-border">
                 <Isotipo size={22} />
-                <span className="absolute -top-0.5 -right-0.5 inline-flex h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-ink-900 animate-pulse" />
+                <span className="absolute -top-0.5 -right-0.5 inline-flex h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-ink-900">
+                  <span aria-hidden className="nw-onda bg-accent" />
+                </span>
               </span>
               <span className="hidden text-sm font-semibold tracking-wide text-foreground sm:inline">
                 {t("openText")}
@@ -115,7 +117,9 @@ export function ChatWidget() {
                     {t("agentName")}
                   </p>
                   <p className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-foreground-subtle">
-                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent">
+                      <span aria-hidden className="nw-onda bg-accent" />
+                    </span>
                     {t("online")}
                   </p>
                 </div>

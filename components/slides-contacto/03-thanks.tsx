@@ -5,18 +5,19 @@ import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
+import { ConHalo, Escenario } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import type { SlideProps } from "@/components/experience/scroll-experience";
 
 export function ContactoThanksSlide(_props: SlideProps) {
   const t = useTranslations("contacto.thanks");
+  const tn = useTranslations("contacto.narrador");
 
   return (
-    <section className="relative h-full w-full overflow-hidden bg-background">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-jade/25 blur-[160px]" />
-      </div>
+    <section className="relative isolate h-full w-full overflow-hidden bg-background">
+      <Escenario variante="listo" />
 
       <motion.div
         aria-hidden
@@ -30,14 +31,16 @@ export function ContactoThanksSlide(_props: SlideProps) {
 
       <Container size="wide" className="relative h-full flex items-center">
         <div className="mx-auto w-full max-w-2xl text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink-950 shadow-[0_20px_60px_-20px_rgb(113_199_164/0.6)]"
-          >
-            <CheckCircle2 size={28} />
-          </motion.div>
+          <ConHalo tamano="-inset-6" tono="jade">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="relative mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink-950 shadow-[0_20px_60px_-20px_rgb(113_199_164/0.6)]"
+            >
+              <CheckCircle2 size={28} />
+            </motion.div>
+          </ConHalo>
 
           <motion.h2
             initial={{ opacity: 0, y: 12 }}
@@ -56,6 +59,8 @@ export function ContactoThanksSlide(_props: SlideProps) {
           >
             {t("body")}
           </motion.p>
+
+          <Narrador texto={tn("listo")} className="mt-6" />
 
           <motion.div
             initial={{ opacity: 0 }}

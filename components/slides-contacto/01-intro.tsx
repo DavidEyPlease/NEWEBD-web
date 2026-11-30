@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Mail, MessageCircle, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { AnilloLuz, Escenario } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { Container } from "@/components/ui/container";
 import type { SlideProps } from "@/components/experience/scroll-experience";
 import { WHATSAPP_URL } from "@/lib/contacto";
@@ -13,18 +15,8 @@ export function ContactoIntroSlide({ next }: SlideProps) {
   const t = useTranslations("contacto");
 
   return (
-    <section className="relative h-full w-full overflow-hidden bg-background">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 left-1/4 h-[600px] w-[600px] rounded-full bg-brand-azure/35 blur-[160px] animate-aurora" />
-        <div
-          className="absolute bottom-0 right-0 h-[500px] w-[500px] rounded-full bg-brand-jade/30 blur-[160px] animate-aurora"
-          style={{ animationDelay: "-8s" }}
-        />
-      </div>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_70%)]"
-      />
+    <section className="relative isolate h-full w-full overflow-hidden bg-background">
+      <Escenario variante="contacto" />
 
       <Container size="wide" className="relative h-full flex items-center">
         <div className="mx-auto w-full max-w-4xl text-center">
@@ -55,11 +47,13 @@ export function ContactoIntroSlide({ next }: SlideProps) {
             {t("subtitle")}
           </motion.p>
 
+          <Narrador texto={t("narrador.canales")} className="mt-7" />
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className={cn("mt-14 grid gap-4", WHATSAPP_URL ? "sm:grid-cols-3" : "sm:grid-cols-2")}
+            className={cn("mt-9 grid gap-4", WHATSAPP_URL ? "sm:grid-cols-3" : "sm:grid-cols-2")}
           >
             {WHATSAPP_URL && (
               <a
@@ -94,8 +88,9 @@ export function ContactoIntroSlide({ next }: SlideProps) {
             <button
               type="button"
               onClick={next}
-              className="group flex flex-col items-center gap-3 rounded-2xl p-[1px] gradient-brand shadow-[0_20px_60px_-20px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5"
+              className="group relative flex flex-col items-center gap-3 rounded-2xl p-[1px] gradient-brand shadow-[0_20px_60px_-20px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5"
             >
+              <AnilloLuz />
               <div className="flex w-full flex-col items-center gap-3 rounded-2xl bg-ink-900 p-7">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-action text-on-action">
                   <FileText size={20} />

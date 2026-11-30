@@ -11,6 +11,7 @@ import type { LucideIcon } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Isotipo } from "@/components/brand/isotipo";
+import { AnilloLuz, Escenario } from "@/components/efectos/luces";
 import { ServiceJsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,14 +48,9 @@ export default async function ServiciosPage({ params }: Props) {
       {services.map((s) => (
         <ServiceJsonLd key={s.slug} service={s} locale={locale} />
       ))}
-      <section className="relative overflow-hidden bg-background pt-36 pb-20 sm:pt-44 sm:pb-24">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand-azure/25 blur-[160px]" />
-        </div>
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_70%)]"
-        />
+      {/* isolate: sin él, las luces (-z-10) quedaban detrás del fondo de la sección. */}
+      <section className="relative isolate overflow-hidden bg-background pt-36 pb-20 sm:pt-44 sm:pb-24">
+        <Escenario variante="pagina" />
 
         <div
           aria-hidden
@@ -162,8 +158,9 @@ export default async function ServiciosPage({ params }: Props) {
                     {service.items.map((item) => (
                       <li
                         key={item.title}
-                        className="rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-colors hover:border-border-strong hover:bg-foreground/[0.04]"
+                        className="group relative rounded-2xl border border-border bg-foreground/[0.02] p-7 transition-colors hover:border-border-strong hover:bg-foreground/[0.04]"
                       >
+                        <AnilloLuz alPasar />
                         <h3 className="text-xl font-semibold tracking-tight text-foreground">
                           {item.title}
                         </h3>

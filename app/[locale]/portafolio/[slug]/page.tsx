@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, MapPin, Calendar } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { AnilloLuz, Escenario } from "@/components/efectos/luces";
 import { CaseStudyJsonLd } from "@/components/seo/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,10 +48,9 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
   return (
     <>
       <CaseStudyJsonLd caseStudy={c} locale={locale} />
-      <section className="relative overflow-hidden bg-background pt-32 pb-12 sm:pt-40 sm:pb-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-brand-azure/20 blur-[160px]" />
-        </div>
+      {/* isolate: sin él, las luces (-z-10) quedaban detrás del fondo de la sección. */}
+      <section className="relative isolate overflow-hidden bg-background pt-32 pb-12 sm:pt-40 sm:pb-16">
+        <Escenario variante="pagina" />
 
         <Container size="default">
           <Link
@@ -168,8 +168,9 @@ export default async function CaseDetailPage({ params }: { params: Params }) {
               <Link
                 key={other.slug}
                 href={{ pathname: "/portafolio/[slug]", params: { slug: other.slug } }}
-                className="group rounded-2xl border border-border bg-foreground/[0.02] p-6 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
+                className="group relative rounded-2xl border border-border bg-foreground/[0.02] p-6 transition-all hover:border-border-strong hover:bg-foreground/[0.04]"
               >
+                <AnilloLuz alPasar />
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground-subtle">
                   {other.industry}
                 </p>

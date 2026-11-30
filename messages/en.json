@@ -133,6 +133,11 @@
       "body": "We'll contact you soon. Meanwhile, check out the portfolio or head back home.",
       "ctaPortfolio": "View portfolio",
       "ctaHome": "Back to home"
+    },
+    "narrador": {
+      "canales": "Channels open: we reply in under one business day.",
+      "formulario": "With these details we put together your custom quote.",
+      "listo": "Message received and already being followed up."
     }
   },
   "home": {
@@ -472,6 +477,42 @@
       "servicios": "Services",
       "contacto": "Contact",
       "hecho": "Made in Mexico"
+    },
+    "narrador": {
+      "inicio": {
+        "hoy": "Found 6 loose to-dos across spreadsheets, email and WhatsApp.",
+        "procesando": "Reading files and messages…",
+        "con": "Put them into one summary: 4 things for today."
+      },
+      "demo": [
+        "Read invoice A-1043 and filled in 5 fields in 3 seconds.",
+        "Built your plan for today: 4 to-dos.",
+        "Caught a duplicate payment before it went out.",
+        "Checking your data to answer you in seconds."
+      ],
+      "areas": [
+        "Tracked 42 quotes: 5 customers have overdue payments.",
+        "Product A runs out Thursday; the purchase order is ready.",
+        "Captured 126 invoices and stopped a duplicate payment."
+      ],
+      "casos": [
+        "Their team works in the system every day; changes ship the same day.",
+        "Over 2 million designs generated without making them by hand."
+      ],
+      "como": [
+        "First, we walk through how your team works today.",
+        "In 2 weeks you are clicking through your prototype, with your processes.",
+        "Delivered module by module, in use from the first weeks.",
+        "You ask for a change and it ships the same day."
+      ],
+      "porQue": "You talk directly to the people who build your system.",
+      "cierre": "Ready to learn how your operation works. You pick the time."
+    },
+    "arranque": {
+      "iniciando": "Starting NEWEBD…"
     }
+  },
+  "narrador": {
+    "iaActiva": "AI active"
   }
 }

@@ -4,20 +4,21 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { ConHalo, Escenario, Esquinas } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { Container } from "@/components/ui/container";
 import { getServices } from "@/lib/content/services";
 import type { SlideProps } from "@/components/experience/scroll-experience";
 
 export function ContactoFormSlide(_props: SlideProps) {
   const t = useTranslations("contacto.form");
+  const tn = useTranslations("contacto.narrador");
   const locale = useLocale();
   const services = getServices(locale);
 
   return (
-    <section className="relative h-full w-full overflow-hidden bg-background">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-azure/20 blur-[180px]" />
-      </div>
+    <section className="relative isolate h-full w-full overflow-hidden bg-background">
+      <Escenario variante="formulario" />
 
       <Container size="wide" className="relative h-full flex items-center py-8">
         <motion.form
@@ -26,8 +27,11 @@ export function ContactoFormSlide(_props: SlideProps) {
           transition={{ duration: 0.6 }}
           action="https://formsubmit.co/hola@newebd.com"
           method="POST"
-          className="mx-auto w-full max-w-2xl rounded-3xl border border-border bg-ink-900/60 p-8 backdrop-blur sm:p-10"
+          className="relative mx-auto w-full max-w-2xl rounded-3xl border border-border bg-ink-900/60 p-8 backdrop-blur sm:p-10"
         >
+          <Esquinas />
+          {/* NEWEBD sobre el borde de la tarjeta: no agrega alto al slide. */}
+          <Narrador texto={tn("formulario")} className="absolute -top-4 left-8 max-w-[calc(100%-4rem)]" />
           <input type="hidden" name="_subject" value="Nueva cotización desde newebd.com" />
           <input type="hidden" name="_captcha" value="true" />
           <input type="hidden" name="_template" value="table" />
@@ -86,13 +90,15 @@ export function ContactoFormSlide(_props: SlideProps) {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-foreground-subtle">{t("privacy")}</p>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-action px-7 py-3 text-sm font-semibold text-on-action shadow-[0_18px_56px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
-            >
-              {t("submit")}
-              <ArrowRight size={16} />
-            </button>
+            <ConHalo>
+              <button
+                type="submit"
+                className="relative inline-flex items-center gap-2 rounded-full bg-action px-7 py-3 text-sm font-semibold text-on-action shadow-[0_18px_56px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
+              >
+                {t("submit")}
+                <ArrowRight size={16} />
+              </button>
+            </ConHalo>
           </div>
         </motion.form>
       </Container>

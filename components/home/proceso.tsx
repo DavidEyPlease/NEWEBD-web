@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { useTranslations } from "next-intl";
 
+import { Escenario } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +16,7 @@ const PASO = 16;
 
 export function HomeProceso({ modo }: { modo: Modo }) {
   const t = useTranslations("home.como");
+  const tn = useTranslations("home.narrador");
   const ref = useRef<HTMLElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
   const reducido = useMenosMovimiento();
@@ -29,14 +32,15 @@ export function HomeProceso({ modo }: { modo: Modo }) {
       ref={ref}
       className={modo === "apilado" ? "py-14 md:py-24" : undefined}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 h-[380px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-teal opacity-[0.14] blur-[170px]" />
-      </div>
+      <Escenario variante="como" />
       <Contenedor modo={modo}>
         <h2 className="text-center text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance">
           {t("title")}
         </h2>
-        <div aria-hidden className="mt-12 h-[3px] overflow-hidden rounded-[3px] bg-foreground/10">
+        <div className="mt-5 flex justify-center">
+          <Narrador texto={(tn.raw("como") as string[])[actual]} />
+        </div>
+        <div aria-hidden className="mt-6 h-[3px] overflow-hidden rounded-[3px] bg-foreground/10">
           <div
             className="h-full transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
             style={{

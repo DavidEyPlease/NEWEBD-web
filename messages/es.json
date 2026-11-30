@@ -133,6 +133,11 @@
       "body": "Te contactamos pronto. En lo que tanto, échale ojo al portafolio o vuelve al inicio.",
       "ctaPortfolio": "Ver portafolio",
       "ctaHome": "Volver al inicio"
+    },
+    "narrador": {
+      "canales": "Canales abiertos: respondemos en menos de un día hábil.",
+      "formulario": "Con estos datos armamos tu cotización a la medida.",
+      "listo": "Mensaje recibido. Ya está en seguimiento."
     }
   },
   "home": {
@@ -472,6 +477,42 @@
       "servicios": "Servicios",
       "contacto": "Contacto",
       "hecho": "Hecho en México"
+    },
+    "narrador": {
+      "inicio": {
+        "hoy": "Encontré 6 pendientes regados entre Excel, correos y WhatsApp.",
+        "procesando": "Leyendo archivos y mensajes…",
+        "con": "Los junté en un resumen: 4 cosas para hoy."
+      },
+      "demo": [
+        "Leí la factura A-1043 y llené 5 campos en 3 segundos.",
+        "Te armé el plan del día: 4 pendientes.",
+        "Detecté un pago duplicado antes de que saliera.",
+        "Consulto tus datos y te contesto en segundos."
+      ],
+      "areas": [
+        "Seguí 42 cotizaciones: 5 clientes traen pago vencido.",
+        "El producto A se acaba el jueves; ya preparé la orden de compra.",
+        "Capturé 126 facturas y detuve un pago duplicado."
+      ],
+      "casos": [
+        "Su equipo trabaja en el sistema todos los días; los ajustes salen el mismo día.",
+        "Más de 2 millones de diseños generados sin hacerlos a mano."
+      ],
+      "como": [
+        "Primero recorro contigo cómo trabaja tu equipo.",
+        "En 2 semanas ya navegas tu prototipo, con tus procesos.",
+        "Entrego módulo por módulo y lo usas desde las primeras semanas.",
+        "Pides un ajuste y sale el mismo día."
+      ],
+      "porQue": "Hablas directo con quien construye tu sistema.",
+      "cierre": "Listo para conocer tu operación. Tú dices cuándo."
+    },
+    "arranque": {
+      "iniciando": "Iniciando NEWEBD…"
     }
+  },
+  "narrador": {
+    "iaActiva": "IA activa"
   }
 }

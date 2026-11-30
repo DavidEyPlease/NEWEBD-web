@@ -5,6 +5,8 @@ import { useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { AnilloLuz, Brillo, Escenario, Esquinas } from "@/components/efectos/luces";
+import { Decodifica, Narrador } from "@/components/efectos/sistema";
 import { Link } from "@/i18n/navigation";
 import { medir } from "@/lib/analitica";
 import { CASO_VEGEMEX_BORRADOR } from "@/lib/content/caso-vegemex-borrador";
@@ -17,14 +19,12 @@ import {
   Pestana,
   Seccion,
   teclasDePestanas,
-  useEnNavegador,
   useMenosMovimiento,
   type Modo,
 } from "./comun";
 
-/** Cada caso se queda 8 s (80 ticks); las cifras suben en 1.8 s (18 ticks). */
+/** Cada caso se queda 8 s (80 ticks); sus cifras se «decodifican» al aparecer. */
 const CICLO = 80;
-const SUBIDA = 18;
 
 /*
  * Pestañas en el orden de home.casos.items.
@@ -61,17 +61,12 @@ type Caso = {
   metricas: { valor: string; label: string }[];
 };
 
-/** Pinta el primer número de la cifra a la fracción `f` (0 → 1): «3 de 4» → «2 de 4». */
-function contar(valor: string, f: number) {
-  return valor.replace(/\d+/, (n) => String(Math.round(Number(n) * f)));
-}
-
 export function HomeCasos({ modo }: { modo: Modo }) {
   const t = useTranslations("home.casos");
+  const tn = useTranslations("home.narrador");
   const ref = useRef<HTMLElement>(null);
   const visible = useInView(ref, { amount: 0.35 });
   const reducido = useMenosMovimiento();
-  const enNavegador = useEnNavegador();
   // El reloj arranca la primera vez que la sección entra en pantalla.
   const reloj = useClock(visible && !reducido);
   const [elegido, setElegido] = useState<{ caso: number; desde: number } | null>(null);
@@ -81,15 +76,6 @@ export function HomeCasos({ modo }: { modo: Modo }) {
     : reducido || !ROTAR
       ? INICIAL
       : Math.floor(reloj / CICLO) % 2;
-
-  // Fracción de la subida de las cifras (curva que frena al final).
-  // En el HTML del servidor van completas; en el navegador arrancan en 0.
-  let fraccion = 1;
-  if (enNavegador && !reducido) {
-    const desde = elegido ? reloj - elegido.desde : ROTAR ? reloj % CICLO : reloj;
-    const p = Math.min(1, Math.max(0, desde) / SUBIDA);
-    fraccion = 1 - Math.pow(1 - p, 3);
-  }
 
   const casos = t.raw("items") as Caso[];
   const actual = casos[caso];
@@ -107,36 +93,42 @@ export function HomeCasos({ modo }: { modo: Modo }) {
       ref={ref}
       className={modo === "apilado" ? "py-10 md:py-[72px]" : undefined}
     >
+      <Escenario variante="casos" />
       <Contenedor modo={modo}>
-        <div
-          role="tablist"
-          aria-label={t("tabsLabel")}
-          onKeyDown={(ev) => teclasDePestanas(ev, casos.length, caso, elegir)}
-          className="mb-[18px] flex flex-wrap gap-2"
-        >
-          {casos.map((c, i) => (
-            <Pestana key={c.tab} activa={caso === i} controla="casos-panel" onClick={() => elegir(i)}>
-              {c.tab}
-            </Pestana>
-          ))}
+        <div className="mb-[18px] flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div
+            role="tablist"
+            aria-label={t("tabsLabel")}
+            onKeyDown={(ev) => teclasDePestanas(ev, casos.length, caso, elegir)}
+            className="flex flex-wrap gap-2"
+          >
+            {casos.map((c, i) => (
+              <Pestana key={c.tab} activa={caso === i} controla="casos-panel" onClick={() => elegir(i)}>
+                {c.tab}
+              </Pestana>
+            ))}
+          </div>
+          <Narrador texto={(tn.raw("casos") as string[])[caso]} className="lg:ml-auto" />
         </div>
 
         <div
-          className="rounded-[28px] p-px"
+          className="relative rounded-[28px] p-px"
           style={{
             background:
               "linear-gradient(120deg, rgb(83 105 242 / 0.7), rgb(59 139 221 / 0.35) 50%, rgb(113 199 164 / 0.65))",
           }}
         >
+          <AnilloLuz />
           <div
             id="casos-panel"
             role="tabpanel"
             aria-label={actual.tab}
             className={cn(
-              "grid min-h-[260px] items-center gap-10 rounded-[27px] bg-surface p-6 sm:p-[clamp(28px,5vw,56px)]",
+              "relative grid min-h-[260px] items-center gap-10 rounded-[27px] bg-surface p-6 sm:p-[clamp(28px,5vw,56px)]",
               cifras.length > 0 && "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]",
             )}
           >
+            <Esquinas />
             <div key={`texto-${caso}`} className="nw-fade min-w-0">
               <p className="text-xs font-semibold tracking-[0.28em] text-accent uppercase">
                 {actual.tag}
@@ -163,12 +155,13 @@ export function HomeCasos({ modo }: { modo: Modo }) {
                   >
                     <p
                       className={cn(
-                        "text-[clamp(28px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums",
+                        "relative text-[clamp(28px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums",
                         "bg-clip-text text-transparent",
                       )}
                       style={{ backgroundImage: GRAD_CIFRAS[i] }}
                     >
-                      {contar(m.valor, fraccion)}
+                      <Decodifica valor={m.valor} />
+                      <Brillo retraso={2 + i * 0.6} />
                     </p>
                     <p className="mt-1.5 text-[13px] text-foreground-muted">{m.label}</p>
                   </li>

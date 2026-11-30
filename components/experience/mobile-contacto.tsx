@@ -5,6 +5,8 @@ import { ArrowRight, FileText, Mail, MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
+import { AnilloLuz, ConHalo, Escenario, Esquinas } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { Container } from "@/components/ui/container";
 import { getServices } from "@/lib/content/services";
 import { WHATSAPP_URL } from "@/lib/contacto";
@@ -16,23 +18,15 @@ import { WHATSAPP_URL } from "@/lib/contacto";
 export function MobileContacto() {
   const t = useTranslations("contacto");
   const tf = useTranslations("contacto.form");
+  const tn = useTranslations("contacto.narrador");
   const locale = useLocale();
   const services = getServices(locale);
 
   return (
     <>
-      <section className="relative overflow-hidden bg-background pt-36 pb-12 sm:pt-44 sm:pb-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-32 left-1/4 h-[500px] w-[500px] rounded-full bg-brand-azure/30 blur-[160px] animate-aurora" />
-          <div
-            className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-brand-jade/25 blur-[160px] animate-aurora"
-            style={{ animationDelay: "-8s" }}
-          />
-        </div>
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"
-        />
+      {/* isolate: sin él, las luces (-z-10) quedaban detrás del fondo de la sección. */}
+      <section className="relative isolate overflow-hidden bg-background pt-36 pb-12 sm:pt-44 sm:pb-16">
+        <Escenario variante="contacto" />
 
         <div
           aria-hidden
@@ -67,6 +61,7 @@ export function MobileContacto() {
             >
               {t("subtitle")}
             </motion.p>
+            <Narrador texto={tn("canales")} className="mt-6" />
           </div>
         </Container>
       </section>
@@ -128,8 +123,9 @@ export function MobileContacto() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, delay: 0.16 }}
-              className="group flex items-center gap-4 rounded-2xl p-[1px] gradient-brand shadow-[0_18px_56px_-12px_rgb(83_105_242/0.45)]"
+              className="group relative flex items-center gap-4 rounded-2xl p-[1px] gradient-brand shadow-[0_18px_56px_-12px_rgb(83_105_242/0.45)]"
             >
+              <AnilloLuz />
               <div className="flex w-full items-center gap-4 rounded-2xl bg-ink-900 p-5">
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-action text-on-action">
                   <FileText size={20} />
@@ -151,11 +147,9 @@ export function MobileContacto() {
 
       <section
         id="form"
-        className="relative scroll-mt-24 overflow-hidden bg-background py-20 sm:py-28"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-background py-20 sm:py-28"
       >
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-azure/15 blur-[160px]" />
-        </div>
+        <Escenario variante="formulario" />
 
         <div
           aria-hidden
@@ -172,8 +166,10 @@ export function MobileContacto() {
             transition={{ duration: 0.6 }}
             action="https://formsubmit.co/hola@newebd.com"
             method="POST"
-            className="mx-auto w-full max-w-2xl rounded-3xl border border-border bg-ink-900/60 p-7 backdrop-blur sm:p-10"
+            className="relative mx-auto w-full max-w-2xl rounded-3xl border border-border bg-ink-900/60 p-7 backdrop-blur sm:p-10"
           >
+            <Esquinas />
+            <Narrador texto={tn("formulario")} className="mb-5" />
             <input type="hidden" name="_subject" value="Nueva cotización desde newebd.com" />
             <input type="hidden" name="_captcha" value="true" />
             <input type="hidden" name="_template" value="table" />
@@ -232,13 +228,15 @@ export function MobileContacto() {
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-foreground-subtle">{tf("privacy")}</p>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-action px-7 py-3 text-sm font-semibold text-on-action shadow-[0_18px_56px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
-              >
-                {tf("submit")}
-                <ArrowRight size={16} />
-              </button>
+              <ConHalo>
+                <button
+                  type="submit"
+                  className="relative inline-flex items-center gap-2 rounded-full bg-action px-7 py-3 text-sm font-semibold text-on-action shadow-[0_18px_56px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover active:bg-action-active"
+                >
+                  {tf("submit")}
+                  <ArrowRight size={16} />
+                </button>
+              </ConHalo>
             </div>
           </motion.form>
         </Container>

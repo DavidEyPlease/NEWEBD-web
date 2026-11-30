@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useInView } from "framer-motion";
 import { CreditCard, Package, TrendingUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Escenario, Esquinas } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +63,9 @@ type Area = {
 
 export function HomeAreas({ modo }: { modo: Modo }) {
   const t = useTranslations("home.areas");
+  const tn = useTranslations("home.narrador");
   const ref = useRef<HTMLElement>(null);
+  const red = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.25 });
   const reducido = useMenosMovimiento();
   const reloj = useClock(visible && !reducido);
@@ -79,10 +83,13 @@ export function HomeAreas({ modo }: { modo: Modo }) {
       ref={ref}
       className={modo === "apilado" ? "py-14 md:py-24" : undefined}
     >
+      <Escenario variante="areas" />
       <Contenedor
         modo={modo}
         className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
       >
+        <RedAreas contenedor={red} activa={area} reducido={reducido} />
+        <div ref={red} className="contents">
         <div className="min-w-0">
           <h2 className="text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
             {t("title")}
@@ -122,12 +129,14 @@ export function HomeAreas({ modo }: { modo: Modo }) {
         </div>
 
         <div className="min-w-0">
+          <Narrador texto={(tn.raw("areas") as string[])[area]} className="mb-3" />
           <div
             id="areas-panel"
             role="tabpanel"
             aria-label={actual.nombre}
-            className="min-h-[320px] rounded-[22px] border border-border bg-ink-900 p-5 sm:p-6"
+            className="relative min-h-[320px] rounded-[22px] border border-border bg-ink-900 p-5 sm:p-6"
           >
+            <Esquinas />
             <div key={area} className="nw-fade">
               <p className="mb-[18px] text-sm font-semibold">{actual.periodo}</p>
               <div className="flex flex-col gap-4">
@@ -170,6 +179,7 @@ export function HomeAreas({ modo }: { modo: Modo }) {
           </div>
           <DatosDeEjemplo className="mt-2.5 text-right" />
         </div>
+        </div>
       </Contenedor>
 
       <Contenedor modo={modo} className={modo === "slide" ? "mt-8" : "mt-12"}>
@@ -186,5 +196,79 @@ export function HomeAreas({ modo }: { modo: Modo }) {
         </ul>
       </Contenedor>
     </Seccion>
+  );
+}
+
+type Ruta = { d: string; x1: number; y1: number; x2: number; y2: number };
+
+/**
+ * Red de nodos (escritorio): cada área se conecta con el panel por una línea
+ * de luz por la que viajan datos. Se mide sola al cambiar de tamaño; si el
+ * panel queda debajo de las áreas (teléfono, tableta) no se dibuja.
+ */
+function RedAreas({
+  contenedor,
+  activa,
+  reducido,
+}: {
+  contenedor: RefObject<HTMLDivElement | null>;
+  activa: number;
+  reducido: boolean;
+}) {
+  const svg = useRef<SVGSVGElement>(null);
+  const [rutas, setRutas] = useState<Ruta[]>([]);
+
+  useEffect(() => {
+    const c = contenedor.current;
+    const lienzo = svg.current;
+    if (!c || !lienzo) return;
+    const medir = () => {
+      const base = lienzo.getBoundingClientRect();
+      const panel = c.querySelector<HTMLElement>("#areas-panel")?.getBoundingClientRect();
+      const tabs = [...c.querySelectorAll<HTMLElement>('[role="tab"]')].map((el) => el.getBoundingClientRect());
+      if (!panel || tabs.length === 0 || panel.left < tabs[0].right + 16) {
+        setRutas([]);
+        return;
+      }
+      setRutas(
+        tabs.map((tab, i) => {
+          const x1 = tab.right - base.left;
+          const y1 = tab.top + tab.height / 2 - base.top;
+          const x2 = panel.left - base.left;
+          const y2 = panel.top - base.top + panel.height * (0.3 + 0.2 * i);
+          const mx = (x1 + x2) / 2;
+          return { d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, x1, y1, x2, y2 };
+        }),
+      );
+    };
+    // El observador avisa la primera vez en cuanto hay medidas.
+    const ro = new ResizeObserver(medir);
+    ro.observe(c.parentElement ?? c);
+    return () => ro.disconnect();
+  }, [contenedor]);
+
+  return (
+    <svg
+      ref={svg}
+      aria-hidden
+      className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
+    >
+      {rutas.map((r, i) => {
+        const encendida = i === activa;
+        const color = encendida ? "rgb(113 199 164 / 0.7)" : "rgb(112 131 155 / 0.35)";
+        return (
+          <g key={i}>
+            <path d={r.d} fill="none" stroke={color} strokeWidth={1} />
+            <circle cx={r.x1} cy={r.y1} r={2.5} fill={color} />
+            <circle cx={r.x2} cy={r.y2} r={2.5} fill={color} />
+            {!reducido && (
+              <circle r={encendida ? 2.6 : 1.8} fill={encendida ? "#71C7A4" : "#8195FF"} opacity={encendida ? 1 : 0.7}>
+                <animateMotion dur={`${1.6 + i * 0.35}s`} repeatCount="indefinite" path={r.d} />
+              </circle>
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 }

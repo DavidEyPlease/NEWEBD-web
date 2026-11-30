@@ -6,6 +6,8 @@ import { Check, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
+import { AnilloLuz, Escaneo, Escenario, Esquinas } from "@/components/efectos/luces";
+import { Narrador } from "@/components/efectos/sistema";
 import { DEMO_PESTANAS, DEMO_PREGUNTAS, medir } from "@/lib/analitica";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
@@ -65,6 +67,7 @@ const INICIAL: Estado = {
 
 export function HomeDemo({ modo }: { modo: Modo }) {
   const t = useTranslations("home.demo");
+  const tn = useTranslations("home.narrador");
   const ref = useRef<HTMLElement>(null);
   const visible = useInView(ref, { amount: 0.25 });
   const reducido = useMenosMovimiento();
@@ -94,6 +97,7 @@ export function HomeDemo({ modo }: { modo: Modo }) {
       ref={ref}
       className={modo === "apilado" ? "py-14 md:py-24" : undefined}
     >
+      <Escenario variante="demo" />
       <Contenedor modo={modo}>
         <h2 className="text-center text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
           {t("title")}
@@ -133,9 +137,17 @@ export function HomeDemo({ modo }: { modo: Modo }) {
           className={cn(
             "relative mx-auto mt-7 max-w-[940px] overflow-hidden rounded-3xl border border-border bg-surface p-5 sm:p-[clamp(20px,3vw,36px)]",
             // En teléfono las pestañas miden distinto: un mínimo alto evita que la página brinque.
-            modo === "slide" ? "min-h-[410px]" : "min-h-[600px] sm:min-h-[430px]",
+            modo === "slide" ? "min-h-[410px]" : "min-h-[650px] sm:min-h-[480px] lg:min-h-[430px]",
           )}
         >
+          <AnilloLuz />
+          <Escaneo />
+          <Esquinas />
+          {/* NEWEBD narra la pestaña activa; en escritorio va arriba, en el margen del panel. */}
+          <Narrador
+            texto={(tn.raw("demo") as string[])[pestana]}
+            className="relative mb-4 lg:absolute lg:top-2 lg:left-9 lg:mb-0 lg:py-0.5"
+          />
           {pestana === 0 && (
             <Captura
               tiempo={tiempo}

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { ScrollExperience } from "@/components/experience/scroll-experience";
+import { Arranque } from "@/components/home/arranque";
 import { HomeApilado } from "@/components/home/home-apilado";
 import { SLIDES_HOME } from "@/components/home/slides";
 import { useHomeSlides } from "@/lib/hooks/use-home-slides";
@@ -15,13 +16,17 @@ export default function Home() {
   const t = useTranslations("home.slides");
   const enSlides = useHomeSlides();
 
-  if (!enSlides) return <HomeApilado />;
-
   const slides = SLIDES_HOME.map((s) => ({
     id: s.id,
     label: t(s.etiqueta),
     Component: s.Component,
   }));
 
-  return <ScrollExperience slides={slides} />;
+  return (
+    <>
+      {/* Arranque del sistema: una vez por sesión, encima del contenido que ya cargó. */}
+      <Arranque />
+      {enSlides ? <ScrollExperience slides={slides} /> : <HomeApilado />}
+    </>
+  );
 }
