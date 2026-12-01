@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     },
     {
+      es: "/prototipo",
+      en: "/en/prototype",
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    },
+    {
       es: "/contacto",
       en: "/en/contact",
       priority: 0.8,

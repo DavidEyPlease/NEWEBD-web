@@ -522,5 +522,100 @@
   },
   "narrador": {
     "iaActiva": "IA activa"
+  },
+  "prototipo": {
+    "metadata": {
+      "title": "Comienza tu prototipo",
+      "description": "Sube tus Excels y en 48 horas hábiles ves el mapa de tu operación y tu sistema de muestra. Regístrate y te llega una liga privada a tu correo."
+    },
+    "cta": "Comienza tu prototipo",
+    "footer": {
+      "titulo": "Tu prototipo",
+      "registro": "Comienza tu prototipo",
+      "privacidad": "Aviso de privacidad"
+    },
+    "hero": {
+      "eyebrow": "Comienza tu prototipo hoy",
+      "titulo": "Sube tus Excels y en <marca>48 horas hábiles</marca> ves tu prototipo.",
+      "subtitulo": "El mapa de tu operación y un sistema de muestra con tus datos. Te registras, te llega una liga privada a tu correo y ahí subes tus archivos."
+    },
+    "narrador": {
+      "hero": "Registro sin contraseña · tu liga llega a tu correo",
+      "formulario": "Solo lo necesario para mandarte tu liga",
+      "listo": "Liga enviada · esperando tus Excels"
+    },
+    "pasos": {
+      "titulo": "Así funciona",
+      "uno": {
+        "titulo": "Te registras",
+        "texto": "Nombre, empresa y correo. Te llega una liga privada, sin contraseña."
+      },
+      "dos": {
+        "titulo": "Subes tus Excels",
+        "texto": "Lo que usas a diario: ventas, clientes, cobranza, inventario, compras. Excel o CSV."
+      },
+      "tres": {
+        "titulo": "En 48 horas hábiles ves tu prototipo",
+        "texto": "El mapa de tu operación y un sistema de muestra, en la misma liga. Te avisamos por correo."
+      }
+    },
+    "demo": {
+      "correo": "Tu liga privada",
+      "boton": "Subir mis Excels",
+      "ventas": "ventas.xlsx",
+      "cobranza": "cobranza.xlsx",
+      "inventario": "inventario.csv",
+      "clientes": "Clientes",
+      "nodoVentas": "Ventas",
+      "nodoCobranza": "Cobranza",
+      "nodoInventario": "Inventario",
+      "listo": "Tu prototipo"
+    },
+    "form": {
+      "eyebrow": "Regístrate",
+      "titulo": "Comienza tu prototipo hoy",
+      "nombre": "Tu nombre",
+      "nombrePh": "Ana López",
+      "empresa": "Empresa",
+      "empresaPh": "Comercializadora del Valle",
+      "correo": "Correo",
+      "correoPh": "ana@tuempresa.com",
+      "correoNota": "Ahí te llega tu liga.",
+      "whatsapp": "WhatsApp",
+      "opcional": "opcional",
+      "whatsappPh": "667 123 4567",
+      "acepto": "Acepto el <aviso>aviso de privacidad</aviso>.",
+      "enviar": "Regístrate",
+      "enviando": "Registrando…",
+      "nota": "Sin contraseña. Tus archivos solo los ve el equipo de NEWEBD y se borran solos a los 30 días.",
+      "errorRed": "No pudimos registrarte. Revisa tu conexión e inténtalo otra vez.",
+      "trampa": "No llenes este campo"
+    },
+    "listo": {
+      "titulo": "Revisa tu correo",
+      "texto": "Te mandamos tu liga privada a {correo}. Con ella subes tus Excels y, en 48 horas hábiles, ahí mismo ves tu prototipo.",
+      "spam": "Si no te llega en unos minutos, revisa tu carpeta de spam o de promociones.",
+      "pendienteTitulo": "Ya quedaste registrado",
+      "pendienteTexto": "Tu liga no salió por correo en este momento. Te la mandamos nosotros a {correo} en cuanto podamos.",
+      "otra": "¿Escribiste mal tu correo? Regístrate otra vez"
+    },
+    "confianza": {
+      "a": "Sin contraseña",
+      "b": "Solo lo ve el equipo de NEWEBD",
+      "c": "Se borra solo a los 30 días"
+    },
+    "ejemplo": {
+      "pregunta": "¿Quieres ver cómo queda?",
+      "enlace": "Mira un ejemplo"
+    },
+    "aviso": {
+      "metadataTitle": "Aviso de privacidad",
+      "metadataDescription": "Qué datos recaba NEWEBD cuando te registras para tu prototipo, para qué los usa, cuánto tiempo los guarda y cómo ejercer tus derechos.",
+      "eyebrow": "Privacidad",
+      "titulo": "Aviso de privacidad integral",
+      "actualizado": "Última actualización: {fecha}",
+      "borrador": "Borrador por validar: este aviso todavía no está aprobado. Lo que va entre corchetes falta por confirmar.",
+      "volver": "Volver a tu registro"
+    }
   }
 }

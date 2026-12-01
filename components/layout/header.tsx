@@ -26,6 +26,8 @@ const HOME_NAV = [
 export function Header() {
   const t = useTranslations("header");
   const tHome = useTranslations("home.nav");
+  // Desde el 2026-12-01 el botón principal es «Comienza tu prototipo» (antes «Contáctanos para cotizar»).
+  const tPrototipo = useTranslations("prototipo");
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -90,7 +92,7 @@ export function Header() {
           {pathname !== "/prototipo" && (
             <div className="hidden md:block">
               <Button href="/prototipo" size="sm">
-                {t("cta")}
+                {tPrototipo("cta")}
               </Button>
             </div>
           )}
@@ -146,7 +148,7 @@ export function Header() {
                 className="mt-3"
                 onClick={() => setOpen(false)}
               >
-                {t("cta")}
+                {tPrototipo("cta")}
               </Button>
             )}
             <div className="mt-3 flex justify-start sm:hidden">

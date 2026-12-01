@@ -522,5 +522,100 @@
   },
   "narrador": {
     "iaActiva": "AI active"
+  },
+  "prototipo": {
+    "metadata": {
+      "title": "Start your prototype",
+      "description": "Upload your spreadsheets and within 48 business hours see the map of your operation and your sample system. Sign up and get a private link by email."
+    },
+    "cta": "Start your prototype",
+    "footer": {
+      "titulo": "Your prototype",
+      "registro": "Start your prototype",
+      "privacidad": "Privacy notice"
+    },
+    "hero": {
+      "eyebrow": "Start your prototype today",
+      "titulo": "Upload your spreadsheets and see your prototype within <marca>48 business hours</marca>.",
+      "subtitulo": "The map of your operation and a sample system with your data. Sign up, get a private link by email and upload your files there."
+    },
+    "narrador": {
+      "hero": "No password · your link goes to your email",
+      "formulario": "Only what we need to send you your link",
+      "listo": "Link sent · waiting for your spreadsheets"
+    },
+    "pasos": {
+      "titulo": "How it works",
+      "uno": {
+        "titulo": "You sign up",
+        "texto": "Name, company and email. You get a private link, no password."
+      },
+      "dos": {
+        "titulo": "You upload your spreadsheets",
+        "texto": "What you use every day: sales, customers, collections, inventory, purchasing. Excel or CSV."
+      },
+      "tres": {
+        "titulo": "See your prototype within 48 business hours",
+        "texto": "The map of your operation and a sample system, at the same link. We'll let you know by email. The page is in Spanish for now."
+      }
+    },
+    "demo": {
+      "correo": "Your private link",
+      "boton": "Upload my spreadsheets",
+      "ventas": "sales.xlsx",
+      "cobranza": "collections.xlsx",
+      "inventario": "inventory.csv",
+      "clientes": "Customers",
+      "nodoVentas": "Sales",
+      "nodoCobranza": "Collections",
+      "nodoInventario": "Inventory",
+      "listo": "Your prototype"
+    },
+    "form": {
+      "eyebrow": "Sign up",
+      "titulo": "Start your prototype today",
+      "nombre": "Your name",
+      "nombrePh": "Ana López",
+      "empresa": "Company",
+      "empresaPh": "Valley Trading Co.",
+      "correo": "Email",
+      "correoPh": "ana@yourcompany.com",
+      "correoNota": "Your link goes there.",
+      "whatsapp": "WhatsApp",
+      "opcional": "optional",
+      "whatsappPh": "+1 555 010 2030",
+      "acepto": "I accept the <aviso>privacy notice</aviso>.",
+      "enviar": "Sign up",
+      "enviando": "Signing up…",
+      "nota": "No password. Only the NEWEBD team sees your files, and they're deleted automatically after 30 days.",
+      "errorRed": "We couldn't sign you up. Check your connection and try again.",
+      "trampa": "Leave this field empty"
+    },
+    "listo": {
+      "titulo": "Check your email",
+      "texto": "We sent your private link to {correo}. Use it to upload your spreadsheets and, within 48 business hours, see your prototype right there.",
+      "spam": "If it doesn't arrive in a few minutes, check your spam or promotions folder.",
+      "pendienteTitulo": "You're signed up",
+      "pendienteTexto": "Your link couldn't go out by email right now. We'll send it to {correo} ourselves as soon as we can.",
+      "otra": "Typed your email wrong? Sign up again"
+    },
+    "confianza": {
+      "a": "No password",
+      "b": "Only the NEWEBD team sees it",
+      "c": "Deleted automatically after 30 days"
+    },
+    "ejemplo": {
+      "pregunta": "Want to see what it looks like?",
+      "enlace": "See an example"
+    },
+    "aviso": {
+      "metadataTitle": "Privacy notice",
+      "metadataDescription": "What data NEWEBD collects when you sign up for your prototype, what it's used for, how long it's kept and how to exercise your rights.",
+      "eyebrow": "Privacy",
+      "titulo": "Privacy notice",
+      "actualizado": "Last updated: {fecha}",
+      "borrador": "Draft pending approval: this notice isn't approved yet. Anything in brackets is still to be confirmed.",
+      "volver": "Back to sign-up"
+    }
   }
 }
