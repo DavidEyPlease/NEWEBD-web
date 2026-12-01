@@ -20,6 +20,8 @@ const CLAVE_APAGADO = "newebd.no-medir";
 export type Eventos = {
   /** Clic en un enlace a /contacto («Contáctanos para cotizar» y sus variantes). */
   cotizar: { boton: string };
+  /** Clic en un enlace a /prototipo («Comienza tu prototipo», «Regístrate»). */
+  prototipo: { boton: string };
   whatsapp: Record<string, never>;
   correo: Record<string, never>;
   /** Envío del formulario de /contacto (antes de irse a formsubmit). */
@@ -107,4 +109,11 @@ const CONTACTO = /^(\/en)?\/(contacto|contact)\/?$/;
 
 export function esEnlaceACotizar(url: URL, origen: string) {
   return url.origin === origen && CONTACTO.test(url.pathname);
+}
+
+/** Ruta de /prototipo (registro para empezar un prototipo), con y sin /en. */
+const PROTOTIPO = /^(\/en)?\/prototipo\/?$/;
+
+export function esEnlaceAPrototipo(url: URL, origen: string) {
+  return url.origin === origen && PROTOTIPO.test(url.pathname);
 }

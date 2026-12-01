@@ -29,7 +29,7 @@
     "servicios": "Servicios",
     "portafolio": "Portafolio",
     "contacto": "Contacto",
-    "cta": "Contáctanos para cotizar",
+    "cta": "Comienza tu prototipo",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
   },
@@ -142,51 +142,81 @@
       "como": "Cómo trabajamos"
     },
     "ejemplo": "Datos de ejemplo",
-    "cta": "Contáctanos para cotizar",
-    "hero": {
-      "title": "Del Excel y el WhatsApp a <grad>un sistema con IA</grad> hecho para tu operación.",
-      "subtitle": "La IA trabaja adentro. Tu equipo solo confirma.",
-      "ver": "Míralo funcionar",
-      "comparar": "Comparar hoy y con NEWEBD",
-      "hoy": "Hoy",
-      "con": "Con NEWEBD",
-      "caos": {
-        "excel": "Ventas_2026_FINAL(3).xlsx",
-        "waVentasDe": "WhatsApp · Ventas",
-        "waVentas": "¿Ya se le mandó la cotización al cliente?",
-        "factura": "factura_proveedor_ok.pdf",
-        "correo": "RE: RE: RE: precios actualizados",
-        "waAlmacenDe": "WhatsApp · Almacén",
-        "waAlmacen": "¿Cuánto nos queda en inventario?",
-        "foto": "foto_pizarron_pendientes.jpg"
-      },
-      "resumen": {
+    "ctaPrototipo": "Comienza tu prototipo",
+    "entrada": {
+      "aria": "Del Excel y el WhatsApp a un sistema con IA",
+      "titulo": "Del Excel y el WhatsApp a <grad>un sistema con IA</grad> hecho para tu operación.",
+      "narrador": [
+        "En tu empresa todo vive en Excel y WhatsApp.",
+        "Pedidos por WhatsApp, facturas en papel y nadie sabe en qué va todo.",
+        "Leyendo archivos y mensajes…",
+        "Listo: todo en un solo sistema, con IA adentro."
+      ],
+      "iaActiva": "IA activa",
+      "desliza": "Desliza",
+      "etiquetas": [
+        {
+          "nombre": "pedidos_FINAL_v3 (2).xlsx",
+          "leyendo": "Leyendo…",
+          "listo": "✓ 214 filas · 3 duplicadas"
+        },
+        {
+          "nombre": "WhatsApp · Carlos",
+          "leyendo": "Leyendo…",
+          "listo": "✓ Cotización pendiente"
+        },
+        {
+          "nombre": "WhatsApp · Mariana",
+          "leyendo": "Leyendo…",
+          "listo": "✓ Consulta de inventario"
+        },
+        {
+          "nombre": "Factura A-1043.pdf",
+          "leyendo": "Leyendo…",
+          "listo": "✓ $42,920 · por revisar"
+        },
+        {
+          "nombre": "RE: RE: RE: precios…",
+          "leyendo": "Leyendo…",
+          "listo": "✓ Lista del martes"
+        }
+      ],
+      "panel": {
+        "aria": "Ejemplo de tu sistema: el resumen de hoy con pedidos, facturas, un posible pago duplicado y cobranza",
         "sistema": "Tu sistema",
-        "hora": "Resumen de hoy · 7:00",
+        "hora": "Resumen de hoy 7:00",
+        "ia": "IA al día",
         "saludo": "Buenos días. Esto toca hoy:",
-        "items": [
+        "filas": [
           {
             "texto": "3 pedidos de clientes sin surtir",
+            "detalle": "Llegaron por WhatsApp · el primero, ayer 18:40",
             "accion": "Ver"
           },
           {
             "texto": "2 facturas leídas, listas para revisar",
-            "accion": "Revisar"
+            "detalle": "A-1043 y A-1044 · venían en el correo",
+            "accion": "Revisar",
+            "ia": true
           },
           {
             "texto": "Posible pago duplicado",
+            "detalle": "Mismo cliente y mismo monto en el Excel · $14,400",
             "accion": "Abrir"
           },
           {
             "texto": "5 clientes con pago vencido",
+            "detalle": "Suman $184,300 · el más antiguo, 21 días",
             "accion": "Cobrar"
           }
-        ]
+        ],
+        "pie": "La IA leyó 4 archivos y 38 mensajes desde ayer."
       }
     },
     "demo": {
+      "kicker": "Lo que hace la IA adentro",
       "title": "Mira a la IA trabajar.",
-      "tabsLabel": "Ejemplos",
+      "bajada": "Lee tus facturas, arma el plan del día, detecta lo que no cuadra y te contesta. Tu equipo solo confirma.",
       "tabs": [
         "Captura por ti",
         "Qué toca hoy",
@@ -307,8 +337,9 @@
       }
     },
     "areas": {
-      "title": "Cada área de tu empresa, en un solo lugar.",
-      "tabsLabel": "Áreas",
+      "kicker": "Todas tus áreas",
+      "title": "Ventas, operación y pagos, conectados en un solo sistema.",
+      "bajada": "Cada área trabaja con los mismos datos. La IA cruza la información y te avisa lo que importa.",
       "items": [
         {
           "nombre": "Ventas y cobranza",
@@ -373,7 +404,6 @@
         "Distribución y comercio",
         "Manufactura",
         "Construcción",
-        "Agroindustria",
         "Servicios profesionales",
         "Salud privada",
         "Educación",
@@ -381,12 +411,13 @@
       ]
     },
     "casos": {
-      "tabsLabel": "Casos",
+      "kicker": "Casos",
+      "title": "Empresas que ya trabajan así.",
       "ver": "Ver el caso",
       "items": [
         {
           "tab": "Vegemex",
-          "tag": "Caso Vegemex · Agroexportación",
+          "tag": "Caso Vegemex · Exportación",
           "titulo": "De un Excel por área a un solo sistema con IA.",
           "metricas": []
         },
@@ -412,6 +443,7 @@
       ]
     },
     "como": {
+      "kicker": "Cómo trabajamos",
       "title": "Ves tu sistema funcionando antes de comprometerte.",
       "pasos": [
         {
@@ -446,13 +478,11 @@
           "valor": "El mismo día",
           "texto": "para la mayoría de los cambios"
         }
-      ],
-      "clientes": "Clientes"
+      ]
     },
     "cierre": {
-      "title": "¿Tu operación vive en Excel?",
-      "body": "Platiquemos 30 minutos.",
-      "whatsapp": "WhatsApp",
+      "title": "Comienza tu prototipo hoy.",
+      "boton": "Regístrate",
       "alt": "o escríbenos a"
     },
     "pie": {
@@ -464,11 +494,6 @@
       "hecho": "Hecho en México"
     },
     "narrador": {
-      "inicio": {
-        "hoy": "Encontré 6 pendientes regados entre Excel, correos y WhatsApp.",
-        "procesando": "Leyendo archivos y mensajes…",
-        "con": "Los junté en un resumen: 4 cosas para hoy."
-      },
       "demo": [
         "Leí la factura A-1043 y llené 5 campos en 3 segundos.",
         "Te armé el plan del día: 4 pendientes.",
@@ -492,97 +517,6 @@
       ],
       "porQue": "Hablas directo con quien construye tu sistema.",
       "cierre": "Listo para conocer tu operación. Tú dices cuándo."
-    },
-    "arranque": {
-      "iniciando": "Iniciando NEWEBD…"
-    },
-    "recorrido": {
-      "desliza": "Desliza para entrar",
-      "llegada": [
-        "7:00 a.m. En esta empresa todo vive en Excel y WhatsApp.",
-        "Pedidos por WhatsApp, facturas en papel y el celular que no para.",
-        "Y en la PC, un Excel con tres versiones de la verdad.",
-        "Entro yo: leo archivos y mensajes y los ordeno.",
-        "Listo: todo en un solo sistema, con IA adentro."
-      ],
-      "empresa": "Conecto ventas, operación y administración en un mismo lugar.",
-      "ciudad": "Así se ve una operación ordenada. ¿Seguimos con la tuya?",
-      "excel": {
-        "columnas": [
-          "Cliente",
-          "Pedido",
-          "Monto",
-          "Pagado",
-          "Estatus",
-          "Notas"
-        ],
-        "filas": [
-          [
-            "Comercial Norte",
-            "P-1182",
-            "$48,720",
-            "Sí",
-            "Entregado",
-            "—"
-          ],
-          [
-            "Distribuidora Sol",
-            "P-1183",
-            "$12,500",
-            "¿?",
-            "Pendiente",
-            "ver WhatsApp"
-          ],
-          [
-            "Comercial Norte",
-            "P-1182",
-            "$48,720",
-            "Sí",
-            "Entregado",
-            "¿duplicado?"
-          ],
-          [
-            "Grupo Ríos",
-            "P-1185",
-            "#¡REF!",
-            "No",
-            "Atrasado",
-            "llamar"
-          ],
-          [
-            "Abarrotes Centro",
-            "P-1186",
-            "$7,340",
-            "—",
-            "¿?",
-            "factura en papel"
-          ],
-          [
-            "Ferretería Lux",
-            "P-1187",
-            "$31,900",
-            "No",
-            "Pendiente",
-            "versión 3"
-          ],
-          [
-            "Servicios Delta",
-            "P-1188",
-            "$9,860",
-            "Sí",
-            "Por surtir",
-            "—"
-          ],
-          [
-            "Grupo Ríos",
-            "P-1189",
-            "$15,200",
-            "¿?",
-            "Pendiente",
-            "correo de ayer"
-          ]
-        ]
-      }
     }
   },
   "narrador": {

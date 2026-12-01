@@ -39,6 +39,8 @@ export const routing = defineRouting({
       es: "/vegemex/cotizacion",
       en: "/vegemex/cotizacion",
     },
+    // «Comienza tu prototipo»: registro (la página la construye otro trabajo).
+    "/prototipo": "/prototipo",
     // Propuesta de ERP para CloverleafAWS (no indexada, se comparte por liga)
     "/cloverleaf": {
       es: "/cloverleaf",

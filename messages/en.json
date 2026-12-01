@@ -29,7 +29,7 @@
     "servicios": "Services",
     "portafolio": "Portfolio",
     "contacto": "Contact",
-    "cta": "Contact us for a quote",
+    "cta": "Start your prototype",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
@@ -142,51 +142,81 @@
       "como": "How we work"
     },
     "ejemplo": "Sample data",
-    "cta": "Contact us for a quote",
-    "hero": {
-      "title": "From Excel and WhatsApp to <grad>an AI-powered system</grad> built for your operation.",
-      "subtitle": "The AI works inside. Your team just confirms.",
-      "ver": "See it work",
-      "comparar": "Compare today and with NEWEBD",
-      "hoy": "Today",
-      "con": "With NEWEBD",
-      "caos": {
-        "excel": "Sales_2026_FINAL(3).xlsx",
-        "waVentasDe": "WhatsApp · Sales",
-        "waVentas": "Did the quote go out to the client yet?",
-        "factura": "supplier_invoice_ok.pdf",
-        "correo": "RE: RE: RE: updated prices",
-        "waAlmacenDe": "WhatsApp · Warehouse",
-        "waAlmacen": "How much stock do we have left?",
-        "foto": "whiteboard_todo_photo.jpg"
-      },
-      "resumen": {
+    "ctaPrototipo": "Start your prototype",
+    "entrada": {
+      "aria": "From spreadsheets and WhatsApp to an AI-powered system",
+      "titulo": "From spreadsheets and WhatsApp to <grad>an AI-powered system</grad> built for your operation.",
+      "narrador": [
+        "In your company, everything lives in spreadsheets and WhatsApp.",
+        "Orders over WhatsApp, paper invoices, and nobody knows where anything stands.",
+        "Reading files and messages…",
+        "Done: everything in one system, with AI inside."
+      ],
+      "iaActiva": "AI active",
+      "desliza": "Scroll",
+      "etiquetas": [
+        {
+          "nombre": "orders_FINAL_v3 (2).xlsx",
+          "leyendo": "Reading…",
+          "listo": "✓ 214 rows · 3 duplicates"
+        },
+        {
+          "nombre": "WhatsApp · Carlos",
+          "leyendo": "Reading…",
+          "listo": "✓ Quote pending"
+        },
+        {
+          "nombre": "WhatsApp · Mariana",
+          "leyendo": "Reading…",
+          "listo": "✓ Stock question"
+        },
+        {
+          "nombre": "Invoice A-1043.pdf",
+          "leyendo": "Reading…",
+          "listo": "✓ $42,920 · to review"
+        },
+        {
+          "nombre": "RE: RE: RE: prices…",
+          "leyendo": "Reading…",
+          "listo": "✓ Tuesday's list"
+        }
+      ],
+      "panel": {
+        "aria": "Example of your system: today's summary with orders, invoices, a possible duplicate payment and collections",
         "sistema": "Your system",
-        "hora": "Today's summary · 7:00",
+        "hora": "Today's summary 7:00",
+        "ia": "AI up to date",
         "saludo": "Good morning. Here's today:",
-        "items": [
+        "filas": [
           {
-            "texto": "3 customer orders to fulfill",
+            "texto": "3 customer orders not yet filled",
+            "detalle": "Came in over WhatsApp · first one, yesterday 6:40 PM",
             "accion": "View"
           },
           {
             "texto": "2 invoices read, ready to review",
-            "accion": "Review"
+            "detalle": "A-1043 and A-1044 · came in by email",
+            "accion": "Review",
+            "ia": true
           },
           {
             "texto": "Possible duplicate payment",
+            "detalle": "Same customer and amount in the spreadsheet · $14,400",
             "accion": "Open"
           },
           {
             "texto": "5 customers with overdue payments",
+            "detalle": "$184,300 in total · oldest, 21 days",
             "accion": "Collect"
           }
-        ]
+        ],
+        "pie": "The AI read 4 files and 38 messages since yesterday."
       }
     },
     "demo": {
+      "kicker": "What the AI does inside",
       "title": "Watch the AI work.",
-      "tabsLabel": "Examples",
+      "bajada": "It reads your invoices, plans your day, catches what doesn't add up and answers your questions. Your team just confirms.",
       "tabs": [
         "Captures for you",
         "Today's plan",
@@ -307,8 +337,9 @@
       }
     },
     "areas": {
-      "title": "Every area of your company, in one place.",
-      "tabsLabel": "Areas",
+      "kicker": "All your areas",
+      "title": "Sales, operations and payments, connected in one system.",
+      "bajada": "Every area works from the same data. The AI connects the dots and tells you what matters.",
       "items": [
         {
           "nombre": "Sales and collections",
@@ -373,7 +404,6 @@
         "Distribution and retail",
         "Manufacturing",
         "Construction",
-        "Agribusiness",
         "Professional services",
         "Private healthcare",
         "Education",
@@ -381,12 +411,13 @@
       ]
     },
     "casos": {
-      "tabsLabel": "Cases",
+      "kicker": "Cases",
+      "title": "Companies that already work this way.",
       "ver": "See the case",
       "items": [
         {
           "tab": "Vegemex",
-          "tag": "Vegemex case · Agri-export",
+          "tag": "Vegemex case · Export",
           "titulo": "From one spreadsheet per area to a single AI-powered system.",
           "metricas": []
         },
@@ -412,6 +443,7 @@
       ]
     },
     "como": {
+      "kicker": "How we work",
       "title": "See your system working before you commit.",
       "pasos": [
         {
@@ -446,13 +478,11 @@
           "valor": "Same day",
           "texto": "for most changes"
         }
-      ],
-      "clientes": "Clients"
+      ]
     },
     "cierre": {
-      "title": "Does your operation live in Excel?",
-      "body": "Let's talk for 30 minutes.",
-      "whatsapp": "WhatsApp",
+      "title": "Start your prototype today.",
+      "boton": "Sign up",
       "alt": "or email us at"
     },
     "pie": {
@@ -464,11 +494,6 @@
       "hecho": "Made in Mexico"
     },
     "narrador": {
-      "inicio": {
-        "hoy": "Found 6 loose to-dos across spreadsheets, email and WhatsApp.",
-        "procesando": "Reading files and messages…",
-        "con": "Put them into one summary: 4 things for today."
-      },
       "demo": [
         "Read invoice A-1043 and filled in 5 fields in 3 seconds.",
         "Built your plan for today: 4 to-dos.",
@@ -492,97 +517,6 @@
       ],
       "porQue": "You talk directly to the people who build your system.",
       "cierre": "Ready to learn how your operation works. You pick the time."
-    },
-    "arranque": {
-      "iniciando": "Starting NEWEBD…"
-    },
-    "recorrido": {
-      "desliza": "Scroll to step inside",
-      "llegada": [
-        "7:00 a.m. At this company, everything lives in spreadsheets and WhatsApp.",
-        "Orders over WhatsApp, paper invoices and a phone that won’t stop.",
-        "And on the PC, a spreadsheet with three versions of the truth.",
-        "My turn: I read the files and messages and sort them out.",
-        "Done: everything in one system, with AI inside."
-      ],
-      "empresa": "I connect sales, operations and admin in one place.",
-      "ciudad": "This is what an organized operation looks like. Shall we do yours?",
-      "excel": {
-        "columnas": [
-          "Customer",
-          "Order",
-          "Amount",
-          "Paid",
-          "Status",
-          "Notes"
-        ],
-        "filas": [
-          [
-            "Northside Trading",
-            "P-1182",
-            "$48,720",
-            "Yes",
-            "Delivered",
-            "—"
-          ],
-          [
-            "Sun Distributors",
-            "P-1183",
-            "$12,500",
-            "?",
-            "Pending",
-            "see WhatsApp"
-          ],
-          [
-            "Northside Trading",
-            "P-1182",
-            "$48,720",
-            "Yes",
-            "Delivered",
-            "duplicate?"
-          ],
-          [
-            "Rivers Group",
-            "P-1185",
-            "#REF!",
-            "No",
-            "Late",
-            "call them"
-          ],
-          [
-            "Downtown Grocers",
-            "P-1186",
-            "$7,340",
-            "—",
-            "?",
-            "paper invoice"
-          ],
-          [
-            "Lux Hardware",
-            "P-1187",
-            "$31,900",
-            "No",
-            "Pending",
-            "version 3"
-          ],
-          [
-            "Delta Services",
-            "P-1188",
-            "$9,860",
-            "Yes",
-            "To fulfill",
-            "—"
-          ],
-          [
-            "Rivers Group",
-            "P-1189",
-            "$15,200",
-            "?",
-            "Pending",
-            "yesterday’s email"
-          ]
-        ]
-      }
     }
   },
   "narrador": {

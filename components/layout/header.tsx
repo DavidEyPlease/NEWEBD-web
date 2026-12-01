@@ -87,9 +87,9 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitch className="hidden sm:inline-flex" />
 
-          {pathname !== "/contacto" && (
+          {pathname !== "/prototipo" && (
             <div className="hidden md:block">
-              <Button href="/contacto" size="sm">
+              <Button href="/prototipo" size="sm">
                 {t("cta")}
               </Button>
             </div>
@@ -139,9 +139,9 @@ export function Header() {
                 {t(item.key)}
               </Link>
             ))}
-            {pathname !== "/contacto" && (
+            {pathname !== "/prototipo" && (
               <Button
-                href="/contacto"
+                href="/prototipo"
                 size="md"
                 className="mt-3"
                 onClick={() => setOpen(false)}

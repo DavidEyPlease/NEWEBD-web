@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import { apagarMedicion, enviar, esEnlaceACotizar, medir, visitaActual } from "@/lib/analitica";
+import { apagarMedicion, enviar, esEnlaceACotizar, esEnlaceAPrototipo, medir, visitaActual } from "@/lib/analitica";
 
 type Reloj = { ruta: string; acumulado: number; desde: number };
 
@@ -115,6 +115,7 @@ export function Medidor() {
         return;
       }
       if (esEnlaceACotizar(url, window.location.origin)) medir("cotizar", { boton: textoDe(a) });
+      else if (esEnlaceAPrototipo(url, window.location.origin)) medir("prototipo", { boton: textoDe(a) });
       else if (url.hostname === "wa.me" || url.hostname.endsWith("whatsapp.com")) medir("whatsapp");
       else if (url.protocol === "mailto:") medir("correo");
     };

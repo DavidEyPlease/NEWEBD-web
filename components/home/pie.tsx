@@ -11,7 +11,7 @@ export function HomePie() {
   const enlace = "text-foreground-muted transition-colors hover:text-link-hover";
 
   return (
-    <footer className="border-t border-border bg-background">
+    <footer className="nwe-capa border-t border-border bg-background">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-9 sm:px-8">
         <div className="flex flex-col gap-1.5">
           <Logo size="sm" href={null} />

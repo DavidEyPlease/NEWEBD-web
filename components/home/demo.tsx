@@ -1,35 +1,25 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import { useInView, useMotionValueEvent, useScroll, motion, type MotionValue } from "framer-motion";
+import { useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { Check, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
-import { AnilloLuz, Escaneo, Escenario, Esquinas } from "@/components/efectos/luces";
+import { AnilloLuz, Escaneo, Esquinas } from "@/components/efectos/luces";
 import { Narrador } from "@/components/efectos/sistema";
-import { DEMO_PESTANAS, DEMO_PREGUNTAS, medir } from "@/lib/analitica";
+import { DEMO_PREGUNTAS, medir } from "@/lib/analitica";
 import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
-import {
-  Acto,
-  DatosDeEjemplo,
-  GRAD_MARCA,
-  MARCA,
-  Pestana,
-  Punto,
-  irAlActo,
-  teclasDePestanas,
-  useEsMovil,
-  useMenosMovimiento,
-} from "./comun";
+import { DatosDeEjemplo, MARCA, Punto } from "./comun";
 
 /*
- * Acto 5 · «Mira a la IA trabajar»: adentro del sistema, la demo avanza con el
- * scroll en cuatro tiempos (factura, plan del día, pago duplicado, chat).
- * La línea de tiempo de cada tiempo va en ticks (como el diseño aprobado del
- * 2026-11-03); aquí los ticks los pone el scroll. Los botones siguen sirviendo.
+ * Capítulo 1 · «Lo que hace la IA adentro»: cuatro tiempos (factura, plan del
+ * día, pago duplicado y chat), cada uno en su panel. La línea de tiempo de
+ * cada tiempo va en ticks (diseño aprobado del 2026-11-03); aquí los ticks los
+ * pone el scroll mientras el panel cruza la pantalla. Los botones sirven y se
+ * miden (lib/analitica.ts).
  */
 /** Momento en que aparece cada campo de la factura. */
 const T_CAMPOS = [8, 13, 18, 23, 28];
@@ -45,9 +35,6 @@ const PENSAR = 8;
 const LETRAS = 3;
 /** Ticks que recorre cada tiempo de la demo a lo largo de su tramo de scroll. */
 const TICKS = [40, 32, 30, 60];
-/** Fracción de cada tramo en la que ya se ve completo (lo demás es pausa para leer). */
-const LLENO = 0.8;
-
 type Estado = {
   confirmado: boolean;
   duplicado: null | "detenido" | "correcto";
@@ -56,25 +43,6 @@ type Estado = {
 };
 
 const INICIAL: Estado = { confirmado: false, duplicado: null, pregunta: null, desde: 0 };
-
-/** En qué tiempo va la demo y cuántos ticks lleva, según el progreso del tramo. */
-function pasoDe(v: number) {
-  const pestana = Math.min(3, Math.floor(v * 4));
-  const local = Math.min(1, Math.max(0, v * 4 - pestana) / LLENO);
-  return { pestana, tiempo: Math.round(local * TICKS[pestana]) };
-}
-
-export function ActoDemo() {
-  const movil = useEsMovil();
-  const reducido = useMenosMovimiento();
-  // En el teléfono (y sin movimiento) los cuatro tiempos van uno tras otro.
-  if (movil || reducido) return <DemoApilada reducido={reducido} />;
-  return (
-    <Acto id="demo" alto={480} quieto={0}>
-      {(p) => <DemoFija p={p} />}
-    </Acto>
-  );
-}
 
 /** Estado compartido de lo que la persona toca en la demo. */
 function useInteraccion(reloj: number) {
@@ -96,92 +64,11 @@ function useInteraccion(reloj: number) {
   };
 }
 
-/** Escritorio: vista fija; el scroll avanza los cuatro tiempos. */
-function DemoFija({ p }: { p: MotionValue<number> }) {
-  const t = useTranslations("home.demo");
-  const tn = useTranslations("home.narrador");
-  const tabs = t.raw("tabs") as string[];
-  const [paso, setPaso] = useState(() => pasoDe(p.get()));
-  useMotionValueEvent(p, "change", (v) => {
-    const n = pasoDe(v);
-    if (n.pestana !== paso.pestana || n.tiempo !== paso.tiempo) setPaso(n);
-  });
-  const reloj = useClock(paso.pestana === 3);
-  const { e, confirmar, resolver, preguntar } = useInteraccion(reloj);
-
-  // Elegir una pestaña lleva el scroll a ese tiempo (y se cuenta).
-  const elegir = (i: number) => {
-    irAlActo("demo", (i + LLENO) / 4);
-    medir("demo-pestana", { pestana: DEMO_PESTANAS[i] ?? String(i) });
-  };
-
-  return (
-    <>
-      <Escenario variante="demo" />
-      <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-6 pt-20 pb-6 sm:px-8 lg:px-16">
-        <h2 className="text-center text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
-          {t("title")}
-        </h2>
-        <div
-          role="tablist"
-          aria-label={t("tabsLabel")}
-          onKeyDown={(ev) => teclasDePestanas(ev, 4, paso.pestana, elegir)}
-          className="mx-auto mt-6 flex flex-wrap justify-center gap-2"
-        >
-          {tabs.map((nombre, i) => (
-            <Pestana key={nombre} activa={paso.pestana === i} controla="demo-panel" onClick={() => elegir(i)}>
-              {nombre}
-            </Pestana>
-          ))}
-        </div>
-        <div aria-hidden className="mx-auto mt-3.5 h-[3px] w-full max-w-[360px] overflow-hidden rounded-[3px] bg-foreground/[0.08]">
-          <motion.div className="h-full origin-left" style={{ scaleX: p, background: GRAD_MARCA }} />
-        </div>
-
-        <Panel
-          id="demo-panel"
-          etiqueta={tabs[paso.pestana]}
-          narrador={(tn.raw("demo") as string[])[paso.pestana]}
-          className="mt-6 min-h-[410px]"
-        >
-          <Momento
-            pestana={paso.pestana}
-            tiempo={paso.tiempo}
-            reloj={reloj}
-            reducido={false}
-            e={e}
-            confirmar={confirmar}
-            resolver={resolver}
-            preguntar={preguntar}
-          />
-        </Panel>
-      </div>
-    </>
-  );
-}
-
-/** Teléfono y «reducir movimiento»: los cuatro tiempos, uno tras otro, en scroll normal. */
-function DemoApilada({ reducido }: { reducido: boolean }) {
-  const t = useTranslations("home.demo");
-  const tabs = t.raw("tabs") as string[];
-  return (
-    <section id="demo" className="relative isolate overflow-hidden bg-background py-16">
-      <Escenario variante="demo" />
-      <div className="relative mx-auto w-full max-w-3xl px-5">
-        <h2 className="text-center text-[clamp(30px,8vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
-          {t("title")}
-        </h2>
-        <div className="mt-8 flex flex-col gap-10">
-          {tabs.map((nombre, i) => (
-            <MomentoApilado key={nombre} i={i} nombre={nombre} reducido={reducido} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MomentoApilado({ i, nombre, reducido }: { i: number; nombre: string; reducido: boolean }) {
+/**
+ * Uno de los cuatro tiempos, vivo: avanza mientras el panel cruza la pantalla
+ * y sus botones siguen sirviendo (y se miden).
+ */
+export function MomentoVivo({ i, nombre, reducido }: { i: number; nombre: string; reducido: boolean }) {
   const tn = useTranslations("home.narrador");
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.3 });
