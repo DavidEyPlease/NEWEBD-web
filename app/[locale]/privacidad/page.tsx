@@ -37,7 +37,7 @@ function ConPendientes({ texto }: { texto: string }) {
   );
 }
 
-/** Aviso de privacidad integral (borrador por validar con David: lib/content/aviso-privacidad.ts). */
+/** Aviso de privacidad integral (texto en lib/content/aviso-privacidad.ts). */
 export default async function PrivacidadPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);

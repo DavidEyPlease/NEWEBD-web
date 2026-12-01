@@ -1,18 +1,17 @@
 /**
  * Aviso de privacidad integral de NEWEBD (2026-12-01).
  *
- * Responsable: David Trujillo Novoa, persona física (lo dijo David al publicar,
- * 1-dic). Falta solo su domicilio (entre corchetes): la ley lo exige en el
- * aviso (LFPDPPP, DOF 20-mar-2025). Mientras `AVISO_BORRADOR` sea true, la
- * página marca el dato que falta y no se indexa. Al llegar el domicilio:
- * ponerlo, quitar los corchetes y pasar `AVISO_BORRADOR` a false.
+ * Responsable: David Trujillo Novoa, persona física, con el domicilio que dio
+ * David el 1-dic (LFPDPPP, DOF 20-mar-2025). Vigente: `AVISO_BORRADOR` en
+ * false (se indexa y no lleva aviso de borrador). Si algún día falta un dato,
+ * ponerlo entre corchetes y volverlo a true: la página lo marca y no se indexa.
  * Conviene que algún día lo revise alguien que sepa de la ley.
  *
  * Si cambia el contenido, cambiar también `VERSION` aquí y `VERSION_AVISO` en
  * el panel (lib/descubrimiento/alta.ts): es la versión que acepta quien se registra.
  */
 
-export const AVISO_BORRADOR = true;
+export const AVISO_BORRADOR = false;
 export const VERSION = "2026-12-01";
 
 export type Seccion = { titulo: string; parrafos: string[]; lista?: string[] };
@@ -21,7 +20,7 @@ export type Aviso = { fecha: string; intro: string; secciones: Seccion[] };
 const ES: Aviso = {
   fecha: "1 de diciembre de 2026",
   intro:
-    "David Trujillo Novoa, persona física que opera NEWEBD®, con domicilio en [domicilio por confirmar], es responsable del tratamiento de los datos personales que nos das en newebd.com, en tu liga privada para subir archivos y por correo. Para cualquier tema de privacidad escríbenos a hola@newebd.com.",
+    "David Trujillo Novoa, persona física que opera NEWEBD®, con domicilio en Avenida de la Salvación 791, int. 1801 A, Querétaro, Querétaro, México, es responsable del tratamiento de los datos personales que nos das en newebd.com, en tu liga privada para subir archivos y por correo. Para cualquier tema de privacidad escríbenos a hola@newebd.com.",
   secciones: [
     {
       titulo: "Qué datos recabamos",
@@ -106,7 +105,7 @@ const ES: Aviso = {
 const EN: Aviso = {
   fecha: "December 1, 2026",
   intro:
-    "This is a courtesy translation; the Spanish version prevails. David Trujillo Novoa, an individual (persona física) who operates NEWEBD®, located at [address to be confirmed], is responsible for the personal data you give us at newebd.com, at your private upload link and by email. For any privacy matter, email hola@newebd.com.",
+    "This is a courtesy translation; the Spanish version prevails. David Trujillo Novoa, an individual (persona física) who operates NEWEBD®, located at Avenida de la Salvación 791, int. 1801 A, Querétaro, Querétaro, Mexico, is responsible for the personal data you give us at newebd.com, at your private upload link and by email. For any privacy matter, email hola@newebd.com.",
   secciones: [
     {
       titulo: "What data we collect",
