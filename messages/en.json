@@ -484,6 +484,7 @@
     "cierre": {
       "title": "Start your prototype today.",
       "boton": "Sign up",
+      "demo": "See the demo (in Spanish)",
       "alt": "or email us at"
     },
     "pie": {
@@ -606,7 +607,8 @@
     },
     "ejemplo": {
       "pregunta": "Want to see what it looks like?",
-      "enlace": "See an example"
+      "enlace": "See an example",
+      "demo": "See the demo (in Spanish)"
     },
     "aviso": {
       "metadataTitle": "Privacy notice",

@@ -83,6 +83,19 @@ function Promesa() {
         {t("hero.subtitulo")}
       </motion.p>
       <Narrador texto={t("narrador.hero")} className="mt-7" />
+      {/* Que conozcan antes de registrarse (David, 1-dic): la demo completa con una empresa de ejemplo. */}
+      <motion.a
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
+        href={URL_EJEMPLO}
+        target="_blank"
+        rel="noopener"
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground/[0.05] px-5 py-2.5 text-sm font-medium text-foreground ring-1 ring-inset ring-border-strong transition-colors hover:bg-foreground/[0.10]"
+      >
+        {t("ejemplo.demo")}
+        <ArrowUpRight size={16} aria-hidden />
+      </motion.a>
       <motion.ul
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

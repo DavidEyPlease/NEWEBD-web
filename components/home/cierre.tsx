@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { ConHalo } from "@/components/efectos/luces";
 import { Narrador } from "@/components/efectos/sistema";
 import { Link } from "@/i18n/navigation";
 import { CORREO_CONTACTO } from "@/lib/contacto";
+import { URL_EJEMPLO } from "@/lib/prototipo";
 import { cn } from "@/lib/utils";
 
 import { useMenosMovimiento } from "./comun";
@@ -97,6 +98,7 @@ export function Cierre() {
             className="mt-[clamp(16px,4svh,36px)] flex flex-col items-center gap-[clamp(12px,2.2svh,20px)]"
             style={reducido ? { opacity: 1, y: 0 } : { opacity: opBoton, y: yBoton }}
           >
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <ConHalo tamano="-inset-5">
               <Link
                 href="/prototipo"
@@ -106,6 +108,17 @@ export function Cierre() {
                 <ArrowRight aria-hidden size={19} />
               </Link>
             </ConHalo>
+            {/* Que conozcan antes de registrarse (David, 1-dic): la demo con una empresa de ejemplo. */}
+            <a
+              href={URL_EJEMPLO}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-[60px] items-center gap-2 rounded-full bg-background/80 px-8 text-[17px] font-medium text-foreground ring-1 ring-inset ring-border-strong transition-colors hover:bg-foreground/[0.10]"
+            >
+              {t("demo")}
+              <ArrowUpRight aria-hidden size={18} />
+            </a>
+            </div>
             <p className="text-sm text-foreground-subtle">
               {t("alt")}{" "}
               <a href={`mailto:${CORREO_CONTACTO}`} className="text-link underline underline-offset-4 hover:text-link-hover">

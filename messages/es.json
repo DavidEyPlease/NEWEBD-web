@@ -484,6 +484,7 @@
     "cierre": {
       "title": "Comienza tu prototipo hoy.",
       "boton": "Regístrate",
+      "demo": "Ver la demo",
       "alt": "o escríbenos a"
     },
     "pie": {
@@ -606,7 +607,8 @@
     },
     "ejemplo": {
       "pregunta": "¿Quieres ver cómo queda?",
-      "enlace": "Mira un ejemplo"
+      "enlace": "Mira un ejemplo",
+      "demo": "Ver la demo"
     },
     "aviso": {
       "metadataTitle": "Aviso de privacidad",
