@@ -29,7 +29,7 @@ export const routing = defineRouting({
       es: "/prototipo",
       en: "/prototype",
     },
-    // Aviso de privacidad (borrador por validar con David)
+    // Aviso de privacidad
     "/privacidad": {
       es: "/privacidad",
       en: "/privacy",
@@ -49,8 +49,6 @@ export const routing = defineRouting({
       es: "/vegemex/cotizacion",
       en: "/vegemex/cotizacion",
     },
-    // «Comienza tu prototipo»: registro (la página la construye otro trabajo).
-    "/prototipo": "/prototipo",
     // Propuesta de ERP para CloverleafAWS (no indexada, se comparte por liga)
     "/cloverleaf": {
       es: "/cloverleaf",

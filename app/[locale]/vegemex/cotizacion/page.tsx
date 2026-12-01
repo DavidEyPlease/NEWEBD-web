@@ -163,7 +163,7 @@ export default async function VegemexPage({ params }: Props) {
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="gradient-brand inline-flex h-12 items-center gap-2 rounded-full px-7 text-base font-semibold text-white shadow-[0_10px_40px_-12px_rgba(139,92,246,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_56px_-12px_rgba(139,92,246,0.75)]"
+              className="bg-action text-on-action inline-flex h-12 items-center gap-2 rounded-full px-7 text-base font-semibold shadow-[0_10px_40px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover hover:shadow-[0_18px_56px_-12px_rgb(83_105_242/0.75)]"
             >
               Ver el demo en vivo <ArrowRight className="size-5" />
             </a>
@@ -312,7 +312,7 @@ export default async function VegemexPage({ params }: Props) {
                 <span
                   className={
                     p.hito
-                      ? "gradient-brand absolute -left-[41px] top-0 grid size-6 place-items-center rounded-full text-[11px] font-bold text-white sm:-left-[49px]"
+                      ? "bg-action text-on-action absolute -left-[41px] top-0 grid size-6 place-items-center rounded-full text-[11px] font-bold sm:-left-[49px]"
                       : "absolute -left-[41px] top-0 grid size-6 place-items-center rounded-full bg-foreground/10 text-[11px] font-bold text-foreground-muted ring-1 ring-inset ring-border-strong sm:-left-[49px]"
                   }
                 >
@@ -321,7 +321,7 @@ export default async function VegemexPage({ params }: Props) {
                 <p className="text-xs font-semibold tracking-wide text-brand-cyan uppercase">
                   {p.sem}
                   {p.hito && (
-                    <span className="gradient-brand ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="bg-action text-on-action ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold">
                       PRIMER MÓDULO VIVO
                     </span>
                   )}
@@ -345,7 +345,7 @@ export default async function VegemexPage({ params }: Props) {
           </div>
 
           <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl border border-brand-purple/40 bg-background/60 p-7 shadow-[0_0_60px_-30px_rgba(189,65,224,0.5)]">
+            <div className="rounded-3xl border border-brand-purple/40 bg-background/60 p-7 shadow-[0_0_60px_-30px_rgb(83_105_242/0.5)]">
               <Badge variant="brand">Proyecto completo</Badge>
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="text-lg text-foreground-subtle line-through">$910,000</span>
@@ -589,7 +589,7 @@ export default async function VegemexPage({ params }: Props) {
                 href={DEMO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gradient-brand inline-flex h-12 items-center gap-2 rounded-full px-7 text-base font-semibold text-white shadow-[0_10px_40px_-12px_rgba(139,92,246,0.55)] transition-all hover:-translate-y-0.5"
+                className="bg-action text-on-action inline-flex h-12 items-center gap-2 rounded-full px-7 text-base font-semibold shadow-[0_10px_40px_-12px_rgb(83_105_242/0.55)] transition-all hover:-translate-y-0.5 hover:bg-action-hover"
               >
                 Explorar el demo <ArrowRight className="size-5" />
               </a>

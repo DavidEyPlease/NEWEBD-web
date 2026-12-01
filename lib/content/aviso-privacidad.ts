@@ -1,12 +1,12 @@
 /**
- * Aviso de privacidad integral de NEWEBD (borrador del 2026-12-01).
+ * Aviso de privacidad integral de NEWEBD (2026-12-01).
  *
- * POR VALIDAR CON DAVID antes de publicarlo: lo que va entre corchetes falta
- * (razón social, domicilio, proveedor del servidor, plazo de los datos de
- * contacto) y conviene que lo revise alguien que sepa de la Ley Federal de
- * Protección de Datos Personales en Posesión de los Particulares (nueva ley,
- * DOF 20-mar-2025). Mientras `AVISO_BORRADOR` sea true, la página lo dice
- * arriba y no se indexa. Al pasarlo a false, quitar los corchetes.
+ * Responsable: David Trujillo Novoa, persona física (lo dijo David al publicar,
+ * 1-dic). Falta solo su domicilio (entre corchetes): la ley lo exige en el
+ * aviso (LFPDPPP, DOF 20-mar-2025). Mientras `AVISO_BORRADOR` sea true, la
+ * página marca el dato que falta y no se indexa. Al llegar el domicilio:
+ * ponerlo, quitar los corchetes y pasar `AVISO_BORRADOR` a false.
+ * Conviene que algún día lo revise alguien que sepa de la ley.
  *
  * Si cambia el contenido, cambiar también `VERSION` aquí y `VERSION_AVISO` en
  * el panel (lib/descubrimiento/alta.ts): es la versión que acepta quien se registra.
@@ -21,7 +21,7 @@ export type Aviso = { fecha: string; intro: string; secciones: Seccion[] };
 const ES: Aviso = {
   fecha: "1 de diciembre de 2026",
   intro:
-    "NEWEBD® [razón social por confirmar], con domicilio en [domicilio por confirmar], es responsable del tratamiento de los datos personales que nos das en newebd.com, en tu liga privada para subir archivos y por correo. Para cualquier tema de privacidad escríbenos a hola@newebd.com.",
+    "David Trujillo Novoa, persona física que opera NEWEBD®, con domicilio en [domicilio por confirmar], es responsable del tratamiento de los datos personales que nos das en newebd.com, en tu liga privada para subir archivos y por correo. Para cualquier tema de privacidad escríbenos a hola@newebd.com.",
   secciones: [
     {
       titulo: "Qué datos recabamos",
@@ -60,7 +60,7 @@ const ES: Aviso = {
         "Estos proveedores no pueden usar tus datos para nada más. Por ser encargados nuestros, no hace falta tu consentimiento para que los manejen.",
       ],
       lista: [
-        "El proveedor de los servidores donde viven el sistema y tus archivos [proveedor y país por confirmar].",
+        "HostGator (Newfold Digital), el proveedor de los servidores donde viven el sistema y tus archivos, en Estados Unidos.",
         "Solo si encendemos para ti el asistente con IA de tu sistema de muestra y lo usas: tu pregunta y los datos necesarios para contestarla pasan por Anthropic, el proveedor de la IA, que no entrena con ellos y los borra en 30 días. Tus archivos completos no salen de nuestro servidor.",
       ],
     },
@@ -70,15 +70,15 @@ const ES: Aviso = {
       lista: [
         "Tus archivos, tu logo y el mapa que sale de ellos se borran solos a los 30 días de que subiste el primero, o antes si los borras tú desde tu liga o nos lo pides.",
         "Si no subes archivos, tu liga deja de servir a los 14 días.",
-        "Tus datos de contacto los guardamos mientras le damos seguimiento a tu solicitud y hasta [12 meses, por confirmar] después de nuestro último contacto, salvo que nos pidas antes que los borremos.",
+        "Tus datos de contacto los guardamos mientras le damos seguimiento a tu solicitud y hasta 12 meses después de nuestro último contacto, salvo que nos pidas antes que los borremos.",
       ],
     },
     {
       titulo: "Tus derechos",
       parrafos: [
         "Puedes acceder a tus datos, corregirlos, pedirnos que los borremos u oponerte a que los usemos (derechos ARCO). También puedes retirar tu consentimiento o pedirnos que limitemos su uso.",
-        "Escríbenos a hola@newebd.com desde el correo con el que te registraste. Dinos tu nombre, qué pides y, si es una corrección, cuál es el dato correcto. Te contestamos en un máximo de 20 días hábiles y, si procede, lo hacemos dentro de los 15 días hábiles siguientes [plazos por confirmar con la ley vigente].",
-        "Si crees que no respetamos tu derecho a la protección de tus datos, puedes acudir a la autoridad en la materia [hoy, la Secretaría Anticorrupción y Buen Gobierno; por confirmar].",
+        "Escríbenos a hola@newebd.com desde el correo con el que te registraste. Dinos tu nombre, qué pides y, si es una corrección, cuál es el dato correcto. Te contestamos en un máximo de 20 días hábiles y, si procede, lo hacemos dentro de los 15 días hábiles siguientes.",
+        "Si crees que no respetamos tu derecho a la protección de tus datos, puedes acudir a la autoridad en la materia, que hoy es la Secretaría Anticorrupción y Buen Gobierno.",
       ],
     },
     {
@@ -106,7 +106,7 @@ const ES: Aviso = {
 const EN: Aviso = {
   fecha: "December 1, 2026",
   intro:
-    "This is a courtesy translation; the Spanish version prevails. NEWEBD® [legal name to be confirmed], located at [address to be confirmed], is responsible for the personal data you give us at newebd.com, at your private upload link and by email. For any privacy matter, email hola@newebd.com.",
+    "This is a courtesy translation; the Spanish version prevails. David Trujillo Novoa, an individual (persona física) who operates NEWEBD®, located at [address to be confirmed], is responsible for the personal data you give us at newebd.com, at your private upload link and by email. For any privacy matter, email hola@newebd.com.",
   secciones: [
     {
       titulo: "What data we collect",
@@ -145,7 +145,7 @@ const EN: Aviso = {
         "These providers can't use your data for anything else. As our processors, they don't need your consent to handle it.",
       ],
       lista: [
-        "The provider of the servers where the system and your files live [provider and country to be confirmed].",
+        "HostGator (Newfold Digital), the provider of the servers where the system and your files live, in the United States.",
         "Only if we turn on the AI assistant of your sample system for you and you use it: your question and the data needed to answer it go through Anthropic, the AI provider, which doesn't train on it and deletes it within 30 days. Your full files never leave our server.",
       ],
     },
@@ -155,15 +155,15 @@ const EN: Aviso = {
       lista: [
         "Your files, your logo and the map built from them are deleted automatically 30 days after you uploaded the first one, or sooner if you delete them from your link or ask us to.",
         "If you don't upload any files, your link stops working after 14 days.",
-        "We keep your contact details while we follow up on your request and up to [12 months, to be confirmed] after our last contact, unless you ask us to delete them sooner.",
+        "We keep your contact details while we follow up on your request and up to 12 months after our last contact, unless you ask us to delete them sooner.",
       ],
     },
     {
       titulo: "Your rights",
       parrafos: [
         "You can access, correct or delete your data, or object to its use (ARCO rights). You can also withdraw your consent or ask us to limit its use.",
-        "Email hola@newebd.com from the address you signed up with. Tell us your name, what you're asking for and, for a correction, the right information. We'll answer within 20 business days at most and, if applicable, act on it within the following 15 business days [terms to be confirmed under current law].",
-        "If you believe we haven't respected your right to data protection, you can go to the competent authority [currently, Mexico's Ministry of Anti-Corruption and Good Governance; to be confirmed].",
+        "Email hola@newebd.com from the address you signed up with. Tell us your name, what you're asking for and, for a correction, the right information. We'll answer within 20 business days at most and, if applicable, act on it within the following 15 business days.",
+        "If you believe we haven't respected your right to data protection, you can go to the competent authority, currently Mexico's Ministry of Anti-Corruption and Good Governance (Secretaría Anticorrupción y Buen Gobierno).",
       ],
     },
     {

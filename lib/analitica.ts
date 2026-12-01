@@ -20,8 +20,6 @@ const CLAVE_APAGADO = "newebd.no-medir";
 export type Eventos = {
   /** Clic en un enlace a /contacto («Contáctanos para cotizar» y sus variantes). */
   cotizar: { boton: string };
-  /** Clic en un enlace a /prototipo («Comienza tu prototipo», «Regístrate»). */
-  prototipo: { boton: string };
   whatsapp: Record<string, never>;
   correo: Record<string, never>;
   /** Envío del formulario de /contacto (antes de irse a formsubmit). */

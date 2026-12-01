@@ -614,7 +614,7 @@
       "eyebrow": "Privacy",
       "titulo": "Privacy notice",
       "actualizado": "Last updated: {fecha}",
-      "borrador": "Draft pending approval: this notice isn't approved yet. Anything in brackets is still to be confirmed.",
+      "borrador": "One item, highlighted (the address), is still being completed. The rest of this notice is in effect.",
       "volver": "Back to sign-up"
     }
   }

@@ -614,7 +614,7 @@
       "eyebrow": "Privacidad",
       "titulo": "Aviso de privacidad integral",
       "actualizado": "Última actualización: {fecha}",
-      "borrador": "Borrador por validar: este aviso todavía no está aprobado. Lo que va entre corchetes falta por confirmar.",
+      "borrador": "Falta completar el dato marcado (el domicilio). El resto de este aviso ya está vigente.",
       "volver": "Volver a tu registro"
     }
   }

@@ -19,14 +19,15 @@ import { VEGEMEX_COPY, type VegemexCopy } from "./copy";
 
 const CSS = `
 .vgm{
-  --c1:#ff24b8; --c2:#bd41e0; --c3:#6d88ff; --c4:#6cbde7;
+  --c1:#5369F2; --c2:#3B8BDD; --c3:#249F9B; --c4:#71C7A4;
+  --action:#8195FF; --action-hover:#96A8FF; --on-action:#091425;
   --grad:linear-gradient(100deg,var(--c1),var(--c2) 38%,var(--c3) 72%,var(--c4));
-  --grad-soft:linear-gradient(100deg,rgba(255,36,184,.16),rgba(109,136,255,.14) 60%,rgba(108,189,231,.14));
-  --bg:#0d0420; --bg-2:#160a2e; --surface:#1b073b; --surface-2:#2a1054;
-  --border:rgba(245,243,255,.09); --border-strong:rgba(245,243,255,.16);
-  --text:#f5f3ff; --muted:#c4bce0; --faint:#8b82a8;
+  --grad-soft:linear-gradient(100deg,rgba(83,105,242,.16),rgba(36,159,155,.14) 60%,rgba(113,199,164,.14));
+  --bg:#0B1324; --bg-2:#0F1A2D; --surface:#131E33; --surface-2:#1B2A43;
+  --border:rgba(242,246,252,.09); --border-strong:rgba(242,246,252,.16);
+  --text:#F2F6FC; --muted:#BDCADB; --faint:#9FADC2;
   --good:#33d69f; --good-bg:rgba(51,214,159,.12); --warn:#f5b042;
-  --ring:rgba(189,65,224,.55);
+  --ring:rgba(113,199,164,.55);
   --shadow:0 24px 60px -28px rgba(0,0,0,.75);
   --fd:var(--font-poppins),system-ui,sans-serif;
   --fm:var(--font-geist-mono),ui-monospace,monospace;
@@ -44,7 +45,7 @@ const CSS = `
 .vgm .orb.b{width:560px;height:560px;top:180px;right:-160px;background:radial-gradient(circle,var(--c3),transparent 68%);opacity:.34;}
 .vgm .orb.c{width:480px;height:480px;top:1600px;left:26%;background:radial-gradient(circle,var(--c4),transparent 68%);opacity:.26;}
 .vgm .grid-lines{position:absolute; inset:0;
-  background-image:linear-gradient(rgba(245,243,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,255,.05) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(242,246,252,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,246,252,.05) 1px,transparent 1px);
   background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000,transparent 72%);
   mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000,transparent 72%); opacity:.6;}
 
@@ -57,16 +58,16 @@ const CSS = `
 .vgm .lede strong{color:var(--text); font-weight:600;}
 .vgm .cta-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center;}
 .vgm .btn{font-family:var(--fd); font-weight:600; font-size:15px; text-decoration:none; padding:14px 24px; border-radius:12px; display:inline-flex; align-items:center; gap:9px; transition:.2s; border:1px solid transparent; cursor:pointer;}
-.vgm .btn-primary{background:var(--grad); color:#fff; box-shadow:0 14px 34px -14px var(--c2);}
-.vgm .btn-primary:hover{transform:translateY(-2px); box-shadow:0 20px 40px -14px var(--c2);}
-.vgm .btn-ghost{color:var(--text); border-color:var(--border-strong); background:rgba(245,243,255,.03);}
+.vgm .btn-primary{background:var(--action); color:var(--on-action); box-shadow:0 14px 34px -14px var(--c1);}
+.vgm .btn-primary:hover{background:var(--action-hover); transform:translateY(-2px); box-shadow:0 20px 40px -14px var(--c1);}
+.vgm .btn-ghost{color:var(--text); border-color:var(--border-strong); background:rgba(242,246,252,.03);}
 .vgm .btn-ghost:hover{border-color:var(--ring);}
 .vgm .hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
 .vgm .chip{font-family:var(--fm); font-size:12px; color:var(--muted); border:1px solid var(--border); padding:7px 12px; border-radius:999px; background:var(--surface); display:inline-flex; align-items:center; gap:7px;}
 .vgm .chip .tick{color:var(--good); font-weight:700;}
 
 .vgm .sec{padding:64px 0;}
-.vgm .kicker{font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#c66ae8; margin:0 0 14px; font-weight:500;}
+.vgm .kicker{font-family:var(--fm); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--c4); margin:0 0 14px; font-weight:500;}
 .vgm h2{font-family:var(--fd); font-weight:600; font-size:clamp(1.55rem,3.4vw,2.3rem); line-height:1.12; letter-spacing:-.015em; margin:0 0 14px; text-wrap:balance; max-width:20ch;}
 .vgm .sec-lede{color:var(--muted); max-width:58ch; font-size:1.03rem; margin:0 0 34px;}
 
@@ -84,8 +85,8 @@ const CSS = `
 .vgm .node{flex:none; min-width:118px; max-width:150px; text-align:center; padding:14px 12px; border:1px solid var(--border); border-radius:13px; background:var(--surface-2); display:flex; flex-direction:column; gap:5px; justify-content:center;}
 .vgm .node .t{font-family:var(--fd); font-weight:600; font-size:.86rem; line-height:1.2;}
 .vgm .node .s{font-family:var(--fm); font-size:10.5px; color:var(--faint); text-transform:uppercase; letter-spacing:.08em;}
-.vgm .node.buy{border-color:rgba(189,65,224,.42);}
-.vgm .node.core{border-color:rgba(109,136,255,.5); background:linear-gradient(180deg,var(--surface-2),rgba(109,136,255,.12));}
+.vgm .node.buy{border-color:rgba(59,139,221,.42);}
+.vgm .node.core{border-color:rgba(36,159,155,.5); background:linear-gradient(180deg,var(--surface-2),rgba(36,159,155,.12));}
 .vgm .node.cash{border-color:rgba(51,214,159,.42);}
 .vgm .arrow{flex:none; align-self:center; width:26px; display:flex; align-items:center; justify-content:center; color:var(--faint);}
 .vgm .arrow svg{width:16px;height:16px;}
@@ -117,7 +118,7 @@ const CSS = `
 .vgm .mods{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
 .vgm .mod{background:var(--surface); border:1px solid var(--border); border-radius:17px; padding:24px 22px; display:flex; flex-direction:column; gap:12px; transition:.22s;}
 .vgm .mod:hover{border-color:var(--ring); transform:translateY(-3px); box-shadow:var(--shadow);}
-.vgm .mod .badge{align-self:flex-start; font-family:var(--fm); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--grad); padding:4px 10px; border-radius:999px;}
+.vgm .mod .badge{align-self:flex-start; font-family:var(--fm); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--on-action); background:var(--action); padding:4px 10px; border-radius:999px;}
 .vgm .mod h3{font-family:var(--fd); font-weight:600; font-size:1.14rem; margin:2px 0 0; letter-spacing:-.01em;}
 .vgm .mod .route{font-family:var(--fm); font-size:12px; color:var(--c3);}
 .vgm .mod p{margin:0; color:var(--muted); font-size:.93rem; line-height:1.56;}
@@ -183,7 +184,7 @@ const CSS = `
 .vgm .hero-top .eyebrow{margin-bottom:0;}
 /* En >=640px el switch ES/EN del Header ya está visible justo arriba; abajo de
    eso vive dentro del menú hamburguesa, así que aquí lo mostramos en el hero. */
-.vgm .langsw{display:none; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid var(--border-strong); background:rgba(245,243,255,.04);}
+.vgm .langsw{display:none; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid var(--border-strong); background:rgba(242,246,252,.04);}
 @media (max-width:639px){ .vgm .langsw{display:inline-flex;} }
 .vgm .langsw a{font-family:var(--fm); font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); text-decoration:none; padding:5px 11px; border-radius:999px; transition:.2s;}
 .vgm .langsw a:hover{color:var(--text);}
