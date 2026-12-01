@@ -8,8 +8,6 @@ import { Logo } from "@/components/brand/logo";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
-import { useHomeSlides } from "@/lib/hooks/use-home-slides";
-import { useIsMobile } from "@/lib/hooks/use-is-mobile";
 import { cn } from "@/lib/utils";
 
 const NAV: { href: "/servicios" | "/portafolio" | "/contacto"; key: "servicios" | "portafolio" | "contacto" }[] = [
@@ -29,26 +27,17 @@ export function Header() {
   const t = useTranslations("header");
   const tHome = useTranslations("home.nav");
   const pathname = usePathname();
-  const isMobile = useIsMobile();
-  const homeSlides = useHomeSlides();
   const isHome = pathname === "/";
-  // Las rutas "experience" van en slides solo en escritorio; si no, son scroll
-  // natural y el header se comporta como en una página tradicional.
-  const isExperience = isHome ? homeSlides : pathname === "/contacto" && !isMobile;
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  // Todas las páginas van con scroll natural: el fondo del encabezado aparece al bajar.
   useEffect(() => {
-    if (isExperience) {
-      setScrolled(false);
-      return;
-    }
     const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isExperience]);
+  }, []);
 
   return (
     <header
@@ -76,7 +65,7 @@ export function Header() {
           </nav>
         )}
 
-        {!isExperience && !isHome && (
+        {!isHome && (
           <nav className="hidden items-center gap-1 md:flex">
             {NAV.map((item) => (
               <Link
@@ -113,7 +102,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             className={cn(
               "inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground ring-1 ring-inset ring-border-strong",
-              isHome ? "lg:hidden" : isExperience ? "" : "md:hidden",
+              isHome ? "lg:hidden" : "md:hidden",
             )}
           >
             {open ? <X size={18} /> : <Menu size={18} />}

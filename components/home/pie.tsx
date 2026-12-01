@@ -4,24 +4,15 @@ import { useTranslations } from "next-intl";
 
 import { Logo } from "@/components/brand/logo";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-
-import type { Modo } from "./comun";
 
 /** Pie del home: marca, tagline oficial y tres enlaces. */
-export function HomePie({ modo = "apilado" }: { modo?: Modo }) {
+export function HomePie() {
   const t = useTranslations("home.pie");
   const enlace = "text-foreground-muted transition-colors hover:text-link-hover";
 
   return (
     <footer className="border-t border-border bg-background">
-      {/* En el slide final el pie queda fijo abajo: se deja libre la esquina del botón del chat. */}
-      <div
-        className={cn(
-          "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-9 sm:px-8",
-          modo === "slide" && "pr-60 sm:pr-60",
-        )}
-      >
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-9 sm:px-8">
         <div className="flex flex-col gap-1.5">
           <Logo size="sm" href={null} />
           <span className="text-gradient-brand text-sm font-medium">{t("tagline")}</span>

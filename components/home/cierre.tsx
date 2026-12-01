@@ -1,33 +1,59 @@
 "use client";
 
+import { motion, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Isotipo } from "@/components/brand/isotipo";
 import { ConHalo, Escenario } from "@/components/efectos/luces";
-import { Narrador } from "@/components/efectos/sistema";
 import { Link } from "@/i18n/navigation";
 import { CORREO_CONTACTO, WHATSAPP_URL } from "@/lib/contacto";
-import { cn } from "@/lib/utils";
 
-import { Seccion, type Modo } from "./comun";
+import { Acto, NarradorActo, useEsMovil, useTramo } from "./comun";
+import { Ciudad } from "./escena";
 
-/** «¿Tu operación vive en Excel?» */
-export function HomeCierre({ modo, className }: { modo: Modo; className?: string }) {
+/*
+ * Acto 9 · Cierre: la cámara se aleja a la ciudad de noche, que se va
+ * encendiendo ventana por ventana, y llega al cierre que más le gustó a David
+ * («¿Tu operación vive en Excel?»), con sus auroras, el isotipo con halo y el
+ * botón con brillo.
+ */
+export function ActoCierre() {
+  return (
+    <Acto id="contacto" alto={260} altoMovil={240} quieto={1}>
+      {(p) => <Cierre p={p} />}
+    </Acto>
+  );
+}
+
+function Cierre({ p }: { p: MotionValue<number> }) {
   const t = useTranslations("home");
+  const movil = useEsMovil();
+  const tramo = useTramo(p, [0.55]);
+  const zoom = useTransform(p, [0, 0.55], [1.6, 1]);
+  const encendido = useTransform(p, [0.04, 0.55], [0, 1]);
+  const opCiudad = useTransform(p, [0.55, 0.78], [1, 0.3]);
+  const opCierre = useTransform(p, [0.55, 0.78], [0, 1]);
+  const yCierre = useTransform(p, [0.55, 0.78], [32, 0]);
+  const toqueCierre = useTransform(opCierre, (v) => (v < 0.5 ? "none" : "auto"));
 
   return (
-    <Seccion
-      id="contacto"
-      modo={modo}
-      className={cn("text-center", modo === "apilado" && "py-[clamp(72px,9vw,128px)]", className)}
-    >
+    <>
       <Escenario variante="cierre" />
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: opCiudad }}>
+        <Ciudad zoom={zoom} encendido={encendido} movil={movil} className="h-full w-full" />
+      </motion.div>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-20 left-[30%] size-[560px] rounded-full bg-brand-azure opacity-[0.32] blur-[170px]" />
-        <div className="absolute -bottom-[120px] right-[20%] size-[480px] rounded-full bg-brand-cobalt opacity-[0.26] blur-[160px]" />
+        <div className="absolute right-[20%] -bottom-[120px] size-[480px] rounded-full bg-brand-cobalt opacity-[0.26] blur-[160px]" />
       </div>
-      <div className="relative mx-auto w-full max-w-[820px] px-6">
+
+      <NarradorActo texto={tramo === 0 ? t("recorrido.ciudad") : t("narrador.cierre")} />
+
+      <motion.div
+        className="relative mx-auto flex h-full w-full max-w-[820px] flex-col items-center justify-center px-6 pt-16 text-center"
+        style={{ opacity: opCierre, y: yCierre, pointerEvents: toqueCierre }}
+      >
         <ConHalo className="mx-auto flex w-fit" tamano="-inset-10" tono="jade">
           <Isotipo size={110} ariaLabel="NEWEBD" className="nw-bob relative h-[89px]" />
         </ConHalo>
@@ -63,8 +89,7 @@ export function HomeCierre({ modo, className }: { modo: Modo; className?: string
             {CORREO_CONTACTO}
           </a>
         </p>
-        <Narrador texto={t("narrador.cierre")} className="mt-6" />
-      </div>
-    </Seccion>
+      </motion.div>
+    </>
   );
 }

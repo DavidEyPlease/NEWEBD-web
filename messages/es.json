@@ -94,11 +94,6 @@
     "location": "Ubicación",
     "established": "Establecido"
   },
-  "slideLabels": {
-    "channels": "Canales",
-    "quote": "Cotización",
-    "done": "Listo"
-  },
   "contacto": {
     "eyebrow": "Contacto",
     "title": "Hablemos.",
@@ -108,7 +103,6 @@
     "emailTitle": "Email",
     "cotizacionTitle": "Cotización",
     "cotizacionSub": "Cuéntanos del proyecto",
-    "scrollHint": "Scroll para ir a la cotización",
     "form": {
       "eyebrow": "Cotiza tu proyecto",
       "title": "Cuéntanos lo esencial.",
@@ -146,15 +140,6 @@
       "demo": "Míralo funcionar",
       "casos": "Casos",
       "como": "Cómo trabajamos"
-    },
-    "slides": {
-      "inicio": "Inicio",
-      "demo": "Míralo funcionar",
-      "areas": "Áreas",
-      "casos": "Casos",
-      "como": "Cómo trabajamos",
-      "porQue": "Por qué NEWEBD",
-      "contacto": "Contacto"
     },
     "ejemplo": "Datos de ejemplo",
     "cta": "Contáctanos para cotizar",
@@ -510,6 +495,94 @@
     },
     "arranque": {
       "iniciando": "Iniciando NEWEBD…"
+    },
+    "recorrido": {
+      "desliza": "Desliza para entrar",
+      "llegada": [
+        "7:00 a.m. En esta empresa todo vive en Excel y WhatsApp.",
+        "Pedidos por WhatsApp, facturas en papel y el celular que no para.",
+        "Y en la PC, un Excel con tres versiones de la verdad.",
+        "Entro yo: leo archivos y mensajes y los ordeno.",
+        "Listo: todo en un solo sistema, con IA adentro."
+      ],
+      "empresa": "Conecto ventas, operación y administración en un mismo lugar.",
+      "ciudad": "Así se ve una operación ordenada. ¿Seguimos con la tuya?",
+      "excel": {
+        "columnas": [
+          "Cliente",
+          "Pedido",
+          "Monto",
+          "Pagado",
+          "Estatus",
+          "Notas"
+        ],
+        "filas": [
+          [
+            "Comercial Norte",
+            "P-1182",
+            "$48,720",
+            "Sí",
+            "Entregado",
+            "—"
+          ],
+          [
+            "Distribuidora Sol",
+            "P-1183",
+            "$12,500",
+            "¿?",
+            "Pendiente",
+            "ver WhatsApp"
+          ],
+          [
+            "Comercial Norte",
+            "P-1182",
+            "$48,720",
+            "Sí",
+            "Entregado",
+            "¿duplicado?"
+          ],
+          [
+            "Grupo Ríos",
+            "P-1185",
+            "#¡REF!",
+            "No",
+            "Atrasado",
+            "llamar"
+          ],
+          [
+            "Abarrotes Centro",
+            "P-1186",
+            "$7,340",
+            "—",
+            "¿?",
+            "factura en papel"
+          ],
+          [
+            "Ferretería Lux",
+            "P-1187",
+            "$31,900",
+            "No",
+            "Pendiente",
+            "versión 3"
+          ],
+          [
+            "Servicios Delta",
+            "P-1188",
+            "$9,860",
+            "Sí",
+            "Por surtir",
+            "—"
+          ],
+          [
+            "Grupo Ríos",
+            "P-1189",
+            "$15,200",
+            "¿?",
+            "Pendiente",
+            "correo de ayer"
+          ]
+        ]
+      }
     }
   },
   "narrador": {

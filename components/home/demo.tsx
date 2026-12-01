@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { useRef, useState, type ReactNode } from "react";
+import { useInView, useMotionValueEvent, useScroll, motion, type MotionValue } from "framer-motion";
 import { Check, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -13,23 +13,24 @@ import { useClock } from "@/lib/hooks/use-clock";
 import { cn } from "@/lib/utils";
 
 import {
-  Contenedor,
+  Acto,
   DatosDeEjemplo,
   GRAD_MARCA,
   MARCA,
   Pestana,
   Punto,
-  Seccion,
+  irAlActo,
   teclasDePestanas,
+  useEsMovil,
   useMenosMovimiento,
-  type Modo,
 } from "./comun";
 
 /*
- * Línea de tiempo (en ticks de 100 ms, igual que el diseño aprobado):
- * cada pestaña dura 9 s y avanza sola hasta que la persona toca algo.
+ * Acto 5 · «Mira a la IA trabajar»: adentro del sistema, la demo avanza con el
+ * scroll en cuatro tiempos (factura, plan del día, pago duplicado, chat).
+ * La línea de tiempo de cada tiempo va en ticks (como el diseño aprobado del
+ * 2026-11-03); aquí los ticks los pone el scroll. Los botones siguen sirviendo.
  */
-const CICLO = 90;
 /** Momento en que aparece cada campo de la factura. */
 const T_CAMPOS = [8, 13, 18, 23, 28];
 /** Momento en que aparece cada renglón del plan del día. */
@@ -42,151 +43,248 @@ const DUPLICADO = [true, false, false, true];
 const PENSAR = 8;
 /** Letras por tick al escribir la respuesta. */
 const LETRAS = 3;
-/** Al confirmar o detener, el tiempo se adelanta para mostrar el final. */
-const AL_FINAL = 40;
+/** Ticks que recorre cada tiempo de la demo a lo largo de su tramo de scroll. */
+const TICKS = [40, 32, 30, 60];
+/** Fracción de cada tramo en la que ya se ve completo (lo demás es pausa para leer). */
+const LLENO = 0.8;
 
 type Estado = {
-  manual: boolean;
-  pestana: number;
-  inicio: number;
   confirmado: boolean;
   duplicado: null | "detenido" | "correcto";
   pregunta: number | null;
-  inicioPregunta: number;
+  desde: number;
 };
 
-const INICIAL: Estado = {
-  manual: false,
-  pestana: 0,
-  inicio: 0,
-  confirmado: false,
-  duplicado: null,
-  pregunta: null,
-  inicioPregunta: 0,
-};
+const INICIAL: Estado = { confirmado: false, duplicado: null, pregunta: null, desde: 0 };
 
-export function HomeDemo({ modo }: { modo: Modo }) {
+/** En qué tiempo va la demo y cuántos ticks lleva, según el progreso del tramo. */
+function pasoDe(v: number) {
+  const pestana = Math.min(3, Math.floor(v * 4));
+  const local = Math.min(1, Math.max(0, v * 4 - pestana) / LLENO);
+  return { pestana, tiempo: Math.round(local * TICKS[pestana]) };
+}
+
+export function ActoDemo() {
+  const movil = useEsMovil();
+  const reducido = useMenosMovimiento();
+  // En el teléfono (y sin movimiento) los cuatro tiempos van uno tras otro.
+  if (movil || reducido) return <DemoApilada reducido={reducido} />;
+  return (
+    <Acto id="demo" alto={480} quieto={0}>
+      {(p) => <DemoFija p={p} />}
+    </Acto>
+  );
+}
+
+/** Estado compartido de lo que la persona toca en la demo. */
+function useInteraccion(reloj: number) {
+  const [e, setE] = useState<Estado>(INICIAL);
+  return {
+    e,
+    confirmar: () => {
+      setE((s) => ({ ...s, confirmado: true }));
+      medir("demo-confirmar");
+    },
+    resolver: (r: "detenido" | "correcto") => {
+      setE((s) => ({ ...s, duplicado: r }));
+      medir("demo-pago", { accion: r === "detenido" ? "detener" : "es-correcto" });
+    },
+    preguntar: (i: number) => {
+      setE((s) => ({ ...s, pregunta: i, desde: reloj }));
+      medir("demo-pregunta", { pregunta: DEMO_PREGUNTAS[i] ?? String(i) });
+    },
+  };
+}
+
+/** Escritorio: vista fija; el scroll avanza los cuatro tiempos. */
+function DemoFija({ p }: { p: MotionValue<number> }) {
   const t = useTranslations("home.demo");
   const tn = useTranslations("home.narrador");
-  const ref = useRef<HTMLElement>(null);
-  const visible = useInView(ref, { amount: 0.25 });
-  const reducido = useMenosMovimiento();
-  const reloj = useClock(visible && !reducido);
-  const [e, setE] = useState<Estado>(INICIAL);
+  const tabs = t.raw("tabs") as string[];
+  const [paso, setPaso] = useState(() => pasoDe(p.get()));
+  useMotionValueEvent(p, "change", (v) => {
+    const n = pasoDe(v);
+    if (n.pestana !== paso.pestana || n.tiempo !== paso.tiempo) setPaso(n);
+  });
+  const reloj = useClock(paso.pestana === 3);
+  const { e, confirmar, resolver, preguntar } = useInteraccion(reloj);
 
-  // Con «reducir movimiento» no avanza sola y todo se ve terminado.
-  const sola = !e.manual && !reducido;
-  const pestana = sola ? Math.floor(reloj / CICLO) % 4 : e.pestana;
-  const tiempo = reducido ? 999 : sola ? reloj % CICLO : reloj - e.inicio;
-  const avance = sola ? Math.min(100, Math.round(((reloj % CICLO) / CICLO) * 100)) : 100;
-
-  const irA = (i: number, extra: Partial<Estado> = {}) =>
-    setE({ ...INICIAL, manual: true, pestana: i, inicio: reloj, ...extra });
-  // Elegida a mano (clic o teclado): se cuenta; el avance solo, no.
+  // Elegir una pestaña lleva el scroll a ese tiempo (y se cuenta).
   const elegir = (i: number) => {
-    irA(i);
+    irAlActo("demo", (i + LLENO) / 4);
     medir("demo-pestana", { pestana: DEMO_PESTANAS[i] ?? String(i) });
   };
 
-  const tabs = t.raw("tabs") as string[];
-
   return (
-    <Seccion
-      id="demo"
-      modo={modo}
-      ref={ref}
-      className={modo === "apilado" ? "py-14 md:py-24" : undefined}
-    >
+    <>
       <Escenario variante="demo" />
-      <Contenedor modo={modo}>
+      <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-6 pt-20 pb-6 sm:px-8 lg:px-16">
         <h2 className="text-center text-[clamp(30px,3.6vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
           {t("title")}
         </h2>
-
         <div
           role="tablist"
           aria-label={t("tabsLabel")}
-          onKeyDown={(ev) => teclasDePestanas(ev, 4, pestana, elegir)}
-          className={cn(
-            "mx-auto flex flex-wrap justify-center gap-2",
-            modo === "slide" ? "mt-6" : "mt-8",
-          )}
+          onKeyDown={(ev) => teclasDePestanas(ev, 4, paso.pestana, elegir)}
+          className="mx-auto mt-6 flex flex-wrap justify-center gap-2"
         >
           {tabs.map((nombre, i) => (
-            <Pestana
-              key={nombre}
-              activa={pestana === i}
-              controla="demo-panel"
-              onClick={() => elegir(i)}
-            >
+            <Pestana key={nombre} activa={paso.pestana === i} controla="demo-panel" onClick={() => elegir(i)}>
               {nombre}
             </Pestana>
           ))}
         </div>
-        <div aria-hidden className="mx-auto mt-3.5 h-[3px] max-w-[360px] overflow-hidden rounded-[3px] bg-foreground/[0.08]">
-          <div
-            className="h-full transition-[width] duration-100 ease-linear"
-            style={{ width: `${avance}%`, background: GRAD_MARCA }}
-          />
+        <div aria-hidden className="mx-auto mt-3.5 h-[3px] w-full max-w-[360px] overflow-hidden rounded-[3px] bg-foreground/[0.08]">
+          <motion.div className="h-full origin-left" style={{ scaleX: p, background: GRAD_MARCA }} />
         </div>
 
-        <div
+        <Panel
           id="demo-panel"
-          role="tabpanel"
-          aria-label={tabs[pestana]}
-          className={cn(
-            "relative mx-auto mt-7 max-w-[940px] overflow-hidden rounded-3xl border border-border bg-surface p-5 sm:p-[clamp(20px,3vw,36px)]",
-            // En teléfono las pestañas miden distinto: un mínimo alto evita que la página brinque.
-            modo === "slide" ? "min-h-[410px]" : "min-h-[650px] sm:min-h-[480px] lg:min-h-[430px]",
-          )}
+          etiqueta={tabs[paso.pestana]}
+          narrador={(tn.raw("demo") as string[])[paso.pestana]}
+          className="mt-6 min-h-[410px]"
         >
-          <AnilloLuz />
-          <Escaneo />
-          <Esquinas />
-          {/* NEWEBD narra la pestaña activa; en escritorio va arriba, en el margen del panel. */}
-          <Narrador
-            texto={(tn.raw("demo") as string[])[pestana]}
-            className="relative mb-4 lg:absolute lg:top-2 lg:left-9 lg:mb-0 lg:py-0.5"
+          <Momento
+            pestana={paso.pestana}
+            tiempo={paso.tiempo}
+            reloj={reloj}
+            reducido={false}
+            e={e}
+            confirmar={confirmar}
+            resolver={resolver}
+            preguntar={preguntar}
           />
-          {pestana === 0 && (
-            <Captura
-              tiempo={tiempo}
-              confirmado={e.confirmado}
-              onConfirmar={() => {
-                setE((s) => ({ ...s, confirmado: true, manual: true, pestana: 0, inicio: reloj - AL_FINAL }));
-                medir("demo-confirmar");
-              }}
-            />
-          )}
-          {pestana === 1 && <Plan tiempo={tiempo} />}
-          {pestana === 2 && (
-            <Pagos
-              tiempo={tiempo}
-              resultado={e.duplicado}
-              onResolver={(r) => {
-                setE((s) => ({ ...s, duplicado: r, manual: true, pestana: 2, inicio: reloj - AL_FINAL }));
-                medir("demo-pago", { accion: r === "detenido" ? "detener" : "es-correcto" });
-              }}
-            />
-          )}
-          {pestana === 3 && (
-            <Chat
-              tiempo={tiempo}
-              reloj={reloj}
-              reducido={reducido}
-              pregunta={e.pregunta}
-              inicioPregunta={e.inicioPregunta}
-              onPreguntar={(i) => {
-                irA(3, { pregunta: i, inicioPregunta: reloj, inicio: reloj - AL_FINAL });
-                medir("demo-pregunta", { pregunta: DEMO_PREGUNTAS[i] ?? String(i) });
-              }}
-            />
-          )}
-          {/* Arriba a la derecha: abajo lo tapa el botón del chat en pantallas bajas. */}
-          <DatosDeEjemplo className="mt-6 text-right text-[11px] sm:absolute sm:top-3.5 sm:right-5 sm:mt-0" />
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+/** Teléfono y «reducir movimiento»: los cuatro tiempos, uno tras otro, en scroll normal. */
+function DemoApilada({ reducido }: { reducido: boolean }) {
+  const t = useTranslations("home.demo");
+  const tabs = t.raw("tabs") as string[];
+  return (
+    <section id="demo" className="relative isolate overflow-hidden bg-background py-16">
+      <Escenario variante="demo" />
+      <div className="relative mx-auto w-full max-w-3xl px-5">
+        <h2 className="text-center text-[clamp(30px,8vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em]">
+          {t("title")}
+        </h2>
+        <div className="mt-8 flex flex-col gap-10">
+          {tabs.map((nombre, i) => (
+            <MomentoApilado key={nombre} i={i} nombre={nombre} reducido={reducido} />
+          ))}
         </div>
-      </Contenedor>
-    </Seccion>
+      </div>
+    </section>
+  );
+}
+
+function MomentoApilado({ i, nombre, reducido }: { i: number; nombre: string; reducido: boolean }) {
+  const tn = useTranslations("home.narrador");
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { amount: 0.3 });
+  // El tiempo avanza mientras el panel cruza la pantalla.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.3"] });
+  const [tiempo, setTiempo] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const n = Math.round(Math.min(1, v) * TICKS[i]);
+    if (n !== tiempo) setTiempo(n);
+  });
+  const reloj = useClock(visible && i === 3 && !reducido);
+  const { e, confirmar, resolver, preguntar } = useInteraccion(reloj);
+
+  return (
+    <div ref={ref}>
+      <p className="mb-3 flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+        <span>{String(i + 1).padStart(2, "0")}</span>
+        <span className="text-foreground-muted">{nombre}</span>
+      </p>
+      <Panel etiqueta={nombre} narrador={(tn.raw("demo") as string[])[i]}>
+        <Momento
+          pestana={i}
+          tiempo={reducido ? 999 : tiempo}
+          reloj={reloj}
+          reducido={reducido}
+          e={e}
+          confirmar={confirmar}
+          resolver={resolver}
+          preguntar={preguntar}
+        />
+      </Panel>
+    </div>
+  );
+}
+
+/** El panel del sistema con su borde de luz, escaneo, esquinas y el narrador. */
+function Panel({
+  id,
+  etiqueta,
+  narrador,
+  className,
+  children,
+}: {
+  id?: string;
+  etiqueta: string;
+  narrador: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      id={id}
+      role={id ? "tabpanel" : "group"}
+      aria-label={etiqueta}
+      className={cn(
+        "relative mx-auto w-full max-w-[940px] overflow-hidden rounded-3xl border border-border bg-surface p-5 sm:p-[clamp(20px,3vw,36px)]",
+        className,
+      )}
+    >
+      <AnilloLuz />
+      <Escaneo />
+      <Esquinas />
+      {/* NEWEBD narra lo que pasa; en escritorio va arriba, en el margen del panel. */}
+      <Narrador texto={narrador} className="relative mb-4 lg:absolute lg:top-2 lg:left-9 lg:mb-0 lg:py-0.5" />
+      {children}
+      {/* Arriba a la derecha: abajo lo tapa el botón del chat en pantallas bajas. */}
+      <DatosDeEjemplo className="mt-6 text-right text-[11px] sm:absolute sm:top-3.5 sm:right-5 sm:mt-0" />
+    </div>
+  );
+}
+
+/** Uno de los cuatro tiempos de la demo. */
+function Momento({
+  pestana,
+  tiempo,
+  reloj,
+  reducido,
+  e,
+  confirmar,
+  resolver,
+  preguntar,
+}: {
+  pestana: number;
+  tiempo: number;
+  reloj: number;
+  reducido: boolean;
+  e: Estado;
+  confirmar: () => void;
+  resolver: (r: "detenido" | "correcto") => void;
+  preguntar: (i: number) => void;
+}) {
+  if (pestana === 0) return <Captura tiempo={tiempo} confirmado={e.confirmado} onConfirmar={confirmar} />;
+  if (pestana === 1) return <Plan tiempo={tiempo} />;
+  if (pestana === 2) return <Pagos tiempo={tiempo} resultado={e.duplicado} onResolver={resolver} />;
+  return (
+    <Chat
+      tiempo={tiempo}
+      reloj={reloj}
+      reducido={reducido}
+      pregunta={e.pregunta}
+      inicioPregunta={e.desde}
+      onPreguntar={preguntar}
+    />
   );
 }
 
@@ -266,6 +364,7 @@ function Captura({
             </div>
           );
         })}
+        {!lista && !confirmado && <span aria-hidden className="mt-1.5 block min-h-11" />}
         {lista && (
           <button
             type="button"
@@ -299,6 +398,7 @@ function Plan({ tiempo }: { tiempo: number }) {
       </p>
       <p className="mt-3 mb-[18px] text-[22px] font-semibold">{t("saludo")}</p>
       <div className="flex flex-col gap-2.5">
+        {/* Los renglones guardan su lugar antes de aparecer: la página no brinca. */}
         {items.map((item, i) =>
           tiempo >= T_PLAN[i] ? (
             <div
@@ -315,7 +415,13 @@ function Plan({ tiempo }: { tiempo: number }) {
               <span className="flex-1 text-[15px]">{item.texto}</span>
               <span className="text-xs font-semibold text-accent">{item.accion}</span>
             </div>
-          ) : null,
+          ) : (
+            <div key={item.texto} aria-hidden className="invisible flex items-center gap-3.5 rounded-[14px] border px-4 py-3.5">
+              <span className="size-[30px] flex-none" />
+              <span className="flex-1 text-[15px]">{item.texto}</span>
+              <span className="text-xs">{item.accion}</span>
+            </div>
+          ),
         )}
       </div>
     </div>
@@ -363,32 +469,34 @@ function Pagos({
         })}
       </div>
 
-      {alerta && (
-        <div className="nw-in mt-[18px] flex flex-wrap items-center gap-3.5 rounded-[14px] border border-brand-cobalt/60 bg-brand-cobalt/[0.14] px-[18px] py-4">
-          <TriangleAlert aria-hidden size={22} color={MARCA.enlace} strokeWidth={2} />
-          <span className="min-w-[200px] flex-1 text-sm font-medium">{t("alerta")}</span>
-          <button
-            type="button"
-            onClick={() => onResolver("detenido")}
-            className="min-h-10 cursor-pointer rounded-full bg-action px-4 text-[13px] font-semibold text-on-action transition-colors hover:bg-action-hover active:bg-action-active"
-          >
-            {t("detener")}
-          </button>
-          <button
-            type="button"
-            onClick={() => onResolver("correcto")}
-            className="min-h-10 cursor-pointer rounded-full border border-foreground/25 bg-transparent px-4 text-[13px] font-semibold text-foreground"
-          >
-            {t("correcto")}
-          </button>
-        </div>
-      )}
-      {resultado && (
-        <p className="nw-in mt-[18px] inline-flex items-center gap-2.5 text-sm font-semibold text-accent">
-          <Check aria-hidden size={18} strokeWidth={2.4} />
-          {resultado === "detenido" ? t("detenido") : t("marcado")}
-        </p>
-      )}
+      <div className="min-h-[150px] sm:min-h-[92px]">
+        {alerta && (
+          <div className="nw-in mt-[18px] flex flex-wrap items-center gap-3.5 rounded-[14px] border border-brand-cobalt/60 bg-brand-cobalt/[0.14] px-[18px] py-4">
+            <TriangleAlert aria-hidden size={22} color={MARCA.enlace} strokeWidth={2} />
+            <span className="min-w-[200px] flex-1 text-sm font-medium">{t("alerta")}</span>
+            <button
+              type="button"
+              onClick={() => onResolver("detenido")}
+              className="min-h-10 cursor-pointer rounded-full bg-action px-4 text-[13px] font-semibold text-on-action transition-colors hover:bg-action-hover active:bg-action-active"
+            >
+              {t("detener")}
+            </button>
+            <button
+              type="button"
+              onClick={() => onResolver("correcto")}
+              className="min-h-10 cursor-pointer rounded-full border border-foreground/25 bg-transparent px-4 text-[13px] font-semibold text-foreground"
+            >
+              {t("correcto")}
+            </button>
+          </div>
+        )}
+        {resultado && (
+          <p className="nw-in mt-[18px] inline-flex items-center gap-2.5 text-sm font-semibold text-accent">
+            <Check aria-hidden size={18} strokeWidth={2.4} />
+            {resultado === "detenido" ? t("detenido") : t("marcado")}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

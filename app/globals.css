@@ -9,25 +9,9 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Custom animations */
-  --animate-aurora: aurora 18s ease-in-out infinite;
   --animate-spin-slow: spin-slow 24s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-shimmer: shimmer 2.5s linear infinite;
-}
-
-@keyframes aurora {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-    opacity: 0.6;
-  }
-  33% {
-    transform: translate3d(2%, -3%, 0) rotate(120deg);
-    opacity: 0.8;
-  }
-  66% {
-    transform: translate3d(-2%, 2%, 0) rotate(240deg);
-    opacity: 0.7;
-  }
 }
 
 @keyframes spin-slow {
@@ -164,7 +148,7 @@ body {
   bottom: -25%;
   left: 0;
   width: 38%;
-  background: linear-gradient(100deg, transparent 15%, rgb(255 255 255 / 0.6) 50%, transparent 85%);
+  background: linear-gradient(100deg, transparent 15%, rgb(255 255 255 / 0.4) 50%, transparent 85%);
   mix-blend-mode: overlay;
   transform: translateX(-140%) skewX(-14deg);
   animation: nwBrillo 8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
@@ -224,23 +208,11 @@ body {
   55% { transform: translateY(0); opacity: 1; }
   62%, 100% { transform: translateY(0); opacity: 0; }
 }
-@keyframes nwConverge {
-  0% { transform: translate(0, 0) rotate(var(--giro, 0deg)) scale(1); opacity: 1; }
-  75% { opacity: 0.85; }
-  100% { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(0deg) scale(0.12); opacity: 0; }
-}
 @keyframes nwFluye {
   0% { transform: rotate(var(--ang)) translateX(var(--r)) scaleX(1.4); opacity: 0; }
   30% { opacity: 0.95; }
   100% { transform: rotate(var(--ang)) translateX(10px) scaleX(0.3); opacity: 0; }
 }
-@keyframes nwNucleo {
-  0% { transform: scale(0.55); opacity: 0; }
-  35% { transform: scale(1.04); opacity: 1; }
-  80% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(1.25); opacity: 0; }
-}
-@keyframes nwArma { from { transform: translateY(10px) scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes nwGiroSolo { to { transform: rotate(360deg); } }
 @keyframes nwArranqueSale { to { opacity: 0; visibility: hidden; } }
 @keyframes nwArmaIzq { from { transform: translateX(-55%) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -259,12 +231,9 @@ body {
   animation-delay: 1.5s;
 }
 
-/* «Hoy» → «Con NEWEBD»: lo suelto viaja al núcleo y se arma la tarjeta. */
-.nw-converge { animation: nwConverge 0.95s cubic-bezier(0.6, 0, 0.35, 1) forwards; }
+/* Corriente de datos hacia el núcleo (el isotipo) y su órbita. */
 .nw-particula { position: absolute; left: 50%; top: 50%; width: 22px; height: 2px; margin: -1px 0 0 -11px; border-radius: 2px; opacity: 0; animation: nwFluye 0.75s cubic-bezier(0.5, 0, 0.75, 0) infinite; }
-.nw-nucleo { animation: nwNucleo 1.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .nw-orbita { position: absolute; inset: -14px; border-radius: 9999px; background: conic-gradient(from 0deg, transparent 0 55%, rgb(113 199 164 / 0.9) 80%, rgb(83 105 242 / 0.9) 95%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); animation: nwGiroSolo 1.1s linear infinite; }
-.nw-arma { animation: nwArma 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* Arranque (una vez por sesión, solo en el inicio). */
 .nw-arranque { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: var(--color-background); animation: nwArranqueSale 0.4s ease 1.05s forwards; }
@@ -281,10 +250,29 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .nw-aurora, .nw-haz, .nw-destello, .nw-brillo::before, .nw-anillo > span, .nw-halo, .nw-onda,
-  .nw-escaneo::before, .nw-converge, .nw-particula, .nw-nucleo, .nw-orbita, .nw-arma,
-  .animate-aurora, .animate-spin-slow {
+  .nw-escaneo::before, .nw-particula, .nw-orbita, .animate-spin-slow {
     animation: none !important;
   }
   .nw-arranque { display: none; }
   .nw-destello { opacity: 0.45; }
+}
+
+/* Recorrido del home: el celular de la oficina vibra cada tanto. */
+@keyframes nwVibra {
+  0%, 82%, 100% { transform: translate(0, 0) rotate(0deg); }
+  84% { transform: translate(-3px, 1px) rotate(-1.5deg); }
+  86% { transform: translate(3px, -1px) rotate(1.5deg); }
+  88% { transform: translate(-3px, 1px) rotate(-1deg); }
+  90% { transform: translate(2px, 0) rotate(0.5deg); }
+}
+.nw-vibra { transform-box: fill-box; transform-origin: center; animation: nwVibra 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nw-vibra { animation: none !important; }
+}
+
+/* Datos que viajan por las líneas de la empresa conectada. */
+@keyframes nwFlujo { to { stroke-dashoffset: -20; } }
+.nw-flujo { stroke-dasharray: 3 17; animation: nwFlujo 1.1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nw-flujo { animation: none !important; stroke-dasharray: none; }
 }

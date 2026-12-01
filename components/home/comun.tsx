@@ -1,18 +1,32 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode, Ref } from "react";
-import { useSyncExternalStore } from "react";
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import {
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { useTranslations } from "next-intl";
 
+import { Narrador } from "@/components/efectos/sistema";
 import { cn } from "@/lib/utils";
 
-/**
- * Cada sección del home se pinta de dos formas:
- *  - "slide": pantalla completa dentro del scroll por slides (escritorio).
- *  - "apilado": una sección más del scroll normal (teléfono, tableta,
- *    laptops con poca altura y «reducir movimiento»).
+/*
+ * Piezas comunes del recorrido del home (2026-11-30): una sola toma de cámara
+ * continua donde el scroll mueve la escena. Cada tramo es un «acto»: un
+ * contenedor alto con una vista fija (sticky) que avanza con el scroll y luego
+ * suelta. El scroll es nativo: no se bloquea la rueda ni el trackpad, se puede
+ * subir y bajar a cualquier velocidad. Solo se anima transform y opacity.
  */
-export type Modo = "slide" | "apilado";
 
 /**
  * Colores de la marca Cobalto y jade para estilos en línea (puntos, barras,
@@ -39,54 +53,99 @@ export const GRAD_CIFRAS = [
   `linear-gradient(90deg, ${MARCA.turquesa}, ${MARCA.jade})`,
 ];
 
-type SeccionProps = {
+/**
+ * Un acto del recorrido. `alto` y `altoMovil` son el largo del tramo en svh
+ * (lo que se scrollea mientras la vista queda fija es eso menos una pantalla).
+ * Con «reducir movimiento» no hay tramo largo ni vista fija: se ve quieto en
+ * `quieto` (0–1), legible y completo.
+ */
+export function Acto({
+  id,
+  alto,
+  altoMovil = alto,
+  quieto = 1,
+  className,
+  vista,
+  children,
+}: {
   id: string;
-  modo: Modo;
-  /** Línea fina arriba, solo en el modo apilado. */
-  borde?: boolean;
+  alto: number;
+  altoMovil?: number;
+  quieto?: number;
   className?: string;
-  children: ReactNode;
-  ref?: Ref<HTMLElement>;
-};
+  /** Clases de la vista fija. */
+  vista?: string;
+  children: (progreso: MotionValue<number>, reducido: boolean) => ReactNode;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const reducido = useMenosMovimiento();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // Derivado en JavaScript a propósito: si no, Framer «acelera» algunas
+  // animaciones con líneas de tiempo nativas del navegador que, dentro de una
+  // vista sticky, calculan mal el avance (la ciudad no se iba).
+  const avance = useTransform(scrollYProgress, (v) => v);
+  const fijo = useMotionValue(quieto);
+  const progreso = reducido ? fijo : avance;
 
-export function Seccion({ id, modo, borde = true, className, children, ref }: SeccionProps) {
   return (
     <section
       ref={ref}
       id={id}
-      className={cn(
-        // isolate: las luces de escenario (-z-10) quedan sobre el fondo y bajo el contenido.
-        "relative isolate w-full overflow-hidden bg-background",
-        modo === "slide"
-          ? "flex h-full flex-col justify-center pt-20 pb-8"
-          : cn("scroll-mt-16", borde && "border-t border-border"),
-        className,
-      )}
+      className={cn("relative", !reducido && "h-[var(--alto-movil)] sm:h-[var(--alto)]", className)}
+      style={{ "--alto": `${alto}svh`, "--alto-movil": `${altoMovil}svh` } as CSSProperties}
     >
-      {children}
+      <div
+        className={cn(
+          "isolate w-full overflow-hidden bg-background",
+          reducido ? "relative min-h-svh py-24" : "sticky top-0 h-svh",
+          vista,
+        )}
+      >
+        {children(progreso, reducido)}
+      </div>
     </section>
   );
 }
 
-/** Contenedor de cada sección. En slides deja aire a la derecha para los puntos de navegación. */
-export function Contenedor({
-  modo,
-  className,
-  children,
-}: {
-  modo: Modo;
-  className?: string;
-  children: ReactNode;
-}) {
+/**
+ * En qué tramo va el progreso: con cortes [0.2, 0.5] devuelve 0, 1 o 2.
+ * Solo cambia de estado al cruzar un corte (no en cada píxel de scroll).
+ */
+export function useTramo(progreso: MotionValue<number>, cortes: number[]) {
+  const calcular = (v: number) => cortes.filter((c) => v >= c).length;
+  const [estado, setEstado] = useState(() => ({ fuente: progreso, tramo: calcular(progreso.get()) }));
+  // Si cambia la fuente (p. ej. «reducir movimiento» la vuelve fija), se recalcula.
+  if (estado.fuente !== progreso) setEstado({ fuente: progreso, tramo: calcular(progreso.get()) });
+  useMotionValueEvent(progreso, "change", (v) => {
+    const t = calcular(v);
+    if (t !== estado.tramo) setEstado({ fuente: progreso, tramo: t });
+  });
+  return estado.fuente === progreso ? estado.tramo : calcular(progreso.get());
+}
+
+/**
+ * Lleva el scroll al punto `f` (0–1) de un acto. Para pestañas y botones que
+ * eligen un momento de la escena: la escena la sigue mandando el scroll.
+ */
+export function irAlActo(id: string, f: number) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const tope = el.getBoundingClientRect().top + window.scrollY;
+  const recorrido = Math.max(0, el.offsetHeight - window.innerHeight);
+  const reducido = window.matchMedia(QUERY_REDUCIDO).matches;
+  window.scrollTo({ top: tope + recorrido * f, behavior: reducido ? "auto" : "smooth" });
+}
+
+/** Narrador arriba de la vista de un acto, bajo el encabezado. */
+export function NarradorActo({ texto, className }: { texto: string; className?: string }) {
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-7xl",
-        modo === "slide" ? "px-16" : "px-6 sm:px-8",
+        "pointer-events-none absolute inset-x-4 top-[78px] z-20 flex justify-center sm:top-24",
         className,
       )}
     >
-      {children}
+      <Narrador texto={texto} className="pointer-events-auto" />
     </div>
   );
 }
@@ -158,7 +217,7 @@ export function Pestana({
 
 /**
  * Flechas, Inicio y Fin para moverse entre pestañas (patrón ARIA de tabs).
- * Detiene el evento para que el scroll por slides no lo tome como «siguiente».
+ * Detiene el evento para que las flechas no muevan también la página.
  */
 export function teclasDePestanas(
   e: KeyboardEvent<HTMLElement>,
@@ -198,13 +257,19 @@ export function useMenosMovimiento() {
   );
 }
 
-const sinSuscripcion = () => () => {};
+const QUERY_MOVIL = "(max-width: 639px)";
 
-/** false en el servidor y al hidratar; true ya en el navegador. */
-export function useEnNavegador() {
+function suscribirMovil(onChange: () => void) {
+  const mql = window.matchMedia(QUERY_MOVIL);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
+/** Pantalla de teléfono (menos de 640 px). Las escenas usan otro encuadre y menos capas. */
+export function useEsMovil() {
   return useSyncExternalStore(
-    sinSuscripcion,
-    () => true,
+    suscribirMovil,
+    () => window.matchMedia(QUERY_MOVIL).matches,
     () => false,
   );
 }

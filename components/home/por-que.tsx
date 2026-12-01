@@ -7,10 +7,13 @@ import { Brillo, Escenario } from "@/components/efectos/luces";
 import { Decodifica, Narrador } from "@/components/efectos/sistema";
 import { DIRECT_CLIENTS } from "@/lib/content/clients";
 
-import { Contenedor, GRAD_CIFRAS, Seccion, useMenosMovimiento, type Modo } from "./comun";
+import { GRAD_CIFRAS, useMenosMovimiento } from "./comun";
 
-/** «10+ años · Directo · El mismo día» y la franja en movimiento con los clientes. */
-export function HomePorQue({ modo }: { modo: Modo }) {
+/**
+ * «10+ años · Directo · El mismo día» y la franja en movimiento con los
+ * clientes: una pausa del recorrido entre el camino y el cierre.
+ */
+export function HomePorQue() {
   const t = useTranslations("home.porQue");
   const tn = useTranslations("home.narrador");
   const reducido = useMenosMovimiento();
@@ -18,14 +21,9 @@ export function HomePorQue({ modo }: { modo: Modo }) {
   const nombres = DIRECT_CLIENTS.map((c) => c.name);
 
   return (
-    <Seccion
-      id="por-que"
-      modo={modo}
-      borde={false}
-      className={modo === "apilado" ? "pt-12 pb-10 md:pt-20 md:pb-16" : undefined}
-    >
+    <section id="por-que" className="relative isolate overflow-hidden bg-background pt-16 pb-14 md:pt-24 md:pb-20">
       <Escenario variante="porQue" />
-      <Contenedor modo={modo}>
+      <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16">
         <div className="mb-6 flex justify-center">
           <Narrador texto={tn("porQue")} />
         </div>
@@ -46,9 +44,9 @@ export function HomePorQue({ modo }: { modo: Modo }) {
             </li>
           ))}
         </ul>
-      </Contenedor>
+      </div>
 
-      <div className={modo === "slide" ? "mt-12" : "mt-14"}>
+      <div className="relative mt-14">
         <h2 className="sr-only">{t("clientes")}</h2>
         {reducido ? (
           // Sin movimiento: la lista quieta y centrada.
@@ -77,6 +75,6 @@ export function HomePorQue({ modo }: { modo: Modo }) {
           </div>
         )}
       </div>
-    </Seccion>
+    </section>
   );
 }

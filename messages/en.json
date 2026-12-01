@@ -94,11 +94,6 @@
     "location": "Location",
     "established": "Established"
   },
-  "slideLabels": {
-    "channels": "Channels",
-    "quote": "Quote",
-    "done": "Done"
-  },
   "contacto": {
     "eyebrow": "Contact",
     "title": "Let's talk.",
@@ -108,7 +103,6 @@
     "emailTitle": "Email",
     "cotizacionTitle": "Quote",
     "cotizacionSub": "Tell us about your project",
-    "scrollHint": "Scroll to the quote form",
     "form": {
       "eyebrow": "Get a quote",
       "title": "Tell us the essentials.",
@@ -146,15 +140,6 @@
       "demo": "See it work",
       "casos": "Cases",
       "como": "How we work"
-    },
-    "slides": {
-      "inicio": "Home",
-      "demo": "See it work",
-      "areas": "Areas",
-      "casos": "Cases",
-      "como": "How we work",
-      "porQue": "Why NEWEBD",
-      "contacto": "Contact"
     },
     "ejemplo": "Sample data",
     "cta": "Contact us for a quote",
@@ -510,6 +495,94 @@
     },
     "arranque": {
       "iniciando": "Starting NEWEBD…"
+    },
+    "recorrido": {
+      "desliza": "Scroll to step inside",
+      "llegada": [
+        "7:00 a.m. At this company, everything lives in spreadsheets and WhatsApp.",
+        "Orders over WhatsApp, paper invoices and a phone that won’t stop.",
+        "And on the PC, a spreadsheet with three versions of the truth.",
+        "My turn: I read the files and messages and sort them out.",
+        "Done: everything in one system, with AI inside."
+      ],
+      "empresa": "I connect sales, operations and admin in one place.",
+      "ciudad": "This is what an organized operation looks like. Shall we do yours?",
+      "excel": {
+        "columnas": [
+          "Customer",
+          "Order",
+          "Amount",
+          "Paid",
+          "Status",
+          "Notes"
+        ],
+        "filas": [
+          [
+            "Northside Trading",
+            "P-1182",
+            "$48,720",
+            "Yes",
+            "Delivered",
+            "—"
+          ],
+          [
+            "Sun Distributors",
+            "P-1183",
+            "$12,500",
+            "?",
+            "Pending",
+            "see WhatsApp"
+          ],
+          [
+            "Northside Trading",
+            "P-1182",
+            "$48,720",
+            "Yes",
+            "Delivered",
+            "duplicate?"
+          ],
+          [
+            "Rivers Group",
+            "P-1185",
+            "#REF!",
+            "No",
+            "Late",
+            "call them"
+          ],
+          [
+            "Downtown Grocers",
+            "P-1186",
+            "$7,340",
+            "—",
+            "?",
+            "paper invoice"
+          ],
+          [
+            "Lux Hardware",
+            "P-1187",
+            "$31,900",
+            "No",
+            "Pending",
+            "version 3"
+          ],
+          [
+            "Delta Services",
+            "P-1188",
+            "$9,860",
+            "Yes",
+            "To fulfill",
+            "—"
+          ],
+          [
+            "Rivers Group",
+            "P-1189",
+            "$15,200",
+            "?",
+            "Pending",
+            "yesterday’s email"
+          ]
+        ]
+      }
     }
   },
   "narrador": {
