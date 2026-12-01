@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const tPrototipo = useTranslations("prototipo.footer");
 
   // Las pathnames del Link tipado se localizan automáticamente al locale activo.
   // Para anchors (#desarrollo-web etc.) usamos un anchor <a> normal porque
@@ -86,6 +87,14 @@ export function Footer() {
                 </li>
                 <li>
                   <Link
+                    href="/prototipo"
+                    className="text-sm text-foreground-muted transition-colors hover:text-foreground"
+                  >
+                    {tPrototipo("registro")}
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/contacto"
                     className="text-sm text-foreground-muted transition-colors hover:text-foreground"
                   >
@@ -99,7 +108,10 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 text-xs text-foreground-subtle sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} NEWEBD<sup>®</sup>. {t("rights")}
+            &copy; {new Date().getFullYear()} NEWEBD<sup>®</sup>. {t("rights")}{" "}
+            <Link href="/privacidad" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">
+              {tPrototipo("privacidad")}
+            </Link>
           </p>
           <p className="font-mono uppercase tracking-widest">
             newebd.com · niu-web-dí

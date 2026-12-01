@@ -24,6 +24,16 @@ export const routing = defineRouting({
       es: "/contacto",
       en: "/contact",
     },
+    // «Comienza tu prototipo hoy · Regístrate» (2026-12-01): la forma principal de captar prospectos
+    "/prototipo": {
+      es: "/prototipo",
+      en: "/prototype",
+    },
+    // Aviso de privacidad (borrador por validar con David)
+    "/privacidad": {
+      es: "/privacidad",
+      en: "/privacy",
+    },
     // Caso de estudio largo (solo español; la versión en inglés manda aquí)
     "/casos/vegemex": {
       es: "/casos/vegemex",

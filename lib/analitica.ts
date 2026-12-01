@@ -24,6 +24,10 @@ export type Eventos = {
   correo: Record<string, never>;
   /** Envío del formulario de /contacto (antes de irse a formsubmit). */
   "contacto-enviado": { servicio: string };
+  /** Clic en un enlace a /prototipo («Comienza tu prototipo», el botón principal desde el 2026-12-01). */
+  prototipo: { boton: string };
+  /** Se registró en /prototipo (el panel ya le mandó su liga). */
+  "prototipo-registro": Record<string, never>;
   "chat-abierto": Record<string, never>;
   /** Primer mensaje que la persona escribe en una conversación del chat. */
   "chat-mensaje": Record<string, never>;
@@ -107,4 +111,11 @@ const CONTACTO = /^(\/en)?\/(contacto|contact)\/?$/;
 
 export function esEnlaceACotizar(url: URL, origen: string) {
   return url.origin === origen && CONTACTO.test(url.pathname);
+}
+
+/** Ruta de /prototipo en los dos idiomas (con y sin /en). */
+const PROTOTIPO = /^(\/en)?\/(prototipo|prototype)\/?$/;
+
+export function esEnlaceAPrototipo(url: URL, origen: string) {
+  return url.origin === origen && PROTOTIPO.test(url.pathname);
 }
