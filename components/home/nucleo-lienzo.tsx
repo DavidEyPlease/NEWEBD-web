@@ -63,6 +63,8 @@ function crearTarea(motor: Motor, ligero: boolean): Tarea {
           const base = parseFloat(el.dataset.nucleoTam ?? "180");
           const movil = parseFloat(el.dataset.nucleoTamMovil ?? String(base * 0.62));
           ancla.tam = vw < 640 ? movil : base;
+          // El cierre se ajusta al alto de la pantalla: el núcleo no pasa del ancho de su caja.
+          if (el.hasAttribute("data-nucleo-ajustar")) ancla.tam = Math.min(ancla.tam, r.width * 0.88);
           ancla.x = r.left + r.width / 2;
           const y = r.top + r.height / 2;
           ancla.y = el.hasAttribute("data-nucleo-libre") ? y : clamp(y, vh * 0.2, vh * 0.8);
