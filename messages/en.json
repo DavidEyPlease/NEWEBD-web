@@ -404,6 +404,7 @@
         "Distribution and retail",
         "Manufacturing",
         "Construction",
+        "Agribusiness",
         "Professional services",
         "Private healthcare",
         "Education",
@@ -417,7 +418,7 @@
       "items": [
         {
           "tab": "Vegemex",
-          "tag": "Vegemex case · Export",
+          "tag": "Vegemex case · Agri-export",
           "titulo": "From one spreadsheet per area to a single AI-powered system.",
           "metricas": []
         },

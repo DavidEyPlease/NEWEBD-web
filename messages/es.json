@@ -404,6 +404,7 @@
         "Distribución y comercio",
         "Manufactura",
         "Construcción",
+        "Agroindustria",
         "Servicios profesionales",
         "Salud privada",
         "Educación",
@@ -417,7 +418,7 @@
       "items": [
         {
           "tab": "Vegemex",
-          "tag": "Caso Vegemex · Exportación",
+          "tag": "Caso Vegemex · Agroexportación",
           "titulo": "De un Excel por área a un solo sistema con IA.",
           "metricas": []
         },
